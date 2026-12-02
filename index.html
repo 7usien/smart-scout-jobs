@@ -178,6 +178,12 @@
             gap: var(--sp-3);
             flex-wrap: nowrap;
         }
+        .nav-brand-group {
+            display: flex;
+            align-items: center;
+            gap: var(--sp-3);
+            min-width: 0;
+        }
         .brand-badge {
             display: inline-flex;
             align-items: center;
@@ -186,6 +192,28 @@
             color: var(--text-main);
             white-space: nowrap;
             min-width: 0;
+        }
+        .nav-about-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 var(--sp-3);
+            border-radius: var(--radius-md);
+            background: var(--accent-soft);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            color: var(--accent-text);
+            font-size: var(--fs-sm);
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background var(--transition), border-color var(--transition), color var(--transition);
+        }
+        .nav-about-btn:hover {
+            background: rgba(99, 102, 241, 0.28);
+            border-color: var(--accent);
+            color: #ffffff;
         }
         .brand-logo {
             width: 36px;
@@ -307,6 +335,12 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
             color: var(--accent-text);
             font-weight: 600;
             text-decoration: none;
@@ -1037,15 +1071,41 @@
             margin-top: var(--sp-3);
         }
 
-        /* About Smart Scout Section (Exact UI Designer Specs) */
-        .about-section {
-            max-width: 880px;
-            margin: var(--sp-12) auto var(--sp-8);
-            padding: var(--sp-8);
+        /* About Smart Scout Modal */
+        .about-modal-card {
             background: #111726;
             border: 1px solid #263044;
             border-radius: var(--radius-lg);
-            scroll-margin-top: 84px;
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+        .about-modal-card .modal-close {
+            background: rgba(9, 13, 22, 0.82);
+            backdrop-filter: blur(8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
+            z-index: 2;
+        }
+        .about-visual-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #090d16;
+            border-bottom: 1px solid #263044;
+            overflow: hidden;
+        }
+        .about-visual-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .about-modal-body {
+            padding: var(--sp-6) var(--sp-8) var(--sp-8);
         }
         .about-header {
             display: flex;
@@ -1064,11 +1124,29 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .about-section h2 {
+        .about-modal-card h2 {
             font-size: var(--fs-lg);
             font-weight: 700;
             color: #f8fafc;
             line-height: 1.3;
+        }
+        .about-pillars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-2);
+            margin-bottom: var(--sp-4);
+        }
+        .about-pillar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card-subtle);
+            border: 1px solid #263044;
+            color: var(--primary-text);
+            font-size: var(--fs-xs);
+            font-weight: 600;
         }
         .about-body {
             font-size: var(--fs-md);
@@ -1277,20 +1355,34 @@
             .container {
                 padding: 0 var(--sp-4);
             }
+            .nav-brand-group {
+                gap: var(--sp-2);
+            }
+            .brand-badge {
+                gap: 6px;
+            }
             .brand-logo {
-                width: 32px;
-                height: 32px;
+                width: 28px;
+                height: 28px;
+                border-radius: var(--radius-sm);
             }
             .brand-title {
-                font-size: var(--fs-md);
+                font-size: var(--fs-sm);
+            }
+            .nav-about-btn {
+                height: 32px;
+                padding: 0 8px;
+                font-size: var(--fs-xs);
+                gap: 4px;
             }
             .nav-status {
-                padding: 5px 10px;
+                padding: 4px 8px;
                 font-size: var(--fs-xs);
+                gap: 5px;
             }
             .nav-btn {
-                height: 36px;
-                padding: 0 10px;
+                height: 32px;
+                padding: 0 8px;
                 font-size: var(--fs-xs);
             }
             .nav-fav-label {
@@ -1383,9 +1475,8 @@
             .list-actions {
                 justify-content: flex-end;
             }
-            .about-section {
-                padding: var(--sp-6);
-                margin: var(--sp-8) auto var(--sp-6);
+            .about-modal-body {
+                padding: var(--sp-5);
             }
             .about-actions a {
                 width: 100%;
@@ -1398,12 +1489,18 @@
     <!-- Single-Line Sticky Navigation -->
     <nav class="navbar" aria-label="التنقل الرئيسي">
         <div class="container nav-content">
-            <a href="#" class="brand-badge">
-                <div class="brand-logo" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                </div>
-                <span class="brand-title">الباحث الذكي</span>
-            </a>
+            <div class="nav-brand-group">
+                <a href="#" class="brand-badge">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+                    </div>
+                    <span class="brand-title">الباحث الذكي</span>
+                </a>
+                <button type="button" class="nav-about-btn" id="openAboutBtn" onclick="openAboutModal()" aria-haspopup="dialog" aria-controls="aboutModal">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    <span>عن الموقع</span>
+                </button>
+            </div>
 
             <div class="nav-actions">
                 <div class="nav-status" title="إجمالي الشواغر المفتوحة حالياً">
@@ -1433,10 +1530,10 @@
                 <span class="trust-sep" aria-hidden="true">•</span>
                 <span class="trust-item">آخر فحص: <span id="lastCheckedText">2 ديسمبر 2026</span></span>
                 <span class="trust-sep" aria-hidden="true">•</span>
-                <a href="#about-smart-scout" class="hero-about-link">
+                <button type="button" class="hero-about-link" onclick="openAboutModal()" aria-haspopup="dialog" aria-controls="aboutModal">
                     <span>عن الباحث الذكي</span>
-                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-                </a>
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </button>
             </div>
         </header>
 
@@ -1601,41 +1698,59 @@
                 يتم عرض 12 من 90 شاغر
             </div>
         </div>
-
-        <!-- About Smart Scout Section -->
-        <section id="about-smart-scout" class="about-section" aria-labelledby="aboutHeading">
-            <div class="about-header">
-                <div class="about-icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                </div>
-                <h2 id="aboutHeading">عن الباحث الذكي</h2>
-            </div>
-
-            <div class="about-body">
-                <p>يجمع <strong>«الباحث الذكي»</strong> وظائف تجربة المستخدم وتصميم المنتجات ونظم التصميم في دول الخليج الست في مكان واحد بروابط تقديم مباشرة.</p>
-
-                <div class="about-note">
-                    <span><strong>مجاني 100%</strong> دعماً لمجتمع المصممين.</span>
-                    <span><strong>يُحدَّث دورياً كل 48 ساعة</strong> (آخر فحص: <span id="aboutLastChecked">2 ديسمبر 2026</span>) — ننصح دائماً بالتأكد من حالة الوظيفة في الإعلان الأصلي.</span>
-                </div>
-
-                <p>هل لديك مقترح أو موقع تودّ أن ندعمه في البحث؟ راسلنا عبر البريد الإلكتروني <a href="mailto:ibusyapp@gmail.com" class="about-email">ibusyapp@gmail.com</a>.</p>
-
-                <p>تم بناؤه بواسطة <strong>حسين عادل</strong> — <span dir="ltr" style="display: inline-block;">Senior UX/UI Designer</span>.</p>
-            </div>
-
-            <div class="about-actions">
-                <a href="mailto:ibusyapp@gmail.com?subject=%D9%85%D9%82%D8%AA%D8%B1%D8%AD%20%D9%84%D9%84%D8%A8%D8%A7%D8%AD%D8%AB%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" class="btn-about-primary">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    <span>أرسل مقترحك</span>
-                </a>
-                <a href="https://linkedin.com/in/husien" target="_blank" rel="noopener noreferrer" class="btn-about-secondary">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                    <span>LinkedIn — حسين عادل</span>
-                </a>
-            </div>
-        </section>
     </main>
+
+    <!-- About Smart Scout Modal -->
+    <div class="modal-overlay" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutHeading" onclick="closeModalOnOverlay(event)">
+        <div class="about-modal-card">
+            <button type="button" class="modal-close" id="closeAboutBtn" onclick="closeAboutModal()" aria-label="إغلاق نافذة عن الباحث الذكي">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+
+            <div class="about-visual-wrap">
+                <img src="smart-scout-visual.jpg" alt="صورة تعبيرية تجسد نشاط الباحث الذكي في مسح وفحص وظائف تجربة المستخدم وتصميم المنتجات في دول الخليج الست" class="about-visual-img" width="1200" height="675" loading="lazy">
+            </div>
+
+            <div class="about-modal-body">
+                <div class="about-header">
+                    <div class="about-icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    </div>
+                    <h2 id="aboutHeading">عن الباحث الذكي</h2>
+                </div>
+
+                <div class="about-pillars">
+                    <span class="about-pillar">رصد تلقائي كل 48 ساعة</span>
+                    <span class="about-pillar">فحص حي لروابط التقديم</span>
+                    <span class="about-pillar">مجاني 100% لمجتمع المصممين</span>
+                </div>
+
+                <div class="about-body">
+                    <p>يجمع <strong>«الباحث الذكي»</strong> وظائف تجربة المستخدم وتصميم المنتجات ونظم التصميم في دول الخليج الست في مكان واحد بروابط تقديم مباشرة.</p>
+
+                    <div class="about-note">
+                        <span><strong>مجاني 100%</strong> دعماً لمجتمع المصممين.</span>
+                        <span><strong>يُحدَّث دورياً كل 48 ساعة</strong> (آخر فحص: <span id="aboutLastChecked">2 ديسمبر 2026</span>) — ننصح دائماً بالتأكد من حالة الوظيفة في الإعلان الأصلي.</span>
+                    </div>
+
+                    <p>هل لديك مقترح أو موقع تودّ أن ندعمه في البحث؟ راسلنا عبر البريد الإلكتروني <a href="mailto:ibusyapp@gmail.com" class="about-email">ibusyapp@gmail.com</a>.</p>
+
+                    <p>تم بناؤه بواسطة <strong>حسين عادل</strong> — <span dir="ltr" style="display: inline-block;">Senior UX/UI Designer</span>.</p>
+                </div>
+
+                <div class="about-actions">
+                    <a href="mailto:ibusyapp@gmail.com?subject=%D9%85%D9%82%D8%AA%D8%B1%D8%AD%20%D9%84%D9%84%D8%A8%D8%A7%D8%AD%D8%AB%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" class="btn-about-primary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>أرسل مقترحك</span>
+                    </a>
+                    <a href="https://linkedin.com/in/husien" target="_blank" rel="noopener noreferrer" class="btn-about-secondary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        <span>LinkedIn — حسين عادل</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Job Detail Modal -->
     <div class="modal-overlay" id="jobDetailModal" role="dialog" aria-modal="true" aria-label="تفاصيل الشاغر الوظيفي" onclick="closeModalOnOverlay(event)">
@@ -5259,14 +5374,32 @@
             modal.classList.add('active');
         }
 
+        function openAboutModal() {
+            const modal = document.getElementById('aboutModal');
+            if (!modal) return;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            const closeBtn = document.getElementById('closeAboutBtn');
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeAboutModal() {
+            const modal = document.getElementById('aboutModal');
+            if (!modal || !modal.classList.contains('active')) return;
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            const trigger = document.getElementById('openAboutBtn');
+            if (trigger) trigger.focus();
+        }
+
         function closeJobDetailModal() {
             document.getElementById('jobDetailModal').classList.remove('active');
+            document.body.style.overflow = '';
         }
 
         function closeModalOnOverlay(e) {
-            if (e.target.classList.contains('modal-overlay')) {
-                closeJobDetailModal();
-            }
+            if (e.target.id === 'jobDetailModal') closeJobDetailModal();
+            if (e.target.id === 'aboutModal') closeAboutModal();
         }
 
         // Event Listeners
@@ -5319,7 +5452,10 @@
         setupPills('sourcePills', 'source');
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeJobDetailModal();
+            if (e.key === 'Escape') {
+                closeJobDetailModal();
+                closeAboutModal();
+            }
             if (e.key === '/' && document.activeElement !== document.getElementById('searchInput')) {
                 e.preventDefault();
                 document.getElementById('searchInput').focus();
