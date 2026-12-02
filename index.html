@@ -286,23 +286,40 @@
             color: var(--star-active);
         }
 
-        /* Compact Hero */
+        /* Hero */
         .hero {
-            padding: var(--sp-6) 0 var(--sp-4);
+            padding: var(--sp-12) 0 40px;
             text-align: center;
+        }
+        .hero-visual-wrap {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto var(--sp-6);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(129, 140, 248, 0.22);
+            background: #090d16;
+            box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 0 42px -14px rgba(4, 120, 87, 0.25);
+        }
+        .hero-visual-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
         .hero h1 {
             font-size: var(--fs-xl);
             font-weight: 700;
             line-height: 1.3;
             color: var(--text-main);
-            margin-bottom: var(--sp-2);
+            margin-bottom: var(--sp-3);
         }
         .hero-subtitle {
             font-size: var(--fs-md);
             color: var(--text-secondary);
             max-width: 720px;
-            margin: 0 auto var(--sp-3);
+            margin: 0 auto var(--sp-4);
             line-height: 1.6;
         }
         .hero-trust-bar {
@@ -1389,8 +1406,12 @@
                 display: none;
             }
             .hero {
-                padding: var(--sp-4) 0 var(--sp-3);
+                padding: var(--sp-8) 0 28px;
                 text-align: right;
+            }
+            .hero-visual-wrap {
+                margin-bottom: var(--sp-5);
+                border-radius: var(--radius-md);
             }
             .hero h1 {
                 font-size: 24px;
@@ -1518,8 +1539,11 @@
     </nav>
 
     <main class="container">
-        <!-- Compact Hero -->
+        <!-- Hero -->
         <header class="hero">
+            <div class="hero-visual-wrap">
+                <img src="smart-scout-visual.jpg" alt="صورة تعبيرية تجسد نشاط الباحث الذكي في مسح وفحص وظائف تجربة المستخدم وتصميم المنتجات في دول الخليج الست" class="hero-visual-img" width="1200" height="675" loading="eager" fetchpriority="high">
+            </div>
             <h1>وظائف تجربة المستخدم وتصميم المنتجات ونظم التصميم</h1>
             <p class="hero-subtitle">بوابة عامة ومحايدة تجمع الشواغر المفتوحة بروابط تقديم مباشرة في دول الخليج الست.</p>
 
