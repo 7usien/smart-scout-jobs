@@ -1259,7 +1259,7 @@
         }
         .about-visual-wrap {
             width: 100%;
-            max-height: 240px;
+            max-height: 196px;
             aspect-ratio: 21 / 9;
             background: var(--bg-canvas);
             border-bottom: 1px solid var(--border-subtle);
@@ -1303,6 +1303,74 @@
             line-height: 1.3;
             text-align: center;
             width: 100%;
+        }
+        .about-tabs-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--sp-4);
+        }
+        .about-tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-subtle);
+            max-width: 100%;
+        }
+        .about-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 var(--sp-4);
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: var(--fs-sm);
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .about-tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .about-tab-btn[aria-selected="true"] {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.24) 0%, rgba(4, 120, 87, 0.22) 100%);
+            border-color: rgba(129, 140, 248, 0.42);
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+        .about-tab-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: var(--fs-xs);
+            font-weight: 700;
+            line-height: 1;
+        }
+        .about-tab-panel[hidden] {
+            display: none !important;
+        }
+        .about-tab-panel {
+            animation: aboutTabFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes aboutTabFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .about-pillars {
             display: flex;
@@ -1513,8 +1581,6 @@
             display: flex;
             flex-direction: column;
             gap: var(--sp-3);
-            padding-top: var(--sp-2);
-            border-top: 1px solid var(--border-subtle);
         }
         .about-works-header {
             display: flex;
@@ -1646,8 +1712,12 @@
             color: var(--text-secondary);
         }
         @media (prefers-reduced-motion: reduce) {
+            .about-tab-panel {
+                animation: none !important;
+            }
             .btn-about-primary,
             .btn-linkedin,
+            .about-tab-btn,
             .work-ext-card,
             .work-ext-card::before,
             .work-ext-icon,
@@ -1964,6 +2034,13 @@
             }
             .about-modal-body {
                 padding: var(--sp-4);
+            }
+            .about-tabs {
+                width: 100%;
+            }
+            .about-tab-btn {
+                flex: 1;
+                padding: 0 var(--sp-2);
             }
             .about-suggestion-card,
             .about-creator-card {
@@ -2588,57 +2665,75 @@
                     <h2 id="aboutHeading">عن الباحث الذكي</h2>
                 </div>
 
-                <div class="about-pillars">
-                    <span class="about-pillar">رصد تلقائي كل 48 ساعة</span>
-                    <span class="about-pillar">فحص حي لروابط التقديم</span>
-                    <span class="about-pillar">مجاني 100% لمجتمع المصممين</span>
+                <div class="about-tabs-wrap">
+                    <div class="about-tabs" role="tablist" aria-label="أقسام نافذة عن الباحث الذكي" onkeydown="handleAboutTabKeydown(event)">
+                        <button type="button" class="about-tab-btn" id="aboutTabInfo" role="tab" aria-selected="true" aria-controls="aboutPanelInfo" tabindex="0" onclick="switchAboutTab('info')">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span>عن الباحث الذكي</span>
+                        </button>
+                        <button type="button" class="about-tab-btn" id="aboutTabWorks" role="tab" aria-selected="false" aria-controls="aboutPanelWorks" tabindex="-1" onclick="switchAboutTab('works')">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                            <span>من أعمالي</span>
+                            <span class="about-tab-count">4</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="about-body">
-                    <p class="about-intro-text">يجمع <strong>«الباحث الذكي»</strong> وظائف تجربة المستخدم وتصميم المنتجات ونظم التصميم في دول الخليج ومصر في مكان واحد بروابط تقديم مباشرة.</p>
-
-                    <div class="about-note">
-                        <span><strong>مجاني 100%</strong> دعماً لمجتمع المصممين.</span>
-                        <span><strong>يُحدَّث دورياً كل 48 ساعة</strong> (آخر فحص: <span id="aboutLastChecked">4 ديسمبر 2026</span>) — ننصح دائماً بالتأكد من حالة الوظيفة في الإعلان الأصلي.</span>
+                <div class="about-tab-panel" id="aboutPanelInfo" role="tabpanel" aria-labelledby="aboutTabInfo">
+                    <div class="about-pillars">
+                        <span class="about-pillar">رصد تلقائي كل 48 ساعة</span>
+                        <span class="about-pillar">فحص حي لروابط التقديم</span>
+                        <span class="about-pillar">مجاني 100% لمجتمع المصممين</span>
                     </div>
 
-                    <div class="about-suggestion-card">
-                        <div class="about-suggestion-content">
-                            <div class="about-suggestion-icon" aria-hidden="true">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-                            </div>
-                            <div>
-                                <div class="about-suggestion-title">هل لديك مقترح أو موقع تودّ أن ندعمه؟</div>
-                                <div class="about-suggestion-desc">شاركنا مصادر التوظيف أو أفكار التطوير عبر <a href="mailto:ibusyapp@gmail.com" class="about-email">ibusyapp@gmail.com</a>.</div>
-                            </div>
+                    <div class="about-body">
+                        <p class="about-intro-text">يجمع <strong>«الباحث الذكي»</strong> وظائف تجربة المستخدم وتصميم المنتجات ونظم التصميم في دول الخليج ومصر في مكان واحد بروابط تقديم مباشرة.</p>
+
+                        <div class="about-note">
+                            <span><strong>مجاني 100%</strong> دعماً لمجتمع المصممين.</span>
+                            <span><strong>يُحدَّث دورياً كل 48 ساعة</strong> (آخر فحص: <span id="aboutLastChecked">4 ديسمبر 2026</span>) — ننصح دائماً بالتأكد من حالة الوظيفة في الإعلان الأصلي.</span>
                         </div>
-                        <a href="mailto:ibusyapp@gmail.com?subject=%D9%85%D9%82%D8%AA%D8%B1%D8%AD%20%D9%84%D9%84%D8%A8%D8%A7%D8%AD%D8%AB%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" class="btn-about-primary">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                            <span>أرسل مقترحك</span>
-                        </a>
-                    </div>
 
-                    <div class="about-creator-card">
-                        <div class="about-creator-info">
-                            <div class="about-creator-avatar" aria-hidden="true">HA</div>
-                            <div class="about-creator-meta">
-                                <span class="about-creator-eyebrow">تم بناؤه بواسطة</span>
-                                <span class="about-creator-name">حسين عادل</span>
-                                <span class="about-creator-role">مصمم أول لتجربة وواجهة المستخدم وتقنيات الذكاء الاصطناعي
-                                    <span class="about-creator-role-en" dir="ltr">Senior UI/UX Designer &amp; AI Design Technologist</span>
-                                </span>
+                        <div class="about-suggestion-card">
+                            <div class="about-suggestion-content">
+                                <div class="about-suggestion-icon" aria-hidden="true">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                                </div>
+                                <div>
+                                    <div class="about-suggestion-title">هل لديك مقترح أو موقع تودّ أن ندعمه؟</div>
+                                    <div class="about-suggestion-desc">شاركنا مصادر التوظيف أو أفكار التطوير عبر <a href="mailto:ibusyapp@gmail.com" class="about-email">ibusyapp@gmail.com</a>.</div>
+                                </div>
                             </div>
+                            <a href="mailto:ibusyapp@gmail.com?subject=%D9%85%D9%82%D8%AA%D8%B1%D8%AD%20%D9%84%D9%84%D8%A8%D8%A7%D8%AD%D8%AB%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" class="btn-about-primary">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                <span>أرسل مقترحك</span>
+                            </a>
                         </div>
-                        <a href="https://www.linkedin.com/in/husien" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                            <span>LinkedIn</span>
-                        </a>
-                    </div>
 
+                        <div class="about-creator-card">
+                            <div class="about-creator-info">
+                                <div class="about-creator-avatar" aria-hidden="true">HA</div>
+                                <div class="about-creator-meta">
+                                    <span class="about-creator-eyebrow">تم بناؤه بواسطة</span>
+                                    <span class="about-creator-name">حسين عادل</span>
+                                    <span class="about-creator-role">مصمم أول لتجربة وواجهة المستخدم وتقنيات الذكاء الاصطناعي
+                                        <span class="about-creator-role-en" dir="ltr">Senior UI/UX Designer &amp; AI Design Technologist</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="https://www.linkedin.com/in/husien" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-tab-panel" id="aboutPanelWorks" role="tabpanel" aria-labelledby="aboutTabWorks" hidden>
                     <section class="about-works-section" aria-labelledby="aboutWorksHeading">
                         <div class="about-works-header">
-                            <h3 id="aboutWorksHeading" class="about-works-title">من أعمالي</h3>
-                            <span class="about-works-badge">4 إضافات Chrome</span>
+                            <h3 id="aboutWorksHeading" class="about-works-title">إضافات Chrome من تصميمي وتطويري</h3>
+                            <span class="about-works-badge">4 إضافات منشورة</span>
                         </div>
                         <div class="about-works-grid">
                             <a href="https://chromewebstore.google.com/detail/noor-flow-%E2%80%94-islamic-new-t/lafebejmfifnocboepcdmpddlpbmglba" target="_blank" rel="noopener noreferrer" class="work-ext-card">
@@ -7104,12 +7199,51 @@
             }
         }
 
+        function switchAboutTab(tabKey) {
+            const isWorks = tabKey === 'works';
+            const tabInfo = document.getElementById('aboutTabInfo');
+            const tabWorks = document.getElementById('aboutTabWorks');
+            const panelInfo = document.getElementById('aboutPanelInfo');
+            const panelWorks = document.getElementById('aboutPanelWorks');
+            if (!tabInfo || !tabWorks || !panelInfo || !panelWorks) return;
+
+            tabInfo.setAttribute('aria-selected', isWorks ? 'false' : 'true');
+            tabInfo.setAttribute('tabindex', isWorks ? '-1' : '0');
+            tabWorks.setAttribute('aria-selected', isWorks ? 'true' : 'false');
+            tabWorks.setAttribute('tabindex', isWorks ? '0' : '-1');
+
+            panelInfo.hidden = isWorks;
+            panelWorks.hidden = !isWorks;
+
+            const card = document.querySelector('#aboutModal .about-modal-card');
+            if (card) card.scrollTop = 0;
+        }
+
+        function handleAboutTabKeydown(e) {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+            e.preventDefault();
+            const active = document.activeElement;
+            let nextKey = 'info';
+            if (e.key === 'Home') {
+                nextKey = 'info';
+            } else if (e.key === 'End') {
+                nextKey = 'works';
+            } else {
+                const isOnInfo = active && active.id === 'aboutTabInfo';
+                nextKey = isOnInfo ? 'works' : 'info';
+            }
+            switchAboutTab(nextKey);
+            const targetBtn = document.getElementById(nextKey === 'works' ? 'aboutTabWorks' : 'aboutTabInfo');
+            if (targetBtn) targetBtn.focus();
+        }
+
         function openAboutModal() {
             const modal = document.getElementById('aboutModal');
             if (!modal) return;
             if (!getActiveModal()) {
                 lastFocusedBeforeModal = document.activeElement;
             }
+            switchAboutTab('info');
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
             setBackgroundInert(true);
