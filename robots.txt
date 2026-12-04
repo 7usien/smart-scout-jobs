@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://7usien.github.io/smart-scout-jobs/sitemap.xml
+Sitemap: https://jobsradar.app/sitemap.xml
