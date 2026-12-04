@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="favicon.ico">
 
     <!-- Preload LCP Hero Image -->
-    <link rel="preload" as="image" href="hero-scout.webp" type="image/webp" media="(min-width: 960px)">
+    <link rel="preload" as="image" href="hero-radar.webp" type="image/webp" media="(min-width: 960px)">
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website">
@@ -1112,7 +1112,7 @@
                 padding: var(--sp-3);
             }
         }
-            /* jr-motion: decorative only. Ambient loops stop within ~5s (WCAG 2.2.2); hover replays them. */
+            /* jr-motion: decorative only, off for reduced motion. */
         @media (prefers-reduced-motion: no-preference) {
             .hero-copy > * { animation: jrRise .5s cubic-bezier(.16,1,.3,1) backwards; }
             .hero-copy > :nth-child(2) { animation-delay: .06s; }
@@ -1127,18 +1127,6 @@
             }
             .pulse-dot { position: relative; }
             .pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--primary); opacity: 0; animation: jrPing 1.6s ease-out 3; }
-
-            .hero-visual-wrap { position: relative; isolation: isolate; animation: jrRise .7s cubic-bezier(.16,1,.3,1) .15s backwards; }
-            .hero-visual-wrap::before, .hero-visual-wrap::after {
-                content: ""; position: absolute; z-index: -1; top: 0; left: 40px; width: 200px; height: 200px;
-                border-radius: 50%; border: 1px solid var(--primary); opacity: 0; pointer-events: none;
-                animation: jrRadar 2.2s ease-out 2;
-            }
-            .hero-visual-wrap::after { border-color: var(--accent); animation-delay: .6s; }
-            .hero-visual-img { animation: jrFloat 2.5s ease-in-out 2; }
-            .hero-visual-wrap:hover::before, .hero-visual-wrap:hover::after { animation: jrRadarLoop 2.2s ease-out infinite; }
-            .hero-visual-wrap:hover::after { animation-delay: .6s; }
-            .hero-visual-wrap:hover .hero-visual-img { animation: jrFloatLoop 2.5s ease-in-out infinite; }
 
             .search-form { transition: border-color .2s, box-shadow .25s; }
             .search-form:focus-within { box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md); }
@@ -1166,11 +1154,90 @@
         @keyframes jrGlow { 50% { opacity: .45; } }
         @keyframes jrShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
         @keyframes jrPing { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
-        @keyframes jrRadar { from { opacity: .5; transform: scale(.55); } to { opacity: 0; transform: scale(1.18); } }
-        @keyframes jrRadarLoop { from { opacity: .5; transform: scale(.55); } to { opacity: 0; transform: scale(1.18); } }
-        @keyframes jrFloat { 50% { transform: translateY(-8px); } }
         @keyframes jrFloatLoop { 50% { transform: translateY(-8px); } }
         @keyframes jrPop { 40% { transform: scale(1.25) rotate(-8deg); } }
+            /* jr-v3: hero art, stats, flags, source, search highlight */
+        .hero { grid-template-columns: minmax(0, 1fr) clamp(360px, 44vw, 560px); }
+        .hero-visual-wrap { width: 100%; height: auto; }
+        .hero-art { position: relative; aspect-ratio: 4 / 3; }
+        .hero-art picture, .hero-art .hero-visual-img { display: block; width: 100%; height: 100%; }
+        .radar-fx { position: absolute; inset: 0; pointer-events: none; }
+        .radar-sweep { position: absolute; left: 46.1%; top: 50.6%; width: 66%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(.628); mix-blend-mode: screen; }
+        .radar-sweep i { position: absolute; inset: 0; border-radius: 50%; transform-origin: 50% 44.4%; opacity: 0;
+            background: conic-gradient(from 0deg at 50% 44.4%, transparent 0 295deg, rgba(52, 211, 153, .4) 358deg, transparent 360deg); }
+        .radar-hub, .radar-ping { position: absolute; width: 7%; aspect-ratio: 5 / 3; margin: -2.1% 0 0 -3.5%; border-radius: 50%; border: 2px solid var(--primary); opacity: 0; }
+        .radar-hub { left: 46.2%; top: 47.3%; }
+        .radar-ping.violet { border-color: var(--accent); }
+        .radar-ping.amber { border-color: var(--star-active); }
+
+        .hero-top { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+        .hero-top .hero-eyebrow { margin-bottom: 0; }
+        .motion-toggle { display: none; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; }
+        .motion-toggle svg { width: 12px; height: 12px; }
+        .motion-toggle:hover { color: var(--text-main); border-color: var(--border-hover); }
+        .motion-toggle .i-play, .motion-toggle[aria-pressed="true"] .i-pause { display: none; }
+        .motion-toggle[aria-pressed="true"] .i-play { display: block; }
+
+        .search-form {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box,
+                        conic-gradient(from var(--jr-angle), var(--primary), var(--accent), var(--border-hover) 45%, var(--border-hover) 60%, var(--primary)) border-box;
+            box-shadow: 0 0 24px rgba(52, 211, 153, .22), var(--shadow-md);
+        }
+        .search-form:focus-within { border-color: var(--primary); }
+        @property --jr-angle { syntax: "<angle>"; inherits: false; initial-value: 250deg; }
+
+        .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); max-width: 640px; margin-top: var(--sp-5); }
+        .stat { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "icon num" "icon label"; column-gap: var(--sp-3); align-items: center; padding: var(--sp-3); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+        .stat-icon { grid-area: icon; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary); }
+        .stat-icon svg { width: 20px; height: 20px; }
+        .stat-countries .stat-icon { background: var(--accent-soft); color: var(--accent); }
+        .stat-refresh .stat-icon { background: var(--highlight-soft); color: var(--star-active); }
+        .hero-stats .stat b { grid-area: num; font-size: var(--fs-xl); line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .stat-label { grid-area: label; font-size: var(--fs-xs); color: var(--text-secondary); }
+
+        #countryPills .pill { justify-content: flex-start; gap: var(--sp-2); }
+        #countryPills .pill .pill-count { margin-inline-start: auto; }
+        #countryPills .pill::before, #mobileCountries .chip::before { content: ""; flex-shrink: 0; width: 20px; height: 20px; background: center / contain no-repeat; }
+        /* flag artwork: Twemoji (c) Twitter, Inc and other contributors, CC-BY 4.0 */
+        #countryPills .pill[data-val="all"]::before, #mobileCountries .chip[data-val="all"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20fill%3D%22%2388C9F9%22%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2218%22/%3E%3Cpath%20fill%3D%22%235C913B%22%20d%3D%22M25.716%201.756c-1.022.568-1.872%201.528-3.028%201.181-1.875-.562-4.375-1.812-6-.25s-2%203%200%202.938%203.375-2.438%204.375-1.438.749%201.813-1.625%202.125S14.5%207%2013.125%207s-1.688.812-.75%201.688-.563.937-2.125%201.812.375%201.25%201.688%202%202.312-.188%202.875-1.438%202.981-2.75%203.99-2.562c1.01.188%201.01.688.822%201.562s.75.625.812-.375%201.188-1.75%202.062-1.812%201.625%201.188.625%201.812-2%201.125-.75%201.438%202.125%201.938.688%202.625-3.937%201.125-5.062.562-3.688-1.375-4.375-.938-1.062.89-1.875%201.195c-.812.305-4.125%201.805-4.188%203.743S7.438%2022.438%208.75%2022.5s4.5-.812%205.5-1.625%202.375-.625%202.812.312.125%201.5-.312%203%20.286%202.25.987%203.562c.701%201.312%201.263%202.062%201.263%203s1%201.875%202.5.312%202.875-4.625%203.5-5.75%201.125-3.625%201.875-4.125%201.938-1.688%201.062-1.5-2.625-.062-3.062-1.312-2.312-3.625-1.438-3.875%201.875%201.39%202.25%202.164c.375.774.875%201.711%201.625%201.961s2.375-1.673%202.875-1.961c.5-.289.125-1.476-.875-1.351s-2.312%200-2.312-.624%201.25-1.438%202.25-1.25%201.75.5%202.375%201.25%201.875%202.125%202.375%203%20.875%201%201.125-.562c.166-1.038.387-1.609.59-2.222-1.013-5.829-4.82-10.683-9.999-13.148z%22/%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="uae"]::before, #mobileCountries .chip[data-val="uae"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23068241%22%20d%3D%22M32%205H9v9h27V9c0-2.209-1.791-4-4-4z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M9%2014h27v8H9z%22/%3E%3Cpath%20fill%3D%22%23141414%22%20d%3D%22M9%2031h23c2.209%200%204-1.791%204-4v-5H9v9z%22/%3E%3Cpath%20fill%3D%22%23EC2028%22%20d%3D%22M4%205C1.791%205%200%206.791%200%209v18c0%202.209%201.791%204%204%204h5V5H4z%22/%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="ksa"]::before, #mobileCountries .chip[data-val="ksa"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23006C35%22%20d%3D%22M32%205H4C1.791%205%200%206.791%200%209v18c0%202.209%201.791%204%204%204h28c2.209%200%204-1.791%204-4V9c0-2.209-1.791-4-4-4z%22/%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22M8.919%2014.05c.632.06.283-1.069.512-1.274.043-.101.123-.102.129.026v.958c-.006.312.199.403.358.468.166-.013.276-.007.341.154l.078%201.658s.384.11.402-.933c.019-.612-.122-1.124-.039-1.243.003-.117.152-.124.256-.067.165.116.239.26.495.203.391-.107.625-.297.631-.597-.023-.285-.055-.57-.178-.855.017-.052-.075-.186-.058-.238.07.11.177.101.201%200-.066-.219-.169-.429-.337-.52-.138-.122-.34-.097-.414.157-.034.292.106.64.318.923.045.111.109.295.081.461-.113.064-.227.038-.321-.062%200%200-.311-.233-.311-.285.083-.528.019-.588-.027-.734-.032-.202-.128-.267-.206-.405-.078-.082-.183-.082-.233%200-.138.238-.074.75.026.979.071.21.181.343.129.343-.043.119-.131.091-.195-.046-.092-.284-.11-.707-.11-.898-.028-.236-.058-.741-.213-.869-.095-.129-.236-.067-.285.052-.01.234-.012.469.015.686.106.379.14.713.192%201.102.014.521-.301.226-.287-.032.073-.335.054-.863-.011-.997-.051-.133-.112-.167-.236-.145-.098-.008-.352.27-.424.73%200%200-.061.237-.087.448-.035.238-.191.406-.301-.033-.095-.319-.153-1.106-.312-.922-.046.615-.101%201.697.421%201.807z%22/%3E%3Cpath%20d%3D%22M9.87%2014.499c-.52.01-1.281.683-1.302%201.056.548-.264%201.087-.518%201.645-.79-.09-.135-.005-.256-.343-.266z%22/%3E%3Cpath%20d%3D%22M12.737%2016.516c.241-.803-.039-1.395.092-1.392.277.299.665.04.75-.064.037-.052.128-.086.192-.018.217.156.599.082.678-.192.046-.268.083-.546.092-.833-.177.055-.309.092-.321.165l-.037.238c-.015.077-.168.08-.174-.018-.067-.305-.345-.345-.513.128-.113.092-.317.11-.339-.027.027-.317-.101-.36-.357-.211-.082-.629-.165-1.23-.247-1.859.107-.003.205.076.302-.046-.107-.333-.333-1.013-.458-1.062-.061-.074-.113-.028-.192-.009-.134.043-.259.159-.22.384.159.965.263%201.7.421%202.665.024.113-.07.262-.192.247-.207-.14-.259-.424-.613-.412-.257.003-.55.281-.586.55-.043.213-.058.445%200%20.632.18.216.397.195.586.146.155-.064.284-.22.338-.183.037.045.009.558-.732.952-.449.201-.806.247-.998-.119-.119-.229.009-1.099-.284-.897-.867%202.235%202.03%202.545%202.354.092.031-.101.153-.202.174-.037-.067%202.222-2.241%202.375-2.61%201.676-.092-.165-.119-.531-.128-.751-.055-.437-.284-.269-.32.164-.037.241-.027.309-.027.54.115%201.755%202.915%201.001%203.369-.449zm-1.08-1.518c-.018.034-.097.02-.155.02-.066-.003-.097-.014-.137-.067-.018-.06.038-.117.063-.162.031-.053.198-.108.257.04.026.067.003.136-.028.169z%22/%3E%3Cpath%20d%3D%22M13.602%2013.009c.174-.064.999-1.007.999-1.007-.043-.037-.081-.064-.124-.101-.046-.04-.041-.08%200-.119.204-.119.139-.38.032-.499-.177-.08-.331-.054-.444.004-.143.137-.177.357-.064.495.11.052.22.163.147.224-.337.36-1.261.981-1.154%201.003.023.03.59.029.608%200zm.611-1.481c.053-.013.121.034.153.104.032.07.015.137-.037.15h-.002c-.052.013-.12-.034-.152-.104-.031-.071-.014-.137.038-.15zm-5.351%205.73c-.136.277-.193.087-.205-.068-.021-.294.007-.565.039-.779.034-.22%200-.153-.07-.064-.309.492-.336%201.228-.165%201.447.09.104.239.15.35.116.194-.084.279-.478.233-.621-.066-.101-.117-.117-.182-.031zm10.181-5.208c.356.478.694.965%201.025%201.461.065.43.112.85.14%201.267.055.804.071%201.674.021%202.521.15.006.393-.244.477-.609.055-.505-.02-1.404-.025-1.702-.005-.159-.015-.354-.027-.56.394.644.778%201.318%201.153%202.067.137-.064.107-.83.027-.938-.3-.643-.713-1.279-.845-1.523-.049-.09-.216-.346-.415-.639-.031-.336-.062-.608-.084-.698-.062-.428.177.047.144-.202-.077-.428-.315-.717-.593-1.109-.09-.127-.087-.153-.226.031-.058.131-.069.244-.066.351-.036-.053-.076-.108-.139-.185-.241-.207-.255-.219-.455-.388-.101-.072-.347-.202-.391.014-.022.191-.01.294.022.454.026.107.181.285.257.387zm.74-.024c.019.083.039.166.052.251l.015.081c-.059-.08-.108-.146-.131-.172-.164-.194-.028-.152.064-.16z%22/%3E%3Cpath%20d%3D%22M21.919%2016.693c-.348.363-.85.81-1.396%201.017-.059.066.146.349.41.349.443-.052.833-.301%201.194-.956.097-.152.267-.479.271-.733.033-1.486-.074-2.643-.297-3.717-.015-.104-.006-.227.012-.259.028-.034.126%200%20.178-.084.075-.078-.201-.718-.359-.964-.056-.11-.075-.184-.168.013-.098.16-.163.439-.155.699.211%201.463.276%202.744.414%204.207.011.141-.01.347-.104.428zm5.83-3.71c-.015-.104-.061-.346-.043-.377.028-.074.173.008.225-.077.076-.077-.374-.655-.531-.901-.057-.11-.076-.184-.169.013-.098.16-.132.447-.093.699.235%201.589.41%202.783.446%204.192-.021.134-.025.206-.088.374-.139.178-.292.4-.437.508-.144.107-.451.21-.552.289-.317.185-.318.396-.06.403.442-.052.966-.088%201.327-.634.097-.152.212-.565.217-.819.033-1.486-.019-2.596-.242-3.67zm-3.351%201.237c.004-.204.023-.474.034-.643.005-.063.02-.134.08-.15.061-.016.169.062.17-.004-.012-.129-.038-.321-.111-.412-.1-.148-.365-.112-.412.12.001.086.04.132.033.21-.012.044-.058.074-.167.022.018-.016-.071-.139-.071-.139-.085-.052-.199.003-.272.05-.041.074-.07.201-.024.33.12.227.539.612.74.616z%22/%3E%3Cpath%20d%3D%22M24.257%2012.481c.293.359.592.723.893%201.093.065.826.082%201.502.146%202.328-.009.35-.117.655-.22.699%200%200-.155.09-.259-.009-.076-.031-.379-.505-.379-.505-.155-.142-.257-.102-.367%200-.304.293-.441.843-.647%201.221-.054.085-.204.157-.371-.006-.423-.579-.175-1.402-.227-1.19-.377.425-.211%201.128-.126%201.28.124.248.225.408.467.531.22.162.392.06.486-.053.222-.231.225-.816.329-.934.072-.213.257-.177.346-.082.087.124.189.204.315.273.207.183.454.216.697.049.166-.093.275-.214.372-.453.108-.288.049-1.612.027-2.406.155.2.306.409.459.618.067.663.105%201.323.083%201.997-.016.135.47-.4.466-.654-.002-.205%200-.391%200-.566.234.352.462.715.676%201.099.134-.07.09-.825.005-.929-.247-.414-.576-.845-.803-1.153-.015-.039-.023-.083-.041-.12-.091-.211-.034-.381-.077-.605-.042-.225-.031-.561-.096-.828-.018-.104-.072-.438-.056-.469.026-.075.126.002.175-.084.073-.08-.253-.925-.419-1.167-.06-.108-.168-.071-.302.105-.123.116-.077.38-.03.631.117.608.215%201.191.299%201.768-.161-.215-.356-.469-.545-.713l-.008-.044c0-.011-.027-.524-.051-.646-.004-.049-.016-.064.036-.058.055.046.062.049.097.065.056.01.105-.085.072-.172l-.517-.952c-.041-.041-.095-.085-.16.011-.063.055-.13.155-.128.283.016.225.055.455.07.681l.022.122c-.023-.027-.051-.061-.063-.073-.439-.462.202-.075-.084-.432-.242-.266-.312-.349-.52-.509-.104-.067-.167-.195-.201.023-.013.191-.027.414-.015.575%200%20.092.093.26.174.36zm-8.901%201.079c.252.104.413-.376.517-.902.07-.148.124-.164.16-.088-.009.7.05.855.23%201.068.401.31.733.039.76.013l.312-.312c.069-.073.162-.078.26-.013.096.086.083.236.287.34.172.069.54.016.625-.132.115-.196.143-.264.195-.338.082-.109.222-.06.222-.026-.013.061-.095.122-.039.231.098.073.12.026.178.01.204-.098.356-.54.356-.54.009-.165-.083-.151-.143-.117-.078.047-.083.063-.161.111-.1.015-.293.081-.388-.067-.098-.178-.1-.426-.174-.605%200-.013-.13-.283-.009-.3.061.011.19.045.211-.063.063-.106-.137-.408-.273-.561-.119-.13-.284-.146-.443-.013-.112.103-.096.217-.118.326-.028.124-.022.278.105.443.111.219.314.502.247.898%200%200-.118.188-.325.164-.086-.019-.226-.056-.3-.606-.056-.417.014-1-.163-1.273-.064-.165-.11-.324-.266-.042-.042.111-.222.279-.091.626.107.219.15.576.102.974-.074.113-.09.151-.187.264-.136.146-.283.109-.396.054-.106-.071-.188-.108-.236-.334.009-.36.029-.95-.037-1.075-.097-.194-.257-.124-.326-.065-.329.301-.491.808-.59%201.211-.091.294-.188.21-.256.091-.166-.156-.177-1.373-.378-1.172-.323.914.182%201.918.532%201.82z%22/%3E%3Cpath%20d%3D%22M20.137%2015.524l-.096-.055-1.881-.009c-.097-.037-.068-.069%200-.095.449-.061%201.248-.191%201.301-.958-.009-.399-.172-.661-.662-.733-.359.028-.616.377-.575.76-.017.104.034.306-.071.329-.691.063-1.444.495-1.469.805-.042.029-.136-.055-.124-.187-.026-.535-.202-1.14-.475-1.606-.218-.218-.15-.146-.296-.043-.094.108-.111.182-.106.397%200%20.008.176.499.325.843.099.353.192.756.125%201.137-.232.504-.699.956-1.149%201.201-.232.075-.431.048-.48-.004-.143-.096-.136-.273-.125-.276.379-.265.813-.478%201.153-1.191.1-.272.13-.437.031-.858-.039-.158-.089-.286-.197-.398.061-.04.236.093.263.014-.04-.202-.177-.472-.331-.61-.135-.123-.282-.137-.406-.024-.14.078-.17.356-.103.6.074.184.275.215.419.584%200%20.008.052.276-.022.381-.059.184-.824.785-.866.812-.021.026-.012-.013-.015-.113-.005-.122.049-.41.034-.412-.249.161-.332.654-.377.8-.63.435-1.343.759-1.755%201.201-.215.335%201.478-.385%201.675-.472.044.032.039.183.157.318.176.238.548.385.913.294.61-.221.963-.637%201.321-1.098.051-.075.131-.132.205-.075.246.551.957.941%201.874.982.213-.259.11-.384.024-.438%200-.008-.453-.18-.522-.352-.042-.156.06-.293.264-.397.589-.071%201.168-.15%201.729-.33.006-.188.115-.47.19-.592.072-.124.111-.087.1-.132zm-1.547-1.172c.028-.047.121-.045.208.006.087.05.136.13.107.177-.028.048-.122.045-.209-.006-.087-.05-.134-.129-.106-.177zm-.757%201.9c-.202.069-.396.123-.396.415.075.406-.103.267-.208.211-.124-.089-.473-.304-.523-.768-.008-.111.079-.204.218-.204.209.057.518.061.786.089.219.014.328.186.123.257zm-6.967-4.505c.216.104.624.06.606-.29%200-.031-.008-.135-.011-.163-.044-.103-.164-.078-.192.029-.009.035.015.091-.016.109-.018.018-.087.007-.084-.089%200-.031-.023-.064-.036-.083-.014-.009-.022-.012-.047-.012-.03.001-.03.009-.046.035-.007.025-.017.051-.017.08-.004.034-.017.046-.042.052-.028%200-.022.003-.044-.012-.014-.015-.031-.021-.031-.046%200-.026-.006-.068-.014-.086-.012-.016-.031-.023-.053-.029-.118%200-.126.135-.119.187-.011.009-.015.251.146.318z%22/%3E%3Cpath%20d%3D%22M17.512%2014.027c0-.031-.023-.063-.036-.083-.014-.009-.022-.012-.047-.012-.03.001-.029.009-.046.035-.007.026-.017.051-.017.08-.003.035-.017.047-.042.052-.028%200-.022.003-.045-.011-.014-.015-.031-.021-.031-.046%200-.026-.006-.069-.014-.086-.012-.016-.031-.023-.053-.028-.118%200-.126.135-.12.186-.009.01-.014.251.147.319.217.103.732.043.606-.29%200-.031-.008-.135-.011-.164-.044-.103-.165-.077-.192.029-.008.035.016.091-.016.109-.016.018-.086.007-.083-.09zm3.397-.707c.216.104.623.06.605-.289%200-.031-.008-.135-.011-.164-.044-.103-.164-.077-.191.029-.009.035.015.091-.017.109-.018.018-.087.008-.084-.089%200-.031-.023-.064-.036-.083-.014-.009-.022-.012-.048-.012-.03.002-.029.009-.046.035-.007.026-.017.051-.017.08-.004.035-.017.047-.042.052-.028%200-.022.003-.045-.011-.014-.015-.03-.021-.03-.046%200-.026-.006-.069-.014-.087-.013-.016-.031-.023-.054-.028-.118%200-.126.135-.119.186-.007.01-.012.251.149.318zm.146-1.352c.077.216-.059.422.022.452.073.034.177-.223.215-.46.045-.192-.092-.585-.286-.666-.118-.028-.286.042-.232.2-.027.076.238.334.281.474zm1.995%205.064c.151.001.325-.345.399-.688.041-.472-.028-.759-.04-1.037-.013-.277-.313-2.392-.375-2.602-.073-.397.293-.053.253-.284-.127-.291-.442-.714-.542-.967-.06-.108-.034-.204-.168-.028-.123.405-.166.735-.119.987.318%201.66.644%203.04.592%204.619zm3.756-4.34c.035.108-.053.457.02.489.067.036.161-.241.196-.498.019-.141-.084-.633-.261-.721-.108-.03-.261.045-.211.217-.025.083.217.361.256.513zm-13.119%203.656c.065.027.154-.177.188-.366.019-.104-.081-.465-.25-.53-.104-.022-.246.006-.202.16-.005.083.23.183.244.376.034.08-.05.337.02.36zm-4.556-4.615c.033.083-.033.348.036.373.063.028.152-.184.185-.379.019-.108.004-.474-.246-.549-.103-.023-.246.034-.199.165-.024.062.187.274.224.39zm4.902%201.173c-.191.104-.266.412-.146.591.111.159.287.1.311.1.188.023.299-.352.299-.352s.006-.105-.217.094c-.094.018-.106-.017-.129-.071-.02-.097-.016-.195.029-.292.032-.093-.04-.134-.147-.07zm1.442-1.153c.071-.052.095-.086.118-.174.029-.146-.155.069-.178-.094-.041-.151.077-.213.189-.359.004-.101.002-.172-.135-.09-.096.065-.288.263-.294.491-.006.129-.03.128.055.21.061.089.122.08.245.016zm1.299.078c.124-.336.124-.478.133-.621-.038-.217-.185-.21-.282.031-.042.091-.091.57-.083.57-.033.143.149.204.232.02zm8.17%202.383s-1.003.713-1.027.738c-.1.088-.05.4%200%20.364.071.028%201.08-.657%201.06-.737.047.002.07-.401-.033-.365zm-.123%201.934c.067.036.244-.183.237-.456.02-.141-.051-.658-.227-.746-.108-.03-.252.062-.202.233-.025.082.124.369.163.521.035.109-.044.416.029.448zm-5.68%201.496c0%20.009.085.082.185.024.21-.081.342-.159.636-.224.077-.001.072-.208-.05-.215-.159.008-.307.016-.466.142-.098.022-.114-.037-.136-.091-.024-.133.055-.225.038-.324.006.006-.091-.083-.19-.033-.005%200-.221.146-.29.248-.043.033-.038.061-.025.116.033.076.092.053.158.017.088-.012.13.046.123.151-.042.133.017.182.017.189zm6.551.166c-.033.057-.055.143.047.17.188.053.621-.229.621-.234.07-.053.047-.152.041-.152-.041-.047-.133-.02-.195-.027-.029%200-.127-.015-.08-.101.038-.053.052-.086.078-.151.029-.065.004-.108-.102-.143-.107-.02-.15-.01-.269%200-.064.014-.086.042-.098.12.005.118.076.112.15.159.043.055.071.105-.003.194-.07.065-.119.101-.19.165zM25.5%2023H24v-.5c0-.276-.224-.5-.5-.5s-.5.224-.5.5v.5H11s0%201%203%201h9v.5c0%20.276.224.5.5.5s.5-.224.5-.5V24h1v.5c0%20.276.224.5.5.5s.5-.224.5-.5v-1c0-.276-.224-.5-.5-.5z%22/%3E%3C/g%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="egypt"]::before, #mobileCountries .chip[data-val="egypt"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23141414%22%20d%3D%22M36%2027c0%202.209-1.791%204-4%204H4c-2.209%200-4-1.791-4-4V9c0-2.209%201.791-4%204-4h28c2.209%200%204%201.791%204%204v18z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M0%2013h36v10H0z%22/%3E%3Cpath%20fill%3D%22%23CE1225%22%20d%3D%22M32%205H4C1.791%205%200%206.791%200%209v4h36V9c0-2.209-1.791-4-4-4z%22/%3E%3Cpath%20fill%3D%22%23BF9300%22%20d%3D%22M14.75%2021.562s.016.25.234.375c0%200-.062.188.172.297.234.109%201.078.281%202.547.281s2.297-.156%202.516-.266c.219-.109.234-.359.234-.359s.234-.125.219-.281c-.016-.156-.328-.328-.328-.328s-.078-.203-.297-.281c-.219-.078-.922.344-2.266.281-1.344-.062-2.109-.266-2.359-.25-.25.016-.359.266-.359.266s-.282.125-.313.265z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M14.922%2021.547c-.013.093.188.297.188.297s0%20.234.203.297%201.031.219%202.375.203c1.344-.016%202.297-.094%202.406-.188.109-.094.203-.297.203-.297s.219-.156.203-.281-.328-.203-.328-.203-.088-.188-.192-.266-.776.312-2.214.312c-1.407%200-2.219-.344-2.359-.328-.141.016-.234.281-.234.281s-.235.064-.251.173z%22/%3E%3Cpath%20fill%3D%22%23BF9300%22%20d%3D%22M20.859%2015.484s-.031-.734-.703-.641c-.672.094-.719.422-1.438.5l-.148.014c-.108-.285-.196-.697-.196-1.014%200-.469.141-.672-.344-.906-.484-.234-.578-.016-.578-.016s-.375-.188-.547-.047c-.172.141-.078.5%200%20.391.078-.109.391.203.391.203.106.519-.195%201.081-.401%201.394-.071-.007-.128-.01-.208-.019-.719-.078-.766-.406-1.438-.5-.672-.094-.703.641-.703.641l-.266%205.672.547-.422.003-.067%201.138-1.011.19-.19-.471%201.377s-.719-.047-.516.531c0%200%20.109-.328.297-.266s.734.203.734.203l.188.297.234-.219.734-.031s.234.062.219.266c.049-.113.055-.206.037-.283l.221-.015c-.022.08-.018.178.034.299-.016-.203.219-.266.219-.266l.734.031.235.219.188-.297s.546-.141.733-.203.297.266.297.266c.203-.578-.516-.531-.516-.531l-.449-1.313.126.126%201.138%201.011.003.067.547.422-.265-5.673zm-3.107%203.438c-1.127-.696-1.22-2.453-1.22-2.453s.697-.036%201.203-.391c.456.405%201.234.359%201.234.359s-.053%201.764-1.217%202.485zm2.576-3.656l-.953.906-.16.064c-.164.006-.962.008-1.465-.439-.625.438-1.484.469-1.484.469l-.133-.053-1.055-.947-.277.114c.012-.113.074-.367.418-.317.564.081.797.391%201.391.453l.168.017-.059.076c.092%200%20.228-.027.328-.049l.113.011-.051.178c.08-.024.196-.093.291-.154l.26.025.059.082.198-.099.133-.013c.115.067.279.127.279.127l.031-.156c.141.094.375.094.375.094-.027-.022-.054-.078-.082-.126l.144-.015c.594-.062.826-.372%201.391-.453.344-.049.406.204.418.317l-.278-.112z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M17.375%2018.891l-.563%202.14-.937-.187.969-2.75zm.699%200l.562%202.14.938-.187-.969-2.75z%22/%3E%3Cpath%20fill%3D%22%23BF9300%22%20d%3D%22M16.766%2016.641s.078.906.484%201.609v-1.812s-.266.156-.484.203zm1.953.031s-.078.906-.484%201.609v-1.812c-.001%200%20.265.156.484.203z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M16.953%2013.578s.109-.109.422.109c.203.142.383.25.383.25s.128-.135.316-.104c.188.031.083.292.114.838.031.547.25.781.25.781l-.266-.156.016.172-.297-.141-.141.203-.141-.219-.228.139-.069-.186-.266.141s.391-.484.422-1.016c.009-.159-.031-.516-.031-.516s-.249-.311-.484-.295z%22/%3E%3Cpath%20fill%3D%22%23BF9300%22%20d%3D%22M15.547%2021.656c-.179.107-.109.172%200%20.219s.765.126%202.094.156c1.359.031%202.203-.125%202.312-.188.109-.062.125-.172-.062-.203-.188-.031-1.125.125-2.266.125-1.406.001-2-.156-2.078-.109z%22/%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="qatar"]::before, #mobileCountries .chip[data-val="qatar"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%238D1B3D%22%20d%3D%22M32%205H11v26h21c2.209%200%204-1.791%204-4V9c0-2.209-1.791-4-4-4z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M11%2028.111l5.295-1.444L11%2025.222l5.295-1.444L11%2022.333l5.295-1.444L11%2019.444%2016.295%2018%2011%2016.556l5.295-1.444L11%2013.667l5.295-1.444L11%2010.778l5.295-1.445L11%207.889l5.295-1.444L11%205H4C1.791%205%200%206.791%200%209v18c0%202.209%201.791%204%204%204h7l5.295-1.444L11%2028.111z%22/%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="kuwait"]::before, #mobileCountries .chip[data-val="kuwait"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23007A3D%22%20d%3D%22M32%205H4C1.791%205%200%206.791%200%209v4.5h36V9c0-2.209-1.791-4-4-4z%22/%3E%3Cpath%20fill%3D%22%23CE1126%22%20d%3D%22M0%2027c0%202.209%201.791%204%204%204h28c2.209%200%204-1.791%204-4v-4.5H0V27z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M0%2013.5h36v9H0z%22/%3E%3Cpath%20fill%3D%22%23141414%22%20d%3D%22M1.205%206.138C.462%206.865%200%207.879%200%209v18c0%201.122.462%202.135%201.205%202.862L9%2022.5v-9L1.205%206.138z%22/%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="bahrain"]::before, #mobileCountries .chip[data-val="bahrain"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M15%206L8%205H4C1.791%205%200%206.791%200%209v18c0%202.209%201.791%204%204%204h4l7-1V6z%22/%3E%3Cpath%20fill%3D%22%23CE1126%22%20d%3D%22M32%205H8l6.081%202.6L8%2010.2l6.081%202.6L8%2015.4l6.081%202.6L8%2020.6l6.081%202.6L8%2025.8l6.081%202.6L8%2031h24c2.209%200%204-1.791%204-4V9c0-2.209-1.791-4-4-4z%22/%3E%3C/svg%3E"); }
+        #countryPills .pill[data-val="oman"]::before, #mobileCountries .chip[data-val="oman"]::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22green%22%20d%3D%22M8%2031h24c2.209%200%204-1.791%204-4v-4H8v8z%22/%3E%3Cpath%20fill%3D%22%23EEE%22%20d%3D%22M32%205H8v8h28V9c0-2.209-1.791-4-4-4z%22/%3E%3Cpath%20fill%3D%22%23DB161B%22%20d%3D%22M36%2013H9V5H4C1.791%205%200%206.791%200%209v18c0%202.209%201.791%204%204%204h5v-8h27V13z%22/%3E%3Cg%20fill%3D%22%23EEE%22%3E%3Cpath%20d%3D%22M3.625%208.453c.313.567.313.789.222.839-.09.05-.238-.09-.55-.657-.313-.567-.672-1.345-.582-1.395.091-.051.597.647.91%201.213zm1.891-.349c-.313.567-.493%201.067-.402%201.117.09.05.417-.369.73-.935.312-.567.493-1.067.402-1.117-.091-.05-.418.369-.73.935zm-.563.912l-.297-1.422-.028-.006c.103-.049.184-.126.184-.237%200-.16-.147-.289-.328-.289s-.328.13-.328.29c0%20.108.075.193.175.243l-.284%201.436.906-.015z%22/%3E%3Cpath%20d%3D%22M6.703%2011.766c-.271-.226-1.349-1.159-1.861-1.716.046-.16.073-.332.062-.516h.017v.008h.891v.172h1.094v-.531H5.812v.172h-.89v.008h-.031v-.269h-.813v.269H3.75v.016h-.641v-.22H2.078v.578h1.031v-.218h.641v.016h.276l-.036.374s-1.039.046-1.318.091c-.688.109-.469.312.094.5.259.086.517.12.761.133-.397.424-1.207%201.053-1.402%201.164-.219.125-.219.281.203.188.409-.091%201.355-.926%201.684-1.348l.285-.012c.15-.006.269-.1.369-.224.427.505%201.264%201.254%201.6%201.458.359.219.527.214.654.193.127-.021.064-.052-.217-.286z%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+        .job-source { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 0 var(--sp-2); min-height: 24px; border: 1px solid var(--border-subtle); border-radius: var(--radius-full); font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+        .job-source bdi { color: var(--accent); font-weight: 600; }
+
+        @media (max-width: 959px) {
+            .hero { grid-template-columns: minmax(0, 1fr); }
+            .hero-visual-wrap { display: none; }
+        }
+        @media (max-width: 767px) {
+            .hero-top { margin-bottom: var(--sp-3); }
+            .hero-stats { gap: var(--sp-2); margin-top: var(--sp-4); }
+            .stat { grid-template-columns: auto auto; grid-template-areas: "icon num" "label label"; justify-content: center; align-items: center; column-gap: var(--sp-2); row-gap: var(--sp-1); padding: var(--sp-2) var(--sp-1); text-align: center; }
+            .stat-icon { width: 28px; height: 28px; }
+            .stat-icon svg { width: 16px; height: 16px; }
+            .hero-stats .stat b { font-size: var(--fs-lg); }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .motion-toggle { display: grid; }
+            .hero-art { animation: jrFloat3 6s ease-in-out infinite; }
+            .radar-sweep i { opacity: 1; animation: jrSpin 5s linear infinite; }
+            .radar-hub { animation: jrBlip 2.4s ease-out infinite; }
+            .radar-ping { animation: jrBlip 2.4s ease-out infinite; }
+            .search-form { animation: jrOrbit 4s linear infinite; }
+            .jr-paused .hero-art, .jr-paused .hero-art *, .jr-paused .search-form { animation-play-state: paused !important; }
+        }
+        @keyframes jrFloat3 { 50% { transform: translateY(-10px); } }
+        @keyframes jrSpin { to { transform: rotate(360deg); } }
+        @keyframes jrBlip { 0% { opacity: .9; transform: scale(.35); } 80%, 100% { opacity: 0; transform: scale(1.5); } }
+        @keyframes jrOrbit { from { --jr-angle: 250deg; } to { --jr-angle: 610deg; } }
     </style>
 </head>
 <body>
@@ -1201,7 +1268,13 @@
     <main class="container" id="main-content" tabindex="-1">
         <header class="hero">
             <div class="hero-copy">
-                <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span><span id="freshLabel">آخر تحديث</span> · <span id="lastCheckedText">4 ديسمبر 2026</span></span></p>
+                <div class="hero-top">
+                    <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span><span id="freshLabel">آخر تحديث</span> · <span id="lastCheckedText">4 ديسمبر 2026</span></span></p>
+                    <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" aria-label="إيقاف الحركة المستمرة" title="إيقاف الحركة المستمرة">
+                        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+                    </button>
+                </div>
                 <h1>كل وظائف <span dir="ltr" class="hero-en-term">UX/UI</span> المفتوحة <br>في الخليج ومصر، في مكان واحد</h1>
                 <p class="hero-subtitle">شواغر تصميم المنتجات وتجربة المستخدم، مُتحقَّق أنها مفتوحة، بروابط تقديم مباشرة. مجاني بالكامل.</p>
                 <form class="search-form" role="search" onsubmit="submitSearch(event)">
@@ -1213,16 +1286,24 @@
                     <button type="submit" class="btn-search">بحث</button>
                 </form>
                 <ul class="hero-stats">
-                    <li><b class="num" id="totalJobsKpi">109</b> وظيفة مفتوحة</li>
-                    <li><b class="num" id="countriesStat">7</b> دول</li>
-                    <li>تحديث كل <b class="num">48</b> ساعة</li>
+                    <li class="stat stat-jobs"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><b class="num" id="totalJobsKpi">109</b><span class="stat-label">وظيفة مفتوحة</span></li>
+                    <li class="stat stat-countries"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b class="num" id="countriesStat">7</b><span class="stat-label">دول</span></li>
+                    <li class="stat stat-refresh"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></span><b class="num">48</b><span class="stat-label">ساعة بين التحديثات</span></li>
                 </ul>
             </div>
             <div class="hero-visual-wrap">
-                <picture>
-                    <source srcset="hero-scout.webp" type="image/webp">
-                    <img src="hero-scout.png" alt="صورة تعبيرية تجسد نشاط الباحث الذكي: رادار يمسح شواغر تجربة المستخدم وتصميم المنتجات في دول الخليج ومصر ويتحقق من روابط التقديم" class="hero-visual-img" width="280" height="200" loading="lazy" decoding="async">
-                </picture>
+                <div class="hero-art">
+                    <picture>
+                        <source media="(max-width: 959px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                        <source srcset="hero-radar.webp" type="image/webp">
+                        <img src="hero-radar.png" alt="رادار يمسح خريطة الخليج ومصر بحثاً عن وظائف تصميم تجربة المستخدم والمنتجات" class="hero-visual-img" width="560" height="420" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="radar-fx" aria-hidden="true">
+                        <span class="radar-sweep"><i></i></span>
+                        <span class="radar-hub"></span>
+                        <span class="radar-ping violet" style="left:29.8%;top:47.3%;animation-delay:0s"></span><span class="radar-ping green" style="left:38.6%;top:56.6%;animation-delay:0.6s"></span><span class="radar-ping violet" style="left:57.4%;top:52.7%;animation-delay:1.2s"></span><span class="radar-ping amber" style="left:63.4%;top:61.4%;animation-delay:1.8s"></span>
+                    </div>
+                </div>
             </div>
         </header>
 
@@ -1329,7 +1410,7 @@
                         <div class="company-avatar" aria-hidden="true">PF</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4482868220')">Senior Product Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">Property Finder</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span></div>
+                            <div class="job-meta"><span dir="auto">Property Finder</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Senior Product Design</span><span class="skill-pill" dir="auto">Marketplace UX</span></div>
                         </div>
                         <div class="job-side">
@@ -1344,7 +1425,7 @@
                         <div class="company-avatar" aria-hidden="true">NB</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('sr-nexton-744000165055399')">Senior Product Designer – Motion (M/F)</button></h3>
-                            <div class="job-meta"><span dir="auto">NEXTON (Banking Client)</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span></div>
+                            <div class="job-meta"><span dir="auto">NEXTON (Banking Client)</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>SmartRecruiters</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Product Design</span><span class="skill-pill" dir="auto">Motion &amp; Micro-interactions</span></div>
                         </div>
                         <div class="job-side">
@@ -1359,7 +1440,7 @@
                         <div class="company-avatar" aria-hidden="true">MM</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495454527')">Head of Product Design &amp; Experience</button></h3>
-                            <div class="job-meta"><span dir="auto">Manpower Middle East</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span></div>
+                            <div class="job-meta"><span dir="auto">Manpower Middle East</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Head of Product Design</span><span class="skill-pill" dir="auto">FinTech UX</span></div>
                         </div>
                         <div class="job-side">
@@ -1374,7 +1455,7 @@
                         <div class="company-avatar" aria-hidden="true">SE</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4497104072')">UX Lead (Dubai only, contract)</button></h3>
-                            <div class="job-meta"><span dir="auto">Selecto</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span></div>
+                            <div class="job-meta"><span dir="auto">Selecto</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">UX Leadership</span><span class="skill-pill" dir="auto">Product Discovery</span></div>
                         </div>
                         <div class="job-side">
@@ -1389,7 +1470,7 @@
                         <div class="company-avatar" aria-hidden="true">QI</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4498180548')">Senior UX/UI Designer m/f/d</button></h3>
-                            <div class="job-meta"><span dir="auto">Qarbon IT</span><span aria-hidden="true">·</span><span>الرياض، السعودية</span></div>
+                            <div class="job-meta"><span dir="auto">Qarbon IT</span><span aria-hidden="true">·</span><span>الرياض، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Senior UX/UI Design</span><span class="skill-pill" dir="auto">Design Systems</span></div>
                         </div>
                         <div class="job-side">
@@ -1404,7 +1485,7 @@
                         <div class="company-avatar" aria-hidden="true">BA</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495486190')">E-commerce Conversion &amp; UX Specialist JD</button></h3>
-                            <div class="job-meta"><span dir="auto">Baytonia</span><span aria-hidden="true">·</span><span>جدة، السعودية</span></div>
+                            <div class="job-meta"><span dir="auto">Baytonia</span><span aria-hidden="true">·</span><span>جدة، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">E-commerce UX</span><span class="skill-pill" dir="auto">Conversion Optimization (CRO)</span></div>
                         </div>
                         <div class="job-side">
@@ -1419,7 +1500,7 @@
                         <div class="company-avatar" aria-hidden="true">QP</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495490589')">UI/UX Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">QNBeyond Plus</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span></div>
+                            <div class="job-meta"><span dir="auto">QNBeyond Plus</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Banking UI/UX</span><span class="skill-pill" dir="auto">Design Systems</span></div>
                         </div>
                         <div class="job-side">
@@ -1434,7 +1515,7 @@
                         <div class="company-avatar" aria-hidden="true">SI</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4463511891')">Lead Product Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">Siemens</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span></div>
+                            <div class="job-meta"><span dir="auto">Siemens</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Lead Product Design</span><span class="skill-pill" dir="auto">Enterprise UX</span></div>
                         </div>
                         <div class="job-side">
@@ -1449,7 +1530,7 @@
                         <div class="company-avatar" aria-hidden="true">SI</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4463519818')">Product Designer II</button></h3>
-                            <div class="job-meta"><span dir="auto">Siemens</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span></div>
+                            <div class="job-meta"><span dir="auto">Siemens</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Product Design</span><span class="skill-pill" dir="auto">Enterprise UI/UX</span></div>
                         </div>
                         <div class="job-side">
@@ -1464,7 +1545,7 @@
                         <div class="company-avatar" aria-hidden="true">AX</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4496974334')">Senior UX Writer</button></h3>
-                            <div class="job-meta"><span dir="auto">Axis</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span></div>
+                            <div class="job-meta"><span dir="auto">Axis</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">UX Writing</span><span class="skill-pill" dir="auto">Content Design</span></div>
                         </div>
                         <div class="job-side">
@@ -1479,7 +1560,7 @@
                         <div class="company-avatar" aria-hidden="true">TL</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4497647440')">UX Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">teraleads</span><span aria-hidden="true">·</span><span>الإمارات (عن بُعد)</span></div>
+                            <div class="job-meta"><span dir="auto">teraleads</span><span aria-hidden="true">·</span><span>الإمارات (عن بُعد)</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">AI Product UX/UI</span><span class="skill-pill" dir="auto">Design Systems</span></div>
                         </div>
                         <div class="job-side">
@@ -1494,7 +1575,7 @@
                         <div class="company-avatar" aria-hidden="true">TW</div>
                         <div class="job-main">
                             <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495169249')">Digital Banking Senior UI/UX</button></h3>
-                            <div class="job-meta"><span dir="auto">TAWANTECH</span><span aria-hidden="true">·</span><span>الرياض، السعودية</span></div>
+                            <div class="job-meta"><span dir="auto">TAWANTECH</span><span aria-hidden="true">·</span><span>الرياض، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
                             <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Digital Banking UX</span><span class="skill-pill" dir="auto">Design Tokens</span></div>
                         </div>
                         <div class="job-side">
@@ -5570,6 +5651,13 @@
             return SOURCE_LABELS[source] || source || 'بوابة مباشرة';
         }
 
+        function getSiteName(job) {
+            if (job.source !== 'Direct Portal') return getSourceLabel(job.source);
+            const host = String(job.url || '');
+            const ats = [['ashbyhq', 'Ashby'], ['greenhouse', 'Greenhouse'], ['smartrecruiters', 'SmartRecruiters'], ['workable', 'Workable']].find(([key]) => host.includes(key));
+            return ats ? ats[1] : 'موقع الشركة';
+        }
+
         function getShortDeadline(deadline) {
             const d = (deadline || '').trim();
             if (!d || d.includes('مفتوح')) return 'مفتوح';
@@ -6011,7 +6099,7 @@
                     <div class="company-avatar" aria-hidden="true">${escapeHtml(job.initials || 'UX')}</div>
                     <div class="job-main">
                         <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('${safeId}')">${escapeHtml(job.title)}</button></h3>
-                        <div class="job-meta"><span dir="auto">${escapeHtml(job.company)}</span><span aria-hidden="true">·</span><span>${escapeHtml(job.location)}</span></div>
+                        <div class="job-meta"><span dir="auto">${escapeHtml(job.company)}</span><span aria-hidden="true">·</span><span>${escapeHtml(job.location)}</span><span class="job-source">عبر <bdi>${escapeHtml(getSiteName(job))}</bdi></span></div>
                         <div class="meta-tags">
                             ${isJobNew(job) ? '<span class="meta-tag tag-new">جديد</span>' : ''}
                             <span class="meta-tag">${escapeHtml(getSectorLabel(job))}</span>
@@ -6353,6 +6441,19 @@
         renderJobs();
         countUp('totalJobsKpi');
         countUp('countriesStat');
+
+        // pause / resume the continuous motion (remembered per visitor)
+        const motionToggle = document.getElementById('motionToggle');
+        function setMotionPaused(paused) {
+            document.documentElement.classList.toggle('jr-paused', paused);
+            motionToggle.setAttribute('aria-pressed', String(paused));
+        }
+        motionToggle.addEventListener('click', () => {
+            const paused = motionToggle.getAttribute('aria-pressed') !== 'true';
+            setMotionPaused(paused);
+            try { localStorage.setItem('jr-motion-paused', paused ? '1' : ''); } catch (e) {}
+        });
+        try { setMotionPaused(localStorage.getItem('jr-motion-paused') === '1'); } catch (e) {}
     </script>
 </body>
 </html>
