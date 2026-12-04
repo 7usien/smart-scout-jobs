@@ -1112,6 +1112,65 @@
                 padding: var(--sp-3);
             }
         }
+            /* jr-motion: decorative only. Ambient loops stop within ~5s (WCAG 2.2.2); hover replays them. */
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-copy > * { animation: jrRise .5s cubic-bezier(.16,1,.3,1) backwards; }
+            .hero-copy > :nth-child(2) { animation-delay: .06s; }
+            .hero-copy > :nth-child(3) { animation-delay: .12s; }
+            .hero-copy > :nth-child(4) { animation-delay: .18s; }
+            .hero-copy > :nth-child(5) { animation-delay: .24s; }
+            .hero::before { animation: jrGlow 2.5s ease-in-out 2; }
+            .hero-en-term {
+                background: linear-gradient(100deg, var(--accent) 20%, var(--primary) 50%, var(--accent) 80%);
+                background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+                animation: jrShimmer 2.4s ease-in-out .3s 2;
+            }
+            .pulse-dot { position: relative; }
+            .pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--primary); opacity: 0; animation: jrPing 1.6s ease-out 3; }
+
+            .hero-visual-wrap { position: relative; isolation: isolate; animation: jrRise .7s cubic-bezier(.16,1,.3,1) .15s backwards; }
+            .hero-visual-wrap::before, .hero-visual-wrap::after {
+                content: ""; position: absolute; z-index: -1; top: 0; left: 40px; width: 200px; height: 200px;
+                border-radius: 50%; border: 1px solid var(--primary); opacity: 0; pointer-events: none;
+                animation: jrRadar 2.2s ease-out 2;
+            }
+            .hero-visual-wrap::after { border-color: var(--accent); animation-delay: .6s; }
+            .hero-visual-img { animation: jrFloat 2.5s ease-in-out 2; }
+            .hero-visual-wrap:hover::before, .hero-visual-wrap:hover::after { animation: jrRadarLoop 2.2s ease-out infinite; }
+            .hero-visual-wrap:hover::after { animation-delay: .6s; }
+            .hero-visual-wrap:hover .hero-visual-img { animation: jrFloatLoop 2.5s ease-in-out infinite; }
+
+            .search-form { transition: border-color .2s, box-shadow .25s; }
+            .search-form:focus-within { box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md); }
+            .pill, .switch-row, .btn-load-more, .btn-search, .btn-star, .btn-apply, .company-avatar { transition: background-color .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s; }
+            .btn-search:active, .btn-apply:active, .btn-star:active, .btn-load-more:active { transform: scale(.96); }
+            .btn-apply svg { transition: transform .2s; }
+            .btn-apply:hover svg { transform: translate(-2px, -2px); }
+
+            .job-card { transition: border-color .2s, background-color .2s, transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+            .job-card.reveal { opacity: 0; }
+            .job-card.reveal.in { opacity: 1; animation: jrRise .45s cubic-bezier(.16,1,.3,1) backwards; }
+            .btn-star.pop { animation: jrPop .4s ease; }
+
+            .modal-overlay.active { animation: jrFade .2s ease backwards; }
+            .modal-overlay.active .modal-card { animation: jrModal .32s cubic-bezier(.16,1,.3,1) backwards; }
+        }
+        @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+            .job-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 10px 28px rgba(52, 211, 153, .12); }
+            .job-card:hover .company-avatar { transform: scale(1.06); border-color: var(--accent); }
+            .btn-search:hover { box-shadow: 0 4px 16px rgba(52, 211, 153, .35); }
+        }
+        @keyframes jrRise { from { opacity: 0; transform: translateY(14px); } }
+        @keyframes jrFade { from { opacity: 0; } }
+        @keyframes jrModal { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+        @keyframes jrGlow { 50% { opacity: .45; } }
+        @keyframes jrShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+        @keyframes jrPing { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+        @keyframes jrRadar { from { opacity: .5; transform: scale(.55); } to { opacity: 0; transform: scale(1.18); } }
+        @keyframes jrRadarLoop { from { opacity: .5; transform: scale(.55); } to { opacity: 0; transform: scale(1.18); } }
+        @keyframes jrFloat { 50% { transform: translateY(-8px); } }
+        @keyframes jrFloatLoop { 50% { transform: translateY(-8px); } }
+        @keyframes jrPop { 40% { transform: scale(1.25) rotate(-8deg); } }
     </style>
 </head>
 <body>
@@ -5781,6 +5840,7 @@
             safeSaveFavorites(favorites);
             updateFavCountBadge();
             renderJobs();
+            if (idx === -1) document.querySelector(`.job-card[data-job-id="${CSS.escape(id)}"] .btn-star`)?.classList.add('pop');
         }
 
         function toggleFavoritesFilter() {
@@ -5857,6 +5917,43 @@
             return filtered;
         }
 
+        // jr-motion: card reveal on scroll (once per job) and one-time stat count-up
+        const motionOK = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealedJobs = new Set();
+        const cardObserver = motionOK ? new IntersectionObserver(entries => {
+            entries.filter(e => e.isIntersecting).forEach((entry, i) => {
+                const card = entry.target;
+                cardObserver.unobserve(card);
+                revealedJobs.add(card.dataset.jobId);
+                card.style.animationDelay = `${Math.min(i, 5) * 60}ms`;
+                card.classList.add('in');
+                card.addEventListener('animationend', e => {
+                    if (e.target !== card) return;
+                    card.classList.remove('reveal', 'in');
+                    card.style.animationDelay = '';
+                });
+            });
+        }) : null;
+
+        function revealCard(card) {
+            if (!cardObserver || revealedJobs.has(card.dataset.jobId)) return;
+            card.classList.add('reveal');
+            cardObserver.observe(card);
+        }
+
+        function countUp(id) {
+            const el = document.getElementById(id);
+            const end = el ? parseInt(el.textContent, 10) : 0;
+            if (!motionOK || !end) return;
+            const start = performance.now();
+            const step = now => {
+                const t = Math.min((now - start) / 900, 1);
+                el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+                if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+
         function renderJobs() {
             const filtered = filterAndSortJobs();
             const totalAll = jobsData.length;
@@ -5881,6 +5978,7 @@
             if (btnLoadMore) btnLoadMore.style.display = displayedCount >= filtered.length ? 'none' : 'inline-flex';
 
             const grid = document.getElementById('jobsGrid');
+            cardObserver?.disconnect();
             grid.innerHTML = '';
 
             if (filtered.length === 0) {
@@ -5903,6 +6001,7 @@
 
                 const card = document.createElement('article');
                 card.className = 'job-card';
+                card.dataset.jobId = job.id;
                 card.onclick = (e) => {
                     if (e.target.closest('a') || e.target.closest('button')) return;
                     openJobDetailModal(job.id);
@@ -5933,6 +6032,7 @@
                     </div>
                 `;
                 grid.appendChild(card);
+                revealCard(card);
             });
         }
 
@@ -6251,6 +6351,8 @@
         updateDynamicStats();
         buildMobileCountries();
         renderJobs();
+        countUp('totalJobsKpi');
+        countUp('countriesStat');
     </script>
 </body>
 </html>
