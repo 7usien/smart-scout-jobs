@@ -1193,8 +1193,8 @@
         @property --jr-angle { syntax: "<angle>"; inherits: false; initial-value: 250deg; }
 
         .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); max-width: 640px; margin-top: var(--sp-5); }
-        .stat { --stat-color: var(--primary); --stat-soft: var(--primary-soft); position: relative; overflow: hidden; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "icon num" "icon label"; column-gap: var(--sp-3); align-content: center; align-items: center; padding: var(--sp-4) var(--sp-3); background: linear-gradient(225deg, var(--stat-soft), transparent 70%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-        .stat::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: var(--sp-4); height: 2px; background: linear-gradient(90deg, transparent, var(--stat-color), transparent); }
+        .stat { --stat-color: var(--primary); --stat-soft: var(--primary-soft); position: relative; overflow: hidden; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "icon num" "icon label"; column-gap: var(--sp-3); align-content: center; align-items: center; padding: var(--sp-4) var(--sp-3); background: linear-gradient(225deg, var(--stat-soft), transparent 70%), var(--bg-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+        .stat::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--jr-angle), var(--stat-color), var(--border-hover) 30%, var(--border-hover) 70%, var(--stat-color)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
         .stat-countries { --stat-color: var(--accent); --stat-soft: var(--accent-soft); }
         .stat-refresh { --stat-color: var(--star-active); --stat-soft: var(--highlight-soft); }
         .stat-icon { grid-area: icon; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--stat-soft); border: 1px solid var(--stat-soft); color: var(--stat-color); }
@@ -1239,7 +1239,8 @@
             .radar-hub { animation: jrBlip 2.4s ease-out infinite; }
             .radar-ping { animation: jrBlip 2.4s ease-out infinite; }
             .search-form { animation: jrOrbit 8s linear infinite; }
-            .jr-paused .hero-art, .jr-paused .hero-art *, .jr-paused .search-form { animation-play-state: paused !important; }
+            .stat::before { animation: jrOrbit 6s linear infinite; }
+            .jr-paused .hero-art, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before { animation-play-state: paused !important; }
         }
         @keyframes jrFloat3 { 50% { transform: translateY(-10px); } }
         @keyframes jrSpin { to { transform: rotate(360deg); } }
