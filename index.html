@@ -1475,6 +1475,40 @@
 
     </script>
     <!-- UI:END -->
+    <!-- MOBILE-FIX:START -->
+    <style>
+    /* chat bubble never covers dialogs / filter sheet actions */
+    body:has(.modal-overlay.active) #dify-chatbot-bubble-button,
+    body:has(.filters-panel.open) #dify-chatbot-bubble-button { display: none !important; }
+    @media (max-width: 767px) {
+      /* job & about dialogs become a bottom sheet with a sticky action bar */
+      .modal-overlay { padding: 0; align-items: flex-end; }
+      .modal-card { max-width: none; max-height: 92vh; max-height: 92dvh; border-radius: 20px 20px 0 0; border-bottom: 0; padding: var(--sp-4) var(--sp-4) 0; }
+      .modal-close { top: var(--sp-3); left: var(--sp-3); }
+      .modal-header { align-items: flex-start; padding-left: 52px; margin-bottom: var(--sp-3); }
+      .modal-header .company-avatar { width: 44px; height: 44px; font-size: var(--fs-sm); }
+      .modal-title { font-size: 18px; }
+      .modal-subtitle { line-height: 1.6; }
+      .modal-actions {
+        position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+        background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
+      }
+      .modal-card > #modalContent > :last-child { margin-bottom: var(--sp-4); }
+      .modal-actions .btn-apply { white-space: nowrap; padding-inline: var(--sp-3); min-width: 0; }
+      .modal-actions .btn-share { padding-inline: var(--sp-3); flex-shrink: 0; }
+      /* results header: no double sticky bar hidden under the search bar, smaller gap */
+      #resultsLayout { padding-top: 0; }
+      .results-summary-bar { position: static; margin: var(--sp-3) 0; border-bottom: 0; }
+      /* keep footer content clear of the floating chat button */
+      .site-footer { padding-bottom: calc(var(--sp-6) + 64px); }
+    }
+    @media (max-width: 420px) {
+      /* narrow phones: share becomes icon-only (it keeps its aria-label) so the apply label fits */
+      .modal-actions .btn-share { width: 44px; padding: 0; justify-content: center; }
+      .modal-actions .btn-share span { display: none; }
+    }
+    </style>
+    <!-- MOBILE-FIX:END -->
 </head>
 <body>
 
