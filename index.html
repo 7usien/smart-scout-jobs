@@ -7376,5 +7376,23 @@
 
     </script>
     <!-- UI-JS:END -->
+    <!-- CHATBOT:START -->
+    <script>
+     window.difyChatbotConfig = {
+      token: 'cxGWAS25vTQZZdrJ',
+      baseUrl: 'https://chat.jobsradar.app',
+      inputs: {},
+      systemVariables: {},
+      userVariables: {},
+     }
+    </script>
+    <script src="https://chat.jobsradar.app/embed.min.js" id="cxGWAS25vTQZZdrJ" defer></script>
+    <style>
+      #dify-chatbot-bubble-button { background-color: #1C64F2 !important; }
+      #dify-chatbot-bubble-window { width: 24rem !important; height: 40rem !important; }
+      /* hide chat until the consent bar is answered, so it doesn't cover its buttons */
+      body:has(.consent-bar) #dify-chatbot-bubble-button { display: none !important; }
+    </style>
+    <!-- CHATBOT:END -->
 </body>
 </html>
