@@ -1507,6 +1507,13 @@
       .modal-actions .btn-share { width: 44px; padding: 0; justify-content: center; }
       .modal-actions .btn-share span { display: none; }
     }
+    @media (max-width: 480px) {
+      /* phones: short label "قدّم الآن"-style; full site name stays in aria/summary link */
+      .modal-actions .btn-apply .apply-site { display: none; }
+      .modal-actions .btn-apply .apply-label::after { content: " الآن"; }
+      .modal-actions .btn-apply { overflow: hidden; justify-content: center; }
+      .modal-actions .btn-apply .apply-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
     </style>
     <!-- MOBILE-FIX:END -->
 </head>
@@ -7329,7 +7336,7 @@
 
                 <div class="modal-actions">
                     <a href="${safeUrl(job.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply" data-ui-report="${safeId}">
-                        <span>قدّم على موقع ${escapeHtml(getSiteName(job))}</span>
+                        <span class="apply-label">قدّم<span class="apply-site"> على موقع ${escapeHtml(getSiteName(job))}</span></span>
                         ${ICONS.external}
                     </a>
                     <button type="button" class="btn-share" onclick="shareJob('${safeId}')" aria-label="مشاركة رابط الوظيفة">
