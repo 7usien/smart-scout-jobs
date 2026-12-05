@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سياسة الخصوصية | رادار الوظائف</title>
+    <meta name="description" content="كيف يتعامل رادار الوظائف مع بيانات الزوار: ما نجمعه، ولماذا، وكيف تتحكم فيه.">
+    <link rel="canonical" href="https://jobsradar.app/privacy.html">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Firjar:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark light;
+            --bg: #0B1020; --surface: #131B2E; --border: #3D4B68;
+            --text: #F1F5F9; --text-2: #B6C2D4; --muted: #8C9AB0;
+            --primary: #34D399; --accent: #A5B4FC;
+            --font: 'Firjar', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #F6F7FB; --surface: #FFFFFF; --border: #CBD3DF;
+                --text: #0F172A; --text-2: #3A4659; --muted: #5B6779;
+                --primary: #047857; --accent: #4338CA;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font: 400 17px/1.8 var(--font); }
+        a { color: var(--accent); text-underline-offset: 4px; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+        .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; }
+        h1 { font-size: 32px; line-height: 1.4; font-weight: 700; margin: 16px 0 8px; }
+        .updated { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+        section { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+        h2 { font-size: 20px; line-height: 1.5; font-weight: 700; margin-bottom: 8px; }
+        p, li { color: var(--text-2); }
+        ul { padding-inline-start: 24px; }
+        li + li { margin-top: 4px; }
+        strong { color: var(--text); }
+        button.reset { min-height: 44px; margin-top: 12px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); font: 700 15px var(--font); cursor: pointer; }
+        .done { color: var(--primary); font-size: 14px; margin-top: 8px; min-height: 22px; }
+        footer { color: var(--muted); font-size: 14px; margin-top: 32px; text-align: center; }
+        @media (max-width: 767px) { h1 { font-size: 26px; } section { padding: 16px; } }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <a class="back" href="./">→ العودة إلى الوظائف</a>
+        <h1>سياسة الخصوصية</h1>
+        <p class="updated">آخر تحديث: 5 ديسمبر 2026</p>
+
+        <section>
+            <h2>باختصار</h2>
+            <p>رادار الوظائف موقع مجاني لا يطلب تسجيلاً ولا يجمع اسمك أو بريدك. لا نبيع أي بيانات ولا نشاركها لأغراض إعلانية.</p>
+        </section>
+
+        <section>
+            <h2>ما الذي يُحفظ على جهازك</h2>
+            <ul>
+                <li><strong>المفضلة:</strong> الوظائف التي تحفظها تبقى في متصفحك فقط (التخزين المحلي)، ولا تصل إلينا. إذا مسحت بيانات المتصفح أو غيّرت الجهاز فلن تظهر.</li>
+                <li><strong>إعداد الحركة:</strong> اختيارك إيقاف الحركة يُحفظ في متصفحك.</li>
+                <li><strong>اختيار الموافقة:</strong> قبولك أو رفضك لقياس الاستخدام يُحفظ في متصفحك حتى لا نسألك كل مرة.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>قياس الاستخدام (Microsoft Clarity)</h2>
+            <p>نستخدم <span lang="en" dir="ltr">Microsoft Clarity</span> لفهم كيف يُستخدم الموقع، مثل الأقسام التي يُضغط عليها وعمليات البحث التي لا تعطي نتائج، لنحسّن التصميم. <strong>لا يعمل إلا بعد موافقتك.</strong> قد يجمع بيانات تقنية مثل نوع الجهاز والمتصفح والدولة التقريبية، وتسجيلاً لحركة الصفحة مع إخفاء النصوص التي تكتبها في الحقول.</p>
+            <p>يمكنك تغيير اختيارك في أي وقت:</p>
+            <button type="button" class="reset" id="resetConsent">إعادة ضبط اختيار القياس</button>
+            <p class="done" id="resetDone" role="status" aria-live="polite"></p>
+            <p>تفاصيل أكثر في <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">بيان خصوصية Microsoft</a>.</p>
+        </section>
+
+        <section>
+            <h2>خدمات أخرى يمر عبرها الموقع</h2>
+            <ul>
+                <li><strong>الاستضافة:</strong> الموقع مستضاف على <span lang="en" dir="ltr">GitHub Pages</span>، وقد يسجل الخادم عنوان IP لأغراض الأمان والتشغيل.</li>
+                <li><strong>الخطوط:</strong> يُحمَّل الخط من <span lang="en" dir="ltr">Google Fonts</span>، فيصل طلب تقني إلى خوادم Google.</li>
+                <li><strong>روابط التقديم:</strong> عند الضغط على "قدّم الآن" تنتقل إلى موقع الإعلان الأصلي (مثل LinkedIn أو موقع الشركة)، وتسري عليك سياسة ذلك الموقع.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>دقة الوظائف</h2>
+            <p>نراجع الروابط دورياً كل 48 ساعة تقريباً، لكن قد تُغلق وظيفة بين مراجعتين. تأكد دائماً من حالة الإعلان في موقعه الأصلي، وإن وجدت وظيفة مغلقة فأبلغنا من زر "أبلغ عن وظيفة مغلقة" في تفاصيلها.</p>
+        </section>
+
+        <section>
+            <h2>تواصل معنا</h2>
+            <p>لأي سؤال عن الخصوصية أو طلب حذف: <a href="mailto:ibusyapp@gmail.com?subject=%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9">ibusyapp@gmail.com</a></p>
+        </section>
+
+        <footer>رادار الوظائف — بوابة مجانية لوظائف تجربة المستخدم وتصميم المنتجات في الخليج ومصر</footer>
+    </main>
+    <script>
+        document.getElementById('resetConsent').addEventListener('click', function () {
+            try { localStorage.removeItem('jr-consent'); } catch (e) {}
+            document.getElementById('resetDone').textContent = 'تم. سنسألك مرة أخرى عند فتح الصفحة الرئيسية.';
+        });
+    </script>
+</body>
+</html>
