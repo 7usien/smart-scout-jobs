@@ -255,7 +255,7 @@
         .hero-stats { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); margin-top: var(--sp-4); list-style: none; color: var(--text-muted); font-size: var(--fs-sm); }
         .hero-stats b { color: var(--text-main); }
         .hero-visual-wrap { width: 280px; height: 200px; }
-        .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: url(#heroSolid) saturate(1.1); -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+        .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: url(#heroSolid) brightness(1.15) saturate(1.15); }
 
         /* Layout + filters */
         .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--sp-8); align-items: start; padding-top: var(--sp-4); scroll-margin-top: 64px; }
@@ -308,8 +308,8 @@
         .job-card:hover { border-color: var(--border-hover); background: var(--bg-surface-hover); }
         .company-avatar { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--bg-surface-hover); border: 1px solid var(--border-subtle); color: var(--text-main); font: 700 var(--fs-sm) 'Plus Jakarta Sans', sans-serif; }
         .job-main { min-width: 0; }
-        .job-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); margin-bottom: var(--sp-2); }
-        .job-company { max-width: 100%; font-size: var(--fs-md); font-weight: 600; line-height: 1.5; color: var(--accent-text); overflow-wrap: anywhere; }
+        .job-heading { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin-bottom: var(--sp-2); }
+        .job-company { display: inline-flex; align-items: center; max-width: 100%; min-height: 20px; padding: 0 6px; border: 1px solid var(--border-hover); border-radius: 6px; background: var(--accent-soft); color: var(--accent-text); font-size: 11px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
         .job-title { min-width: 0; max-width: 100%; font-size: var(--fs-md); font-weight: 700; line-height: 1.5; }
         .job-title-btn { display: inline-block; max-width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; direction: ltr; unicode-bidi: plaintext; text-align: right; overflow-wrap: anywhere; cursor: pointer; }
         .job-title-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -1300,7 +1300,7 @@
             </div>
             <div class="hero-visual-wrap">
                 <div class="hero-art">
-                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="gamma" exponent="0.6"/></feComponentTransfer></filter></svg>
+                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 7.2 .7 0 -.8" result="key"/><feComponentTransfer in="SourceGraphic" result="solid"><feFuncA type="gamma" exponent="0.3"/></feComponentTransfer><feComposite in="solid" in2="key" operator="in"/></filter></svg>
                     <picture>
                         <source media="(max-width: 959px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
                         <source srcset="hero-radar.webp" type="image/webp">
