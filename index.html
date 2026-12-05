@@ -255,7 +255,7 @@
         .hero-stats { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); margin-top: var(--sp-4); list-style: none; color: var(--text-muted); font-size: var(--fs-sm); }
         .hero-stats b { color: var(--text-main); }
         .hero-visual-wrap { width: 280px; height: 200px; }
-        .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: url(#heroSolid) saturate(1.1); -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 
         /* Layout + filters */
         .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--sp-8); align-items: start; padding-top: var(--sp-4); scroll-margin-top: 64px; }
@@ -308,16 +308,21 @@
         .job-card:hover { border-color: var(--border-hover); background: var(--bg-surface-hover); }
         .company-avatar { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--bg-surface-hover); border: 1px solid var(--border-subtle); color: var(--text-main); font: 700 var(--fs-sm) 'Plus Jakarta Sans', sans-serif; }
         .job-main { min-width: 0; }
-        .job-title { font-size: var(--fs-md); font-weight: 700; line-height: 1.5; margin-bottom: var(--sp-1); }
-        .job-title-btn { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; direction: ltr; unicode-bidi: plaintext; text-align: right; overflow-wrap: anywhere; cursor: pointer; }
+        .job-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); margin-bottom: var(--sp-2); }
+        .job-company { max-width: 100%; font-size: var(--fs-md); font-weight: 600; line-height: 1.5; color: var(--accent-text); overflow-wrap: anywhere; }
+        .job-title { min-width: 0; max-width: 100%; font-size: var(--fs-md); font-weight: 700; line-height: 1.5; }
+        .job-title-btn { display: inline-block; max-width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; direction: ltr; unicode-bidi: plaintext; text-align: right; overflow-wrap: anywhere; cursor: pointer; }
         .job-title-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
         .job-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font-size: var(--fs-sm); color: var(--text-secondary); }
         .job-meta span { min-width: 0; overflow-wrap: anywhere; }
         .meta-tags, .skills-wrap { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
         .job-main .meta-tags { margin-top: var(--sp-3); }
-        .meta-tag, .tag-source, .skill-pill { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 24px; padding: 0 var(--sp-2); border-radius: var(--radius-sm); background: var(--bg-surface-hover); color: var(--text-secondary); font-size: var(--fs-xs); }
-        .job-card:hover .meta-tag, .job-card:hover .skill-pill, .job-card:hover .company-avatar { background: var(--bg-card); }
-        .meta-tag.tag-new, .job-card:hover .meta-tag.tag-new { background: var(--highlight-soft); color: var(--star-active); font-weight: 600; }
+        .meta-tag, .tag-source, .skill-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 var(--sp-3); border: 1px solid var(--border-hover); border-radius: var(--radius-full); color: var(--text-secondary); font-size: var(--fs-xs); font-weight: 500; line-height: 1.4; }
+        .skill-pill { background: var(--bg-surface-hover); }
+        .meta-tag.tag-sector { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); font-weight: 600; }
+        .job-card:hover .skill-pill, .job-card:hover .company-avatar { background: var(--bg-card); }
+        .meta-tag.tag-new { background: var(--highlight-soft); border-color: var(--highlight-soft); color: var(--star-active); font-weight: 700; }
+        .meta-tag.tag-new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
         .job-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-3); }
         .job-time { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
         .card-actions { display: flex; gap: var(--sp-2); }
@@ -1188,13 +1193,14 @@
         @property --jr-angle { syntax: "<angle>"; inherits: false; initial-value: 250deg; }
 
         .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); max-width: 640px; margin-top: var(--sp-5); }
-        .stat { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "icon num" "icon label"; column-gap: var(--sp-3); align-items: center; padding: var(--sp-3); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
-        .stat-icon { grid-area: icon; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary); }
+        .stat { --stat-color: var(--primary); --stat-soft: var(--primary-soft); position: relative; overflow: hidden; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "icon num" "icon label"; column-gap: var(--sp-3); align-content: center; align-items: center; padding: var(--sp-4) var(--sp-3); background: linear-gradient(225deg, var(--stat-soft), transparent 70%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+        .stat::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: var(--sp-4); height: 2px; background: linear-gradient(90deg, transparent, var(--stat-color), transparent); }
+        .stat-countries { --stat-color: var(--accent); --stat-soft: var(--accent-soft); }
+        .stat-refresh { --stat-color: var(--star-active); --stat-soft: var(--highlight-soft); }
+        .stat-icon { grid-area: icon; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--stat-soft); border: 1px solid var(--stat-soft); color: var(--stat-color); }
         .stat-icon svg { width: 20px; height: 20px; }
-        .stat-countries .stat-icon { background: var(--accent-soft); color: var(--accent); }
-        .stat-refresh .stat-icon { background: var(--highlight-soft); color: var(--star-active); }
-        .hero-stats .stat b { grid-area: num; font-size: var(--fs-xl); line-height: 1.1; font-variant-numeric: tabular-nums; }
-        .stat-label { grid-area: label; font-size: var(--fs-xs); color: var(--text-secondary); }
+        .hero-stats .stat b { grid-area: num; font-size: 32px; line-height: 1.2; color: var(--stat-color); font-variant-numeric: tabular-nums; }
+        .stat-label { grid-area: label; font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--text-secondary); }
 
         #countryPills .pill { justify-content: flex-start; gap: var(--sp-2); }
         #countryPills .pill .pill-count { margin-inline-start: auto; }
@@ -1219,10 +1225,11 @@
         @media (max-width: 767px) {
             .hero-top { margin-bottom: var(--sp-3); }
             .hero-stats { gap: var(--sp-2); margin-top: var(--sp-4); }
-            .stat { grid-template-columns: auto auto; grid-template-areas: "icon num" "label label"; justify-content: center; align-items: center; column-gap: var(--sp-2); row-gap: var(--sp-1); padding: var(--sp-2) var(--sp-1); text-align: center; }
-            .stat-icon { width: 28px; height: 28px; }
+            .stat { grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon" "num" "label"; justify-items: center; align-content: start; row-gap: var(--sp-1); padding: var(--sp-3) var(--sp-1); text-align: center; }
+            .stat-icon { width: 32px; height: 32px; }
             .stat-icon svg { width: 16px; height: 16px; }
             .hero-stats .stat b { font-size: var(--fs-lg); }
+            .stat-label { font-size: var(--fs-xs); }
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -1293,6 +1300,7 @@
             </div>
             <div class="hero-visual-wrap">
                 <div class="hero-art">
+                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="gamma" exponent="0.6"/></feComponentTransfer></filter></svg>
                     <picture>
                         <source media="(max-width: 959px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
                         <source srcset="hero-radar.webp" type="image/webp">
@@ -1409,9 +1417,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4482868220')">
                         <div class="company-avatar" aria-hidden="true">PF</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4482868220')">Senior Product Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">Property Finder</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Senior Product Design</span><span class="skill-pill" dir="auto">Marketplace UX</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Property Finder</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4482868220')">Senior Product Designer</button></h3></div>
+                            <div class="job-meta"><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Senior Product Design</span><span class="skill-pill" dir="auto">Marketplace UX</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-04">4 ديسمبر 2026</time>
@@ -1424,9 +1432,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('sr-nexton-744000165055399')">
                         <div class="company-avatar" aria-hidden="true">NB</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('sr-nexton-744000165055399')">Senior Product Designer – Motion (M/F)</button></h3>
-                            <div class="job-meta"><span dir="auto">NEXTON (Banking Client)</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>SmartRecruiters</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Product Design</span><span class="skill-pill" dir="auto">Motion &amp; Micro-interactions</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">NEXTON (Banking Client)</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('sr-nexton-744000165055399')">Senior Product Designer – Motion (M/F)</button></h3></div>
+                            <div class="job-meta"><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>SmartRecruiters</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">بنوك وفنتك</span><span class="skill-pill" dir="auto">Product Design</span><span class="skill-pill" dir="auto">Motion &amp; Micro-interactions</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1439,9 +1447,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4495454527')">
                         <div class="company-avatar" aria-hidden="true">MM</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495454527')">Head of Product Design &amp; Experience</button></h3>
-                            <div class="job-meta"><span dir="auto">Manpower Middle East</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Head of Product Design</span><span class="skill-pill" dir="auto">FinTech UX</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Manpower Middle East</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495454527')">Head of Product Design &amp; Experience</button></h3></div>
+                            <div class="job-meta"><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">بنوك وفنتك</span><span class="skill-pill" dir="auto">Head of Product Design</span><span class="skill-pill" dir="auto">FinTech UX</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1454,9 +1462,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4497104072')">
                         <div class="company-avatar" aria-hidden="true">SE</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4497104072')">UX Lead (Dubai only, contract)</button></h3>
-                            <div class="job-meta"><span dir="auto">Selecto</span><span aria-hidden="true">·</span><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">UX Leadership</span><span class="skill-pill" dir="auto">Product Discovery</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Selecto</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4497104072')">UX Lead (Dubai only, contract)</button></h3></div>
+                            <div class="job-meta"><span>دبي، الإمارات</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">UX Leadership</span><span class="skill-pill" dir="auto">Product Discovery</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1469,9 +1477,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4498180548')">
                         <div class="company-avatar" aria-hidden="true">QI</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4498180548')">Senior UX/UI Designer m/f/d</button></h3>
-                            <div class="job-meta"><span dir="auto">Qarbon IT</span><span aria-hidden="true">·</span><span>الرياض، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Senior UX/UI Design</span><span class="skill-pill" dir="auto">Design Systems</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Qarbon IT</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4498180548')">Senior UX/UI Designer m/f/d</button></h3></div>
+                            <div class="job-meta"><span>الرياض، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Senior UX/UI Design</span><span class="skill-pill" dir="auto">Design Systems</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1484,9 +1492,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4495486190')">
                         <div class="company-avatar" aria-hidden="true">BA</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495486190')">E-commerce Conversion &amp; UX Specialist JD</button></h3>
-                            <div class="job-meta"><span dir="auto">Baytonia</span><span aria-hidden="true">·</span><span>جدة، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">E-commerce UX</span><span class="skill-pill" dir="auto">Conversion Optimization (CRO)</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Baytonia</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495486190')">E-commerce Conversion &amp; UX Specialist JD</button></h3></div>
+                            <div class="job-meta"><span>جدة، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">E-commerce UX</span><span class="skill-pill" dir="auto">Conversion Optimization (CRO)</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1499,9 +1507,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4495490589')">
                         <div class="company-avatar" aria-hidden="true">QP</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495490589')">UI/UX Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">QNBeyond Plus</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Banking UI/UX</span><span class="skill-pill" dir="auto">Design Systems</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">QNBeyond Plus</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495490589')">UI/UX Designer</button></h3></div>
+                            <div class="job-meta"><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">بنوك وفنتك</span><span class="skill-pill" dir="auto">Banking UI/UX</span><span class="skill-pill" dir="auto">Design Systems</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1514,9 +1522,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4463511891')">
                         <div class="company-avatar" aria-hidden="true">SI</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4463511891')">Lead Product Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">Siemens</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Lead Product Design</span><span class="skill-pill" dir="auto">Enterprise UX</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Siemens</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4463511891')">Lead Product Designer</button></h3></div>
+                            <div class="job-meta"><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Lead Product Design</span><span class="skill-pill" dir="auto">Enterprise UX</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1529,9 +1537,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4463519818')">
                         <div class="company-avatar" aria-hidden="true">SI</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4463519818')">Product Designer II</button></h3>
-                            <div class="job-meta"><span dir="auto">Siemens</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Product Design</span><span class="skill-pill" dir="auto">Enterprise UI/UX</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Siemens</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4463519818')">Product Designer II</button></h3></div>
+                            <div class="job-meta"><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">Product Design</span><span class="skill-pill" dir="auto">Enterprise UI/UX</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-03">3 ديسمبر 2026</time>
@@ -1544,9 +1552,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4496974334')">
                         <div class="company-avatar" aria-hidden="true">AX</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4496974334')">Senior UX Writer</button></h3>
-                            <div class="job-meta"><span dir="auto">Axis</span><span aria-hidden="true">·</span><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">UX Writing</span><span class="skill-pill" dir="auto">Content Design</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">Axis</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4496974334')">Senior UX Writer</button></h3></div>
+                            <div class="job-meta"><span>القاهرة، مصر</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">بنوك وفنتك</span><span class="skill-pill" dir="auto">UX Writing</span><span class="skill-pill" dir="auto">Content Design</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-02">2 ديسمبر 2026</time>
@@ -1559,9 +1567,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4497647440')">
                         <div class="company-avatar" aria-hidden="true">TL</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4497647440')">UX Designer</button></h3>
-                            <div class="job-meta"><span dir="auto">teraleads</span><span aria-hidden="true">·</span><span>الإمارات (عن بُعد)</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">AI Product UX/UI</span><span class="skill-pill" dir="auto">Design Systems</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">teraleads</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4497647440')">UX Designer</button></h3></div>
+                            <div class="job-meta"><span>الإمارات (عن بُعد)</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">تقنية وشركات كبرى</span><span class="skill-pill" dir="auto">AI Product UX/UI</span><span class="skill-pill" dir="auto">Design Systems</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-02">2 ديسمبر 2026</time>
@@ -1574,9 +1582,9 @@
                     <article class="job-card" onclick="if(!event.target.closest('a')&&!event.target.closest('button'))openJobDetailModal('4495169249')">
                         <div class="company-avatar" aria-hidden="true">TW</div>
                         <div class="job-main">
-                            <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495169249')">Digital Banking Senior UI/UX</button></h3>
-                            <div class="job-meta"><span dir="auto">TAWANTECH</span><span aria-hidden="true">·</span><span>الرياض، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
-                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag">بنوك وفنتك</span><span class="skill-pill" dir="auto">Digital Banking UX</span><span class="skill-pill" dir="auto">Design Tokens</span></div>
+                            <div class="job-heading"><span class="job-company" dir="auto">TAWANTECH</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('4495169249')">Digital Banking Senior UI/UX</button></h3></div>
+                            <div class="job-meta"><span>الرياض، السعودية</span><span class="job-source">عبر <bdi>LinkedIn</bdi></span></div>
+                            <div class="meta-tags"><span class="meta-tag tag-new">جديد</span><span class="meta-tag tag-sector">بنوك وفنتك</span><span class="skill-pill" dir="auto">Digital Banking UX</span><span class="skill-pill" dir="auto">Design Tokens</span></div>
                         </div>
                         <div class="job-side">
                             <time class="job-time" datetime="2026-12-02">2 ديسمبر 2026</time>
@@ -6098,11 +6106,11 @@
                 card.innerHTML = `
                     <div class="company-avatar" aria-hidden="true">${escapeHtml(job.initials || 'UX')}</div>
                     <div class="job-main">
-                        <h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('${safeId}')">${escapeHtml(job.title)}</button></h3>
-                        <div class="job-meta"><span dir="auto">${escapeHtml(job.company)}</span><span aria-hidden="true">·</span><span>${escapeHtml(job.location)}</span><span class="job-source">عبر <bdi>${escapeHtml(getSiteName(job))}</bdi></span></div>
+                        <div class="job-heading"><span class="job-company" dir="auto">${escapeHtml(job.company)}</span><h3 class="job-title"><button type="button" class="job-title-btn" onclick="openJobDetailModal('${safeId}')">${escapeHtml(job.title)}</button></h3></div>
+                        <div class="job-meta"><span>${escapeHtml(job.location)}</span><span class="job-source">عبر <bdi>${escapeHtml(getSiteName(job))}</bdi></span></div>
                         <div class="meta-tags">
                             ${isJobNew(job) ? '<span class="meta-tag tag-new">جديد</span>' : ''}
-                            <span class="meta-tag">${escapeHtml(getSectorLabel(job))}</span>
+                            <span class="meta-tag tag-sector">${escapeHtml(getSectorLabel(job))}</span>
                             ${skillsHtml}
                         </div>
                     </div>
@@ -6192,7 +6200,7 @@
                 </div>
 
                 <div class="meta-tags" style="margin-bottom: 16px;">
-                    <span class="meta-tag">${escapeHtml(getSectorLabel(job))}</span>
+                    <span class="meta-tag tag-sector">${escapeHtml(getSectorLabel(job))}</span>
                     <span class="tag-source">${ICONS.globe} <span>${escapeHtml(getSourceLabel(job.source))}</span></span>
                     ${fresh ? '<span class="meta-tag tag-new">جديد</span>' : ''}
                 </div>
