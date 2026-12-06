@@ -1484,6 +1484,26 @@
     .hero-subtitle .hero-sub-line { display: block; }
     .hero-subtitle .hero-sub-line + .hero-sub-line { margin-top: 4px; }
     .hero-subtitle { max-width: 640px; }
+    /* FAQ-CARD: full-width card (option C) */
+    .faq-section {
+      max-width: none; margin: var(--sp-12) 0 var(--sp-8); padding: var(--sp-6);
+      background: var(--bg-card-subtle); border: 1px solid var(--border-hover); border-radius: var(--radius-lg);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); align-items: start;
+    }
+    .faq-section h2 { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-2); }
+    .faq-section h2::before {
+      content: "?"; display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent-text); font-weight: 800; font-size: 18px;
+    }
+    .faq-section details { margin: 0; background: var(--bg-surface); }
+    .faq-section details[open] { border-color: var(--border-hover); }
+    @media (max-width: 767px) {
+      .faq-section { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); margin-top: var(--sp-8); }
+    }
+    /* filters sidebar: never clipped; sticks while it fits, otherwise scrolls with the page until its end */
+    @media (min-width: 768px) {
+      .filters-panel { max-height: none; overflow: visible; }
+    }
     @media (max-width: 767px) {
       /* job & about dialogs become a bottom sheet with a sticky action bar */
       .modal-overlay { padding: 0; align-items: flex-end; }
@@ -8402,6 +8422,18 @@
 
     </script>
     <!-- UI-JS:END -->
+    <script id="sidebar-sticky-fit">
+    (function () {
+      var p = document.getElementById('filtersPanel'); if (!p) return;
+      function fit() {
+        if (innerWidth < 768) { p.style.top = ''; return; }
+        var t = Math.min(80, innerHeight - p.offsetHeight - 16);
+        p.style.top = t + 'px';
+      }
+      fit(); addEventListener('resize', fit);
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(p);
+    })();
+    </script>
     <!-- CHATBOT:START -->
     <script>
      window.difyChatbotConfig = {
