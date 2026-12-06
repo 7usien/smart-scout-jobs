@@ -1480,6 +1480,10 @@
     /* chat bubble never covers dialogs / filter sheet actions */
     body:has(.modal-overlay.active) #dify-chatbot-bubble-button,
     body:has(.filters-panel.open) #dify-chatbot-bubble-button { display: none !important; }
+    /* hero subtitle: two lines */
+    .hero-subtitle .hero-sub-line { display: block; }
+    .hero-subtitle .hero-sub-line + .hero-sub-line { margin-top: 4px; }
+    .hero-subtitle { max-width: 640px; }
     @media (max-width: 767px) {
       /* job & about dialogs become a bottom sheet with a sticky action bar */
       .modal-overlay { padding: 0; align-items: flex-end; }
@@ -1554,7 +1558,7 @@
                     </button>
                 </div>
                 <h1>وظائف <span dir="ltr" lang="en" class="hero-en-term">UX/UI</span> وتصميم المنتجات <br>في الخليج ومصر، في مكان واحد</h1>
-                <p class="hero-subtitle" id="heroSubtitle"><span class="num">144</span> وظيفة مفتوحة في <span class="num">7</span> دول، نجمعها من LinkedIn ومواقع الشركات ونراجع روابطها كل 48 ساعة.</p>
+                <p class="hero-subtitle" id="heroSubtitle"><span class="hero-sub-line">اكتشف <span class="num">144</span> وظيفة مفتوحة في <span class="num">7</span> دول 🌍</span><span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span></p>
                 <form class="search-form" role="search" onsubmit="submitSearch(event)">
                     <span class="search-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
                     <input type="text" id="searchInput" class="search-input" enterkeyhint="search" autocomplete="off" aria-label="ابحث في الوظائف" placeholder="مسمى وظيفي، شركة، أو مدينة">
@@ -8308,9 +8312,10 @@
             if (sub && typeof jobsData !== 'undefined') {
                 const n = jobsData.length;
                 const c = new Set(jobsData.map(j => j.country)).size;
-                const jobs = n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتان مفتوحتان'
+                const jobs = n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتين مفتوحتين'
                     : `<span class="num">${n}</span> ${n >= 3 && n <= 10 ? 'وظائف' : 'وظيفة'} مفتوحة`;
-                sub.innerHTML = `${jobs} في ${uiCountries(c)}، نجمعها من LinkedIn ومواقع الشركات ونراجع روابطها كل 48 ساعة.`;
+                sub.innerHTML = `<span class="hero-sub-line">اكتشف ${jobs} في ${uiCountries(c)} 🌍</span>`
+                    + '<span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span>';
             }
 
             // Motion toggle lives on the radar art on desktop, beside the date on mobile
