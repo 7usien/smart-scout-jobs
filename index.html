@@ -1501,6 +1501,10 @@
     .faq-section summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .faq-section summary::after, .faq-section details { transition: none; } }
     @media (max-width: 767px) { .faq-section { margin-top: var(--sp-8); } }
+    /* FAQ-ACCORDION states */
+    .faq-section details.faq-closing { border-color: var(--border-subtle); background: var(--bg-surface); }
+    .faq-section details.faq-closing > summary { color: inherit; }
+    .faq-section details.faq-closing > summary::after { transform: translateY(-2px) rotate(45deg); color: var(--text-muted); }
     /* filters sidebar: never clipped; sticks while it fits, otherwise scrolls with the page until its end */
     @media (min-width: 768px) {
       .filters-panel { max-height: none; overflow: visible; }
@@ -8435,7 +8439,58 @@
       if (window.ResizeObserver) new ResizeObserver(fit).observe(p);
     })();
     </script>
-    <!-- CHATBOT:START -->
+    <!-- FAQ-ACCORDION:START -->
+<script>
+(function () {
+  var sec = document.querySelector('.faq-section');
+  if (!sec) return;
+  var items = Array.prototype.slice.call(sec.querySelectorAll('details'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var DUR = 320, EASE = 'cubic-bezier(.22,.61,.36,1)';
+  function settle(d) {
+    if (d._anim) { try { d._anim.cancel(); } catch (e) {} d._anim = null; }
+    clearTimeout(d._timer);
+    d.style.height = ''; d.style.overflow = '';
+  }
+  function isOpen(d) { return d.open && !d.classList.contains('faq-closing'); }
+  function setState(d, open) {
+    var startH = d.offsetHeight;
+    settle(d);
+    d.classList.remove('faq-closing');
+    var animate = !reduce.matches && typeof d.animate === 'function';
+    if (!animate) { d.open = open; return; }
+    var border = d.offsetHeight - d.clientHeight;
+    var endH;
+    if (open) {
+      d.open = true;
+      endH = d.offsetHeight;
+      var body = d.querySelector('p');
+      if (body && body.animate) body.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: DUR, easing: EASE });
+    } else {
+      if (!d.open) return;
+      d.classList.add('faq-closing');
+      endH = d.querySelector('summary').offsetHeight + border;
+    }
+    d.style.overflow = 'hidden';
+    d.style.height = endH + 'px';
+    d._anim = d.animate({ height: [startH + 'px', endH + 'px'] }, { duration: DUR, easing: EASE });
+    d._timer = setTimeout(function () {
+      if (!open) { d.open = false; d.classList.remove('faq-closing'); }
+      settle(d);
+    }, DUR + 30);
+  }
+  items.forEach(function (d) {
+    d.querySelector('summary').addEventListener('click', function (e) {
+      e.preventDefault();
+      var willOpen = !isOpen(d);
+      if (willOpen) items.forEach(function (o) { if (o !== d && isOpen(o)) setState(o, false); });
+      setState(d, willOpen);
+    });
+  });
+})();
+</script>
+<!-- FAQ-ACCORDION:END -->
+<!-- CHATBOT:START -->
     <script>
      window.difyChatbotConfig = {
       token: 'cxGWAS25vTQZZdrJ',
