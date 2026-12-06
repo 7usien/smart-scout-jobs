@@ -1484,13 +1484,8 @@
     .hero-subtitle .hero-sub-line { display: block; }
     .hero-subtitle .hero-sub-line + .hero-sub-line { margin-top: 4px; }
     .hero-subtitle { max-width: 640px; }
-    /* FAQ-SPLIT: art on the start side, single-column questions with state arrow */
-    .faq-section { max-width: none; margin: var(--sp-12) 0 var(--sp-8); padding: 0; background: none; border: 0; border-radius: 0;
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--sp-8); align-items: stretch; }
-    .faq-art { display: grid; place-items: center; padding: var(--sp-6); border-radius: var(--radius-lg);
-      background: radial-gradient(120% 90% at 50% 40%, var(--accent-soft), transparent 75%); }
-    .faq-art svg { width: 100%; max-width: 260px; height: auto; max-height: 100%; }
-    .faq-body { min-width: 0; }
+    /* FAQ-COL: FAQ inside the jobs column, below the job cards, same width */
+    .faq-section { max-width: none; margin: var(--sp-10) 0 var(--sp-4); padding: 0; background: none; border: 0; border-radius: 0; display: block; }
     .faq-section h2 { display: block; margin: 0 0 var(--sp-4); }
     .faq-section h2::before { content: none; }
     .faq-section details { margin: 0 0 var(--sp-2); background: var(--bg-surface); transition: border-color .2s ease, background-color .2s ease; }
@@ -1505,10 +1500,7 @@
     .faq-section summary:hover::after { color: var(--accent); }
     .faq-section summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .faq-section summary::after, .faq-section details { transition: none; } }
-    @media (max-width: 767px) {
-      .faq-section { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); margin-top: var(--sp-8); }
-      .faq-art { display: none; }
-    }
+    @media (max-width: 767px) { .faq-section { margin-top: var(--sp-8); } }
     /* filters sidebar: never clipped; sticks while it fits, otherwise scrolls with the page until its end */
     @media (min-width: 768px) {
       .filters-panel { max-height: none; overflow: visible; }
@@ -1896,31 +1888,17 @@
                 تعرض الآن 12 من 111 وظيفة
             </div>
         </div>
+                <!-- FAQ:START -->
+                <section class="faq-section faq-col" aria-labelledby="faqHeading">
+                    <h2 id="faqHeading">أسئلة شائعة</h2>
+                    <details open><summary>ما هي بوابة رادار الوظائف؟</summary><p>بوابة مجانية ومحايدة 100% تجمع وظائف تجربة المستخدم (UX/UI) وتصميم المنتجات ونظم التصميم المفتوحة في دول الخليج الست ومصر مع رابط الإعلان الأصلي، وتُراجع كل 48 ساعة.</p></details>
+                    <details><summary>كم مرة يتم تحديث الوظائف؟</summary><p>نتحقق من روابط التقديم كل 48 ساعة، لكن راجع الإعلان الأصلي قبل أن تقدّم.</p></details>
+                    <details><summary>هل البوابة مجانية؟</summary><p>نعم، البوابة مجانية بالكامل ولا تتطلب تسجيلاً أو اشتراكاً. جميع الوظائف متاحة للجميع مع رابط الإعلان الأصلي.</p></details>
+                    <details><summary>ما الدول التي تغطيها البوابة؟</summary><p>تغطي البوابة دول الخليج الست (السعودية، الإمارات، قطر، الكويت، البحرين، سلطنة عمان) وجمهورية مصر العربية.</p></details>
+                </section>
+                <!-- FAQ:END -->
             </div>
         </div>
-        <!-- FAQ:START -->
-        <section class="faq-section faq-split" aria-labelledby="faqHeading">
-            <div class="faq-art" aria-hidden="true">
-                <svg viewBox="0 0 240 260" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="200" cy="34" r="6" fill="var(--accent)" opacity=".35"/><circle cx="30" cy="232" r="9" fill="var(--accent)" opacity=".25"/><circle cx="14" cy="150" r="5" fill="var(--accent)" opacity=".5"/>
-                    <rect x="18" y="28" width="152" height="104" rx="24" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="3"/>
-                    <path d="M48 130 L40 158 L74 131 Z" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
-                    <rect x="50" y="128" width="30" height="5" fill="var(--bg-surface)"/>
-                    <text x="94" y="100" text-anchor="middle" font-size="64" font-weight="800" font-family="system-ui, sans-serif" fill="var(--accent)">?</text>
-                    <rect x="72" y="150" width="152" height="86" rx="24" fill="var(--accent)"/>
-                    <path d="M196 234 L206 256 L178 235 Z" fill="var(--accent)"/>
-                    <path d="M124 193 l16 16 l30 -32" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-            <div class="faq-body">
-            <h2 id="faqHeading">أسئلة شائعة</h2>
-            <details open><summary>ما هي بوابة رادار الوظائف؟</summary><p>بوابة مجانية ومحايدة 100% تجمع وظائف تجربة المستخدم (UX/UI) وتصميم المنتجات ونظم التصميم المفتوحة في دول الخليج الست ومصر مع رابط الإعلان الأصلي، وتُراجع كل 48 ساعة.</p></details>
-            <details><summary>كم مرة يتم تحديث الوظائف؟</summary><p>نتحقق من روابط التقديم كل 48 ساعة، لكن راجع الإعلان الأصلي قبل أن تقدّم.</p></details>
-            <details><summary>هل البوابة مجانية؟</summary><p>نعم، البوابة مجانية بالكامل ولا تتطلب تسجيلاً أو اشتراكاً. جميع الوظائف متاحة للجميع مع رابط الإعلان الأصلي.</p></details>
-            <details><summary>ما الدول التي تغطيها البوابة؟</summary><p>تغطي البوابة دول الخليج الست (السعودية، الإمارات، قطر، الكويت، البحرين، سلطنة عمان) وجمهورية مصر العربية.</p></details>
-            </div>
-        </section>
-        <!-- FAQ:END -->
     </main>
 
     <footer class="site-footer">
