@@ -1471,6 +1471,37 @@
 .modal-info-box strong { color: var(--text-muted); }
 
 
+/* ---------- V6.3 (2026-12-08): one type scale, hierarchy by importance, consistent weights ----------
+   display 40/700 · stat 32/700 · title-xl 22/700 (job title) · title-lg 20/700 (section) · title-md 17/700 (sub-section)
+   title-sm 15/700 (block label) · lead 17/400 · body 16/400 · control 15/600 · cta 16/700 · caption 14/400 (Google Sans) · chip 13/400 (Google Sans)
+   weights: 700 headings/CTA, 600 controls/labels, 500 secondary emphasis, 400 text — no 800 */
+:root { --t-display: 40px; --t-stat: 32px; --t-title-xl: 22px; --t-title-lg: 20px; --t-title-md: 17px; --t-title-sm: 15px; --t-lead: 17px; --t-body: 16px; --t-control: 15px; --t-cta: 16px; --t-caption: 14px; --t-chip: 13px; }
+.hero-stats .stat b { font-weight: 700; }
+.job-card .job-title, .modal-title { font-size: var(--t-title-xl); font-weight: 700; }
+.results-title, .faq-section h2, .about-header h2 { font-size: var(--t-title-lg); font-weight: 700; }
+.filters-title, .about-creator-name { font-size: var(--t-title-md); font-weight: 700; }
+.faq-section summary { font-size: var(--t-title-md); font-weight: 600; }
+#modalContent .modal-section h4, .about-suggestion-title { font-size: var(--t-title-sm); font-weight: 700; }
+.filter-tag-title { font-size: var(--t-caption); font-weight: 600; }
+.hero-subtitle, .search-form input { font-size: var(--t-lead); }
+.job-card .job-company, .job-card .job-meta, .faq-section details p { font-size: var(--t-body); }
+.modal-subtitle { font-size: var(--t-control); }
+.btn-search, .pill, .btn-load-more, .btn-share, .about-tab-btn, .btn-about-primary, .btn-linkedin { font-size: var(--t-control); font-weight: 600; }
+.job-card .btn-apply, .modal-actions .btn-apply { font-size: var(--t-cta); font-weight: 700; }
+.meta-tag, .skill-pill, .time-flag, .tag-source { font-size: var(--t-chip) !important; font-weight: 400 !important; min-height: 26px; }
+.skill-pill.has-ico .ph-ico { width: 14px; height: 14px; }
+.pill-count { font-size: var(--t-chip); }
+.site-footer, .site-footer p { font-size: var(--t-caption); }
+.site-footer a { font-size: var(--t-caption); font-weight: 600; }
+@media (max-width: 767px) {
+  .job-card .job-title, .modal-title { font-size: 20px; }
+  .results-title, .faq-section h2, .about-header h2 { font-size: 18px; }
+  .filters-title, .about-creator-name, .faq-section summary { font-size: 16px; }
+  .hero-subtitle, .search-form input { font-size: 16px; }
+  .job-card .job-company, .job-card .job-meta, .faq-section details p { font-size: 15px; }
+}
+
+
 /* ---------- favourites are local note + privacy/report links ---------- */
 .fav-local-note { margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--text-muted); text-align: center; }
 .report-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-secondary); text-decoration: underline; text-underline-offset: 4px; }
