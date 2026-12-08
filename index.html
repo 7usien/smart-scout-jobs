@@ -1458,6 +1458,19 @@
 }
 
 
+/* ---------- V6.1 (2026-12-08): modal divider above skills, spread info bar, no new tag by title, Google Sans small text 400 / max 14px ---------- */
+#modalContent .modal-section:has(> .skills-wrap) { border-top: 1px solid var(--border-subtle); padding-top: var(--sp-4); margin-top: var(--sp-2); }
+.modal-info-box { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+.modal-info-box > div { flex: 0 1 auto; }
+.meta-tag, .tag-source, .skill-pill, .time-flag, .job-time,
+.modal-section p, .summary-note, .modal-info-box, .report-link,
+.about-intro-text, .about-note, .about-suggestion-desc, .about-email, .about-creator-eyebrow, .about-creator-role, .about-creator-role-en,
+.about-works-badge, .about-tab-count, .work-ext-desc, .work-ext-store { font-size: 14px !important; font-weight: 400 !important; }
+:is(.meta-tag, .skill-pill, .time-flag, .modal-section p, .summary-note, .modal-info-box, .report-link, .about-intro-text, .about-note, .about-suggestion-desc, .about-creator-role) :is(strong, b, span, a) { font-weight: 400 !important; }
+.modal-section p { line-height: 1.85; }
+.modal-info-box strong { color: var(--text-muted); }
+
+
 /* ---------- favourites are local note + privacy/report links ---------- */
 .fav-local-note { margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--text-muted); text-align: center; }
 .report-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-secondary); text-decoration: underline; text-underline-offset: 4px; }
@@ -7778,7 +7791,7 @@
                 // CARD-V5: only what helps decide "open it or not": title, company, city, max 2 tags, date
                 card.innerHTML = `
                     <div class="job-main">
-                        <div class="job-title-row"><h3 class="job-title"><a href="${jobPageUrl(job)}" class="job-title-btn" ${langAttrs(job.title)} data-open-job="${safeId}">${escapeHtml(job.title)}</a></h3>${isJobNew(job) ? '<span class="time-flag time-new">جديد</span>' : ''}</div>
+                        <div class="job-title-row"><h3 class="job-title"><a href="${jobPageUrl(job)}" class="job-title-btn" ${langAttrs(job.title)} data-open-job="${safeId}">${escapeHtml(job.title)}</a></h3></div>
                         <div class="job-meta"><span class="job-company" ${langAttrs(job.company)}>${escapeHtml(job.company)}</span><span class="job-loc">${escapeHtml(cardLocation(job))}</span></div>
                         ${cardTagsHtml(job)}
                     </div>
