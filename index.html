@@ -216,6 +216,11 @@
         .brand-badge { display: inline-flex; align-items: center; gap: var(--sp-2); text-decoration: none; color: var(--text-main); white-space: nowrap; }
         .brand-logo { width: 32px; height: 32px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--primary), var(--accent)); display: grid; place-items: center; color: var(--bg-canvas); }
         .brand-title { font-size: var(--fs-md); font-weight: 700; }
+        .brand-badge { border-radius: var(--radius-sm); }
+        .brand-badge:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+        .brand-wordmark { display: block; direction: ltr; }
+        .brand-wordmark img { display: block; height: 40px; width: auto; }
+        @media (max-width: 640px) { .brand-wordmark img { height: 32px; } }
         .nav-actions { display: flex; align-items: center; gap: var(--sp-1); }
         .nav-btn {
             display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
@@ -1673,9 +1678,11 @@
     <!-- Single-Line Sticky Navigation -->
     <nav class="navbar" aria-label="التنقل الرئيسي">
         <div class="container nav-content">
-            <a href="#" class="brand-badge">
-                <div class="brand-logo" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></div>
-                <span class="brand-title">رادار الوظائف</span>
+            <a href="#" class="brand-badge" aria-label="رادار الوظائف — jobsradar.app، الصفحة الرئيسية">
+                <picture class="brand-wordmark">
+                    <source srcset="logo-light.png" media="(prefers-color-scheme: light)">
+                    <img src="logo-dark.png" alt="رادار الوظائف — jobsradar.app" width="163" height="40" decoding="async" fetchpriority="high">
+                </picture>
             </a>
             <div class="nav-actions">
                 <button type="button" class="nav-btn" id="favFilterBtn" onclick="toggleFavoritesFilter()" aria-pressed="false" aria-label="عرض الوظائف المفضلة">
