@@ -1344,19 +1344,7 @@
     --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, .18);
   }
   .hero::before { opacity: .5; }
-  .hero-visual-img { filter: url(#heroSoft) saturate(1.05); }
-  .hero-art::before {
-    content: ""; position: absolute; inset: 4% -4% 0; z-index: -1; pointer-events: none;
-    border-radius: 50%;
-    background:
-      radial-gradient(closest-side at 38% 42%, rgba(4, 120, 87, .34), transparent),
-      radial-gradient(closest-side at 64% 60%, rgba(79, 70, 229, .26), transparent);
-    filter: blur(28px);
-  }
-  .hero-art picture {
-    -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 100%);
-            mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 100%);
-  }
+  .hero-visual-img { filter: url(#heroSolid) brightness(1.15) saturate(1.15) drop-shadow(0 14px 22px rgba(15, 23, 42, .14)); }
   .job-card:hover { box-shadow: 0 8px 24px rgba(4, 120, 87, .10); }
   .toast { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
   .navbar { background: rgba(246, 247, 251, .92); }
