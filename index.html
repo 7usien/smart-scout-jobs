@@ -1339,7 +1339,11 @@
     --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, .18);
   }
   .hero::before { opacity: .5; }
-  .hero-visual-img { filter: none; }
+  .hero-visual-img { filter: url(#heroSoft) saturate(1.05); }
+  .hero-art picture {
+    -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 100%);
+            mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 100%);
+  }
   .job-card:hover { box-shadow: 0 8px 24px rgba(4, 120, 87, .10); }
   .toast { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
   .navbar { background: rgba(246, 247, 251, .92); }
@@ -1708,7 +1712,7 @@
             </div>
             <div class="hero-visual-wrap">
                 <div class="hero-art">
-                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 7.2 .7 0 -.8" result="key"/><feComponentTransfer in="SourceGraphic" result="solid"><feFuncA type="gamma" exponent="0.3"/></feComponentTransfer><feComposite in="solid" in2="key" operator="in"/></filter></svg>
+                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 7.2 .7 0 -.8" result="key"/><feComponentTransfer in="SourceGraphic" result="solid"><feFuncA type="gamma" exponent="0.3"/></feComponentTransfer><feComposite in="solid" in2="key" operator="in"/></filter><filter id="heroSoft" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="gamma" amplitude="1" exponent="2.6" offset="0"/></feComponentTransfer></filter></svg>
                     <picture>
                         <source media="(max-width: 959px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
                         <source srcset="hero-radar.webp" type="image/webp">
