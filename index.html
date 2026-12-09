@@ -1340,6 +1340,14 @@
   }
   .hero::before { opacity: .5; }
   .hero-visual-img { filter: url(#heroSoft) saturate(1.05); }
+  .hero-art::before {
+    content: ""; position: absolute; inset: 4% -4% 0; z-index: -1; pointer-events: none;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side at 38% 42%, rgba(4, 120, 87, .34), transparent),
+      radial-gradient(closest-side at 64% 60%, rgba(79, 70, 229, .26), transparent);
+    filter: blur(28px);
+  }
   .hero-art picture {
     -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 100%);
             mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 100%);
@@ -1712,7 +1720,7 @@
             </div>
             <div class="hero-visual-wrap">
                 <div class="hero-art">
-                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 7.2 .7 0 -.8" result="key"/><feComponentTransfer in="SourceGraphic" result="solid"><feFuncA type="gamma" exponent="0.3"/></feComponentTransfer><feComposite in="solid" in2="key" operator="in"/></filter><filter id="heroSoft" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="gamma" amplitude="1" exponent="2.6" offset="0"/></feComponentTransfer></filter></svg>
+                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 7.2 .7 0 -.8" result="key"/><feComponentTransfer in="SourceGraphic" result="solid"><feFuncA type="gamma" exponent="0.3"/></feComponentTransfer><feComposite in="solid" in2="key" operator="in"/></filter><filter id="heroSoft" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="gamma" amplitude="1" exponent="7" offset="0"/></feComponentTransfer></filter></svg>
                     <picture>
                         <source media="(max-width: 959px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
                         <source srcset="hero-radar.webp" type="image/webp">
