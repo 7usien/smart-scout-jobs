@@ -2,6 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jobsradar.app/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
   <url><loc>https://jobsradar.app/privacy.html</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4498371768/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4500266805/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4500476873/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4500471847/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4499641131/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/naukri-jid-251126500212/</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/naukri-jid-191126000271/</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/naukri-jid-171126500754/</loc><lastmod>2026-11-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/naukri-jid-111126500590/</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/naukri-jid-111126500500/</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4499344728/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4499612684/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/indeed-fac2ea51eb018631/</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -188,14 +198,14 @@
   <url><loc>https://jobsradar.app/jobs/bayt-75496832/</loc><lastmod>2026-11-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4498060884/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4498887808/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/egypt/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/cairo/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/uae/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/dubai/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/abu-dhabi/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://jobsradar.app/jobs-in/saudi-arabia/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://jobsradar.app/jobs-in/riyadh/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://jobsradar.app/jobs-in/jeddah/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/uae/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/abu-dhabi/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/dubai/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/egypt/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/cairo/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://jobsradar.app/jobs-in/qatar/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://jobsradar.app/jobs-in/doha/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://jobsradar.app/jobs-in/kuwait/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
