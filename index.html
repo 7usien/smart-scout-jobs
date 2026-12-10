@@ -1176,7 +1176,7 @@
             /* jr-v3: hero art, stats, flags, source, search highlight */
         .hero { grid-template-columns: minmax(0, 1fr) clamp(360px, 42vw, 540px); }
         .hero-visual-wrap { width: 100%; height: auto; display: flex; align-items: center; justify-content: center; }
-        .hero-art { position: relative; width: 100%; max-width: 540px; margin-inline: auto; aspect-ratio: 1200 / 778; opacity: 1; will-change: transform; }
+        .hero-art { position: relative; left: -15px; width: 80%; max-width: 432px; margin-inline: auto; aspect-ratio: 1200 / 778; opacity: 1; will-change: transform; }
         .hero-art::before { content: ""; position: absolute; inset: 12% 10% 8%; border-radius: 50%; background: radial-gradient(ellipse at 50% 48%, rgba(52, 211, 153, .22), rgba(99, 102, 241, .10) 48%, transparent 74%); filter: blur(26px); pointer-events: none; z-index: 0; }
         .hero-art picture, .hero-art .hero-visual-img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; }
         .hero-art .hero-visual-img { filter: drop-shadow(0 20px 32px rgba(0, 0, 0, .42)) drop-shadow(0 0 24px rgba(52, 211, 153, .14)); transition: transform .45s cubic-bezier(.16, 1, .3, 1), filter .45s ease; }
