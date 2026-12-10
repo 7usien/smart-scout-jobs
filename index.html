@@ -10,10 +10,10 @@
     <meta name="theme-color" content="#090d16">
 
     <!-- Favicons -->
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="favicon.png?v=2" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="favicon.png?v=2">
+    <link rel="shortcut icon" href="favicon.ico?v=2">
 
     <!-- Preload LCP Hero Image -->
     <link rel="preload" as="image" href="hero-radar.webp" type="image/webp" media="(min-width: 960px)">
@@ -117,6 +117,8 @@
         }
 
         body {
+            position: relative;
+            isolation: isolate;
             background-color: var(--bg-canvas);
             color: var(--text-main);
             font-family: var(--font-body);
@@ -1295,7 +1297,74 @@
             .stat::before { animation: jrOrbit 6s linear infinite; }
             .about-creator-card::before { animation: jrOrbit 7s linear infinite; }
             .about-creator-card::after { animation: jrCreatorGlow 4.5s ease-in-out infinite; }
-            .jr-paused .hero-art, .jr-paused .hero-art::before, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before, .jr-paused .about-creator-card::before, .jr-paused .about-creator-card::after { animation-play-state: paused !important; }
+            .ambient-orb-1 { animation: jrDrift1 22s ease-in-out infinite alternate; }
+            .ambient-orb-2 { animation: jrDrift2 26s ease-in-out infinite alternate; }
+            .ambient-orb-3 { animation: jrDrift3 28s ease-in-out infinite alternate; }
+            .ambient-grid { animation: jrGridPulse 14s ease-in-out infinite alternate; }
+            .jr-paused .hero-art, .jr-paused .hero-art::before, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before, .jr-paused .about-creator-card::before, .jr-paused .about-creator-card::after, .jr-paused .ambient-bg * { animation-play-state: paused !important; }
+        }
+        /* Ambient Aurora Orbs + Subtle Dot Grid */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .ambient-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+            background-size: 28px 28px;
+            -webkit-mask-image: radial-gradient(ellipse 85% 72% at 50% 24%, #000 32%, transparent 100%);
+            mask-image: radial-gradient(ellipse 85% 72% at 50% 24%, #000 32%, transparent 100%);
+            opacity: 0.72;
+            will-change: opacity;
+        }
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform, opacity;
+        }
+        .ambient-orb-1 {
+            width: clamp(420px, 52vw, 700px);
+            height: clamp(420px, 52vw, 700px);
+            top: -180px;
+            right: -120px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.15) 0%, rgba(52, 211, 153, 0.05) 42%, transparent 70%);
+        }
+        .ambient-orb-2 {
+            width: clamp(380px, 48vw, 660px);
+            height: clamp(380px, 48vw, 660px);
+            top: 16%;
+            left: -160px;
+            background: radial-gradient(circle, rgba(165, 180, 252, 0.15) 0%, rgba(99, 102, 241, 0.05) 45%, transparent 70%);
+        }
+        .ambient-orb-3 {
+            width: clamp(340px, 44vw, 580px);
+            height: clamp(340px, 44vw, 580px);
+            bottom: -180px;
+            right: 16%;
+            background: radial-gradient(circle, rgba(26, 236, 219, 0.12) 0%, rgba(14, 164, 194, 0.04) 45%, transparent 70%);
+        }
+        @keyframes jrDrift1 {
+            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+            50% { transform: translate3d(-44px, 34px, 0) scale(1.07); opacity: 1; }
+            100% { transform: translate3d(26px, 68px, 0) scale(0.95); opacity: 0.8; }
+        }
+        @keyframes jrDrift2 {
+            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
+            50% { transform: translate3d(52px, -30px, 0) scale(1.08); opacity: 1; }
+            100% { transform: translate3d(24px, 46px, 0) scale(0.94); opacity: 0.78; }
+        }
+        @keyframes jrDrift3 {
+            0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.75; }
+            50% { transform: translate3d(-48px, -38px, 0) scale(1.09); opacity: 1; }
+            100% { transform: translate3d(32px, -18px, 0) scale(1); opacity: 0.82; }
+        }
+        @keyframes jrGridPulse {
+            0% { opacity: 0.58; }
+            100% { opacity: 0.85; }
         }
         @keyframes jrCreatorGlow { 0%, 100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
         @keyframes jrFloat3 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -1389,6 +1458,10 @@
     --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, .18);
   }
   .hero::before { opacity: .5; }
+  .ambient-grid { background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px); }
+  .ambient-orb-1 { background: radial-gradient(circle, rgba(4, 120, 87, 0.11) 0%, rgba(52, 211, 153, 0.04) 45%, transparent 70%); }
+  .ambient-orb-2 { background: radial-gradient(circle, rgba(67, 56, 202, 0.10) 0%, rgba(165, 180, 252, 0.04) 45%, transparent 70%); }
+  .ambient-orb-3 { background: radial-gradient(circle, rgba(14, 164, 194, 0.10) 0%, rgba(26, 236, 219, 0.04) 45%, transparent 70%); }
   .hero-art::before { opacity: .35; }
   .hero-art .hero-visual-img { filter: drop-shadow(0 18px 28px rgba(15, 23, 42, .18)); }
   .hero-art:hover .hero-visual-img { filter: drop-shadow(0 22px 34px rgba(15, 23, 42, .24)); }
@@ -1413,8 +1486,8 @@
 .motion-toggle { width: 44px; height: 44px; }
 .motion-toggle svg { width: 16px; height: 16px; }
 
-/* ---------- Phase 4: shorter hero ---------- */
-.hero { padding: var(--sp-10) 0 var(--sp-8); }
+/* ---------- Phase 4: balanced hero padding ---------- */
+.hero { padding: 72px 0 64px; }
 .hero h1 { font-weight: 700; line-height: 1.4; }
 .hero-subtitle .num { color: var(--text-main); font-weight: 700; }
 .hero-stats { display: none; }  /* numbers now live in the subtitle */
@@ -1577,7 +1650,7 @@
 
 /* ---------- Mobile (≤767px) ---------- */
 @media (max-width: 767px) {
-  .hero { padding: var(--sp-6) 0 var(--sp-4); }
+  .hero { padding: var(--sp-10) 0 var(--sp-8); }
   .hero-top { margin-bottom: var(--sp-2); }
   .hero h1 { font-size: 24px; margin-bottom: var(--sp-2); }
   .hero-subtitle { margin-bottom: var(--sp-3); }
@@ -1707,6 +1780,12 @@
     <!-- MOBILE-FIX:END -->
 </head>
 <body>
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-grid"></span>
+        <span class="ambient-orb ambient-orb-1"></span>
+        <span class="ambient-orb ambient-orb-2"></span>
+        <span class="ambient-orb ambient-orb-3"></span>
+    </div>
 
     <a href="#main-content" class="skip-link">تخطّ إلى الوظائف والمحتوى الرئيسي</a>
 
