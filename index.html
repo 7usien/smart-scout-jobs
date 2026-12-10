@@ -587,15 +587,49 @@
             transform: translateY(-1px);
         }
         .about-creator-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.08), rgba(99, 102, 241, 0.06) 55%, var(--bg-card));
+            border: 1px solid transparent;
             border-radius: var(--radius-md);
-            padding: var(--sp-4);
+            padding: var(--sp-4) var(--sp-5);
+            margin-bottom: var(--sp-5);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: var(--sp-4);
             flex-wrap: wrap;
+            box-shadow: 0 0 22px rgba(52, 211, 153, 0.12), var(--shadow-sm);
+            transition: transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s ease;
+        }
+        .about-creator-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: conic-gradient(from var(--jr-angle), rgba(52, 211, 153, 0.85), rgba(165, 180, 252, 0.65) 28%, var(--border-hover) 52%, var(--border-hover) 72%, rgba(52, 211, 153, 0.85));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .about-creator-card::after {
+            content: "";
+            position: absolute;
+            inset: -40% -20%;
+            background: radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.14), transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .about-creator-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .about-creator-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(52, 211, 153, 0.18), 0 0 18px rgba(99, 102, 241, 0.10);
         }
         .about-creator-info {
             display: flex;
@@ -1259,8 +1293,11 @@
             .radar-ping { animation: jrBlip 2.6s ease-out infinite; }
             .search-form { animation: jrOrbit 8s linear infinite; }
             .stat::before { animation: jrOrbit 6s linear infinite; }
-            .jr-paused .hero-art, .jr-paused .hero-art::before, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before { animation-play-state: paused !important; }
+            .about-creator-card::before { animation: jrOrbit 7s linear infinite; }
+            .about-creator-card::after { animation: jrCreatorGlow 4.5s ease-in-out infinite; }
+            .jr-paused .hero-art, .jr-paused .hero-art::before, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before, .jr-paused .about-creator-card::before, .jr-paused .about-creator-card::after { animation-play-state: paused !important; }
         }
+        @keyframes jrCreatorGlow { 0%, 100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
         @keyframes jrFloat3 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @keyframes jrGlowBreath { 0%, 100% { opacity: .65; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.05); } }
         @keyframes jrSpin { to { transform: rotate(360deg); } }
@@ -2052,27 +2089,26 @@
                                 <span>أرسل مقترحك</span>
                             </a>
                         </div>
-
-                        <div class="about-creator-card">
-                            <div class="about-creator-info">
-                                <picture class="about-creator-photo"><source srcset="about-creator.webp" type="image/webp"><img src="about-creator.jpg" width="64" height="64" alt="صورة حسين عادل" loading="lazy" decoding="async"></picture>
-                                <div class="about-creator-meta">
-                                    <span class="about-creator-eyebrow">تم بناؤه بواسطة</span>
-                                    <span class="about-creator-name">حسين عادل</span>
-                                    <span class="about-creator-role">مصمم أول لتجربة وواجهة المستخدم وتقنيات الذكاء الاصطناعي
-                                        <span class="about-creator-role-en" dir="ltr">Senior UI/UX Designer &amp; AI Design Technologist</span>
-                                    </span>
-                                </div>
-                            </div>
-                            <a href="https://www.linkedin.com/in/husien" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                                <span>LinkedIn</span>
-                            </a>
-                        </div>
                     </div>
                 </div>
 
                 <div class="about-tab-panel" id="aboutPanelWorks" role="tabpanel" aria-labelledby="aboutTabWorks" hidden>
+                    <div class="about-creator-card">
+                        <div class="about-creator-info">
+                            <div class="about-creator-meta">
+                                <span class="about-creator-eyebrow">تم بناؤه بواسطة</span>
+                                <span class="about-creator-name">حسين عادل</span>
+                                <span class="about-creator-role">مصمم أول لتجربة وواجهة المستخدم وتقنيات الذكاء الاصطناعي
+                                    <span class="about-creator-role-en" dir="ltr">Senior UI/UX Designer &amp; AI Design Technologist</span>
+                                </span>
+                            </div>
+                        </div>
+                        <a href="https://www.linkedin.com/in/husien" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+
                     <section class="about-works-section" aria-labelledby="aboutWorksHeading">
                         <div class="about-works-header">
                             <h3 id="aboutWorksHeading" class="about-works-title">إضافات Chrome من تصميمي وتطويري</h3>
