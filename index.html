@@ -16,7 +16,8 @@
     <link rel="shortcut icon" href="favicon.ico">
 
     <!-- Preload LCP Hero Image -->
-    <link rel="preload" as="image" href="hero-radar.webp" type="image/webp" media="(min-width: 960px)">
+    <link rel="preload" as="image" href="hero-radar-light.png" type="image/png" media="(min-width: 960px) and (prefers-color-scheme: light)">
+    <link rel="preload" as="image" href="hero-radar.webp" type="image/webp" media="(min-width: 960px) and (prefers-color-scheme: dark)">
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website">
@@ -266,7 +267,7 @@
         .hero-stats { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); margin-top: var(--sp-4); list-style: none; color: var(--text-muted); font-size: var(--fs-sm); }
         .hero-stats b { color: var(--text-main); }
         .hero-visual-wrap { width: 280px; height: 200px; }
-        .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: url(#heroSolid) brightness(1.15) saturate(1.15); }
+        .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: brightness(1.08) saturate(1.08); }
 
         /* Layout + filters */
         .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--sp-8); align-items: start; padding-top: var(--sp-4); scroll-margin-top: 64px; }
@@ -1344,7 +1345,7 @@
     --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, .18);
   }
   .hero::before { opacity: .5; }
-  .hero-visual-img { filter: url(#heroSolid) brightness(1.15) saturate(1.15) drop-shadow(0 14px 22px rgba(15, 23, 42, .14)); }
+  .hero-visual-img { filter: brightness(1.04) saturate(1.06) drop-shadow(0 14px 24px rgba(15, 23, 42, .12)); }
   .job-card:hover { box-shadow: 0 8px 24px rgba(4, 120, 87, .10); }
   .toast { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
   .navbar { background: rgba(246, 247, 251, .92); }
@@ -1715,9 +1716,9 @@
             </div>
             <div class="hero-visual-wrap">
                 <div class="hero-art">
-                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="heroSolid" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 7.2 .7 0 -.8" result="key"/><feComponentTransfer in="SourceGraphic" result="solid"><feFuncA type="gamma" exponent="0.3"/></feComponentTransfer><feComposite in="solid" in2="key" operator="in"/></filter><filter id="heroSoft" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0.02 0.08 0.2 0.42 0.7 0.92 1"/></feComponentTransfer></filter></svg>
                     <picture>
                         <source media="(max-width: 959px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                        <source media="(prefers-color-scheme: light)" srcset="hero-radar-light.png" type="image/png">
                         <source srcset="hero-radar.webp" type="image/webp">
                         <img src="hero-radar.png" alt="رادار يمسح خريطة الخليج ومصر بحثاً عن وظائف تصميم تجربة المستخدم والمنتجات" class="hero-visual-img" width="560" height="420" fetchpriority="high" decoding="async">
                     </picture>
