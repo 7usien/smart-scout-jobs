@@ -1297,74 +1297,17 @@
             .stat::before { animation: jrOrbit 6s linear infinite; }
             .about-creator-card::before { animation: jrOrbit 7s linear infinite; }
             .about-creator-card::after { animation: jrCreatorGlow 4.5s ease-in-out infinite; }
-            .ambient-orb-1 { animation: jrDrift1 22s ease-in-out infinite alternate; }
-            .ambient-orb-2 { animation: jrDrift2 26s ease-in-out infinite alternate; }
-            .ambient-orb-3 { animation: jrDrift3 28s ease-in-out infinite alternate; }
-            .ambient-grid { animation: jrGridPulse 14s ease-in-out infinite alternate; }
-            .jr-paused .hero-art, .jr-paused .hero-art::before, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before, .jr-paused .about-creator-card::before, .jr-paused .about-creator-card::after, .jr-paused .ambient-bg * { animation-play-state: paused !important; }
+            .jr-paused .hero-art, .jr-paused .hero-art::before, .jr-paused .hero-art *, .jr-paused .search-form, .jr-paused .stat::before, .jr-paused .about-creator-card::before, .jr-paused .about-creator-card::after { animation-play-state: paused !important; }
         }
-        /* Ambient Aurora Orbs + Subtle Dot Grid */
-        .ambient-bg {
+        /* Interactive Radar Constellation Canvas Background */
+        .bg-canvas {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
             pointer-events: none;
-            overflow: hidden;
-        }
-        .ambient-grid {
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-            background-size: 28px 28px;
-            -webkit-mask-image: radial-gradient(ellipse 85% 72% at 50% 24%, #000 32%, transparent 100%);
-            mask-image: radial-gradient(ellipse 85% 72% at 50% 24%, #000 32%, transparent 100%);
-            opacity: 0.72;
-            will-change: opacity;
-        }
-        .ambient-orb {
-            position: absolute;
-            border-radius: 50%;
-            will-change: transform, opacity;
-        }
-        .ambient-orb-1 {
-            width: clamp(420px, 52vw, 700px);
-            height: clamp(420px, 52vw, 700px);
-            top: -180px;
-            right: -120px;
-            background: radial-gradient(circle, rgba(52, 211, 153, 0.15) 0%, rgba(52, 211, 153, 0.05) 42%, transparent 70%);
-        }
-        .ambient-orb-2 {
-            width: clamp(380px, 48vw, 660px);
-            height: clamp(380px, 48vw, 660px);
-            top: 16%;
-            left: -160px;
-            background: radial-gradient(circle, rgba(165, 180, 252, 0.15) 0%, rgba(99, 102, 241, 0.05) 45%, transparent 70%);
-        }
-        .ambient-orb-3 {
-            width: clamp(340px, 44vw, 580px);
-            height: clamp(340px, 44vw, 580px);
-            bottom: -180px;
-            right: 16%;
-            background: radial-gradient(circle, rgba(26, 236, 219, 0.12) 0%, rgba(14, 164, 194, 0.04) 45%, transparent 70%);
-        }
-        @keyframes jrDrift1 {
-            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-            50% { transform: translate3d(-44px, 34px, 0) scale(1.07); opacity: 1; }
-            100% { transform: translate3d(26px, 68px, 0) scale(0.95); opacity: 0.8; }
-        }
-        @keyframes jrDrift2 {
-            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
-            50% { transform: translate3d(52px, -30px, 0) scale(1.08); opacity: 1; }
-            100% { transform: translate3d(24px, 46px, 0) scale(0.94); opacity: 0.78; }
-        }
-        @keyframes jrDrift3 {
-            0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.75; }
-            50% { transform: translate3d(-48px, -38px, 0) scale(1.09); opacity: 1; }
-            100% { transform: translate3d(32px, -18px, 0) scale(1); opacity: 0.82; }
-        }
-        @keyframes jrGridPulse {
-            0% { opacity: 0.58; }
-            100% { opacity: 0.85; }
+            display: block;
         }
         @keyframes jrCreatorGlow { 0%, 100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
         @keyframes jrFloat3 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -1458,10 +1401,6 @@
     --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, .18);
   }
   .hero::before { opacity: .5; }
-  .ambient-grid { background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px); }
-  .ambient-orb-1 { background: radial-gradient(circle, rgba(4, 120, 87, 0.11) 0%, rgba(52, 211, 153, 0.04) 45%, transparent 70%); }
-  .ambient-orb-2 { background: radial-gradient(circle, rgba(67, 56, 202, 0.10) 0%, rgba(165, 180, 252, 0.04) 45%, transparent 70%); }
-  .ambient-orb-3 { background: radial-gradient(circle, rgba(14, 164, 194, 0.10) 0%, rgba(26, 236, 219, 0.04) 45%, transparent 70%); }
   .hero-art::before { opacity: .35; }
   .hero-art .hero-visual-img { filter: drop-shadow(0 18px 28px rgba(15, 23, 42, .18)); }
   .hero-art:hover .hero-visual-img { filter: drop-shadow(0 22px 34px rgba(15, 23, 42, .24)); }
@@ -1780,12 +1719,7 @@
     <!-- MOBILE-FIX:END -->
 </head>
 <body>
-    <div class="ambient-bg" aria-hidden="true">
-        <span class="ambient-grid"></span>
-        <span class="ambient-orb ambient-orb-1"></span>
-        <span class="ambient-orb ambient-orb-2"></span>
-        <span class="ambient-orb ambient-orb-3"></span>
-    </div>
+    <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
 
     <a href="#main-content" class="skip-link">تخطّ إلى الوظائف والمحتوى الرئيسي</a>
 
@@ -10560,5 +10494,226 @@
       body:has(.consent-bar) #dify-chatbot-bubble-button { display: none !important; }
     </style>
     <!-- CHATBOT:END -->
+    <!-- RADAR-CONSTELLATION-BG:START -->
+    <script>
+    (function () {
+      var canvas = document.getElementById('bgCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var lightMQ = window.matchMedia('(prefers-color-scheme: light)');
+      var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var isLight = lightMQ.matches;
+
+      var PALETTE_DARK = [
+        { r: 52, g: 211, b: 153 },   // Emerald #34D399
+        { r: 26, g: 236, b: 219 },   // Logo Cyan #1AECDB
+        { r: 165, g: 180, b: 252 }   // Indigo #A5B4FC
+      ];
+      var PALETTE_LIGHT = [
+        { r: 5, g: 150, b: 105 },    // Emerald #059669
+        { r: 8, g: 145, b: 178 },    // Cyan #0891B2
+        { r: 79, g: 70, b: 229 }     // Indigo #4F46E5
+      ];
+
+      var W = 0, H = 0, dpr = 1;
+      var nodes = [];
+      var pings = [];
+      var pointer = { x: -9999, y: -9999, active: false };
+      var rafId = null;
+      var lastPingAt = 0;
+      var state = { running: false, nodes: 0, pings: 0, frames: 0 };
+      window.__jrBgState = state;
+
+      function palette() { return isLight ? PALETTE_LIGHT : PALETTE_DARK; }
+
+      function isPaused() {
+        return reduceMQ.matches || document.documentElement.classList.contains('jr-paused') || document.hidden;
+      }
+
+      function initNodes() {
+        var count = W >= 960 ? 46 : 24;
+        nodes = [];
+        for (var i = 0; i < count; i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 0.26 + Math.random() * 0.34;
+          nodes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            rad: 1.7 + Math.random() * 1.5,
+            ci: i % 3,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+        state.nodes = nodes.length;
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!nodes.length) initNodes();
+        else {
+          for (var i = 0; i < nodes.length; i++) {
+            if (nodes[i].x > W) nodes[i].x = Math.random() * W;
+            if (nodes[i].y > H) nodes[i].y = Math.random() * H;
+          }
+        }
+        draw(performance.now(), false);
+      }
+
+      function spawnPing(now) {
+        if (!nodes.length) return;
+        var n = nodes[Math.floor(Math.random() * nodes.length)];
+        pings.push({ x: n.x, y: n.y, ci: n.ci, start: now, dur: 2200, maxR: 58 });
+        if (pings.length > 4) pings.shift();
+        lastPingAt = now;
+      }
+
+      function draw(now, step) {
+        ctx.clearRect(0, 0, W, H);
+        var pal = palette();
+        var linkDist = W >= 960 ? 158 : 118;
+        var linkDistSq = linkDist * linkDist;
+        var lineBase = isLight ? 0.21 : 0.25;
+        var nodeAlpha = isLight ? 0.56 : 0.72;
+
+        if (step) {
+          for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < -20) n.x = W + 20;
+            else if (n.x > W + 20) n.x = -20;
+            if (n.y < -20) n.y = H + 20;
+            else if (n.y > H + 20) n.y = -20;
+          }
+          if (now - lastPingAt > 2100) spawnPing(now);
+        }
+
+        // 1) Constellation lines between nearby nodes
+        ctx.lineWidth = 1;
+        for (var a = 0; a < nodes.length; a++) {
+          var na = nodes[a];
+          for (var b = a + 1; b < nodes.length; b++) {
+            var nb = nodes[b];
+            var dx = na.x - nb.x;
+            var dy = na.y - nb.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < linkDistSq) {
+              var alpha = (1 - Math.sqrt(d2) / linkDist) * lineBase;
+              var col = pal[na.ci];
+              ctx.strokeStyle = 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',' + alpha.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.moveTo(na.x, na.y);
+              ctx.lineTo(nb.x, nb.y);
+              ctx.stroke();
+            }
+          }
+          // Subtle pointer constellation connection
+          if (pointer.active) {
+            var pdx = na.x - pointer.x;
+            var pdy = na.y - pointer.y;
+            var pd2 = pdx * pdx + pdy * pdy;
+            if (pd2 < 30625) { // 175^2
+              var pa = (1 - Math.sqrt(pd2) / 175) * (isLight ? 0.32 : 0.38);
+              var pc = pal[1];
+              ctx.strokeStyle = 'rgba(' + pc.r + ',' + pc.g + ',' + pc.b + ',' + pa.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.moveTo(na.x, na.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 2) Expanding radar signal pings
+        for (var p = pings.length - 1; p >= 0; p--) {
+          var pg = pings[p];
+          var t = (now - pg.start) / pg.dur;
+          if (t >= 1) { pings.splice(p, 1); continue; }
+          var ease = 1 - Math.pow(1 - t, 3);
+          var r = 6 + ease * pg.maxR;
+          var aPing = (1 - t) * (isLight ? 0.42 : 0.55);
+          var pcol = pal[pg.ci];
+          ctx.strokeStyle = 'rgba(' + pcol.r + ',' + pcol.g + ',' + pcol.b + ',' + aPing.toFixed(3) + ')';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(pg.x, pg.y, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        state.pings = pings.length;
+
+        // 3) Glowing signal nodes
+        for (var k = 0; k < nodes.length; k++) {
+          var nd = nodes[k];
+          var c = pal[nd.ci];
+          var pulse = 0.8 + 0.2 * Math.sin(now * 0.0022 + nd.phase);
+          // Soft outer halo
+          ctx.fillStyle = 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (nodeAlpha * 0.22 * pulse).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(nd.x, nd.y, nd.rad * 3.1, 0, Math.PI * 2);
+          ctx.fill();
+          // Crisp core dot
+          ctx.fillStyle = 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (nodeAlpha * pulse).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(nd.x, nd.y, nd.rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function tick(now) {
+        if (isPaused()) {
+          rafId = null;
+          state.running = false;
+          return;
+        }
+        state.running = true;
+        state.frames++;
+        draw(now, true);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function syncLoop() {
+        if (isPaused()) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          state.running = false;
+          draw(performance.now(), false);
+        } else if (!rafId) {
+          state.running = true;
+          lastPingAt = performance.now() - 1200;
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('pointermove', function (e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', function () { pointer.active = false; }, { passive: true });
+      document.addEventListener('visibilitychange', syncLoop);
+
+      if (lightMQ.addEventListener) {
+        lightMQ.addEventListener('change', function (e) { isLight = e.matches; draw(performance.now(), false); });
+      }
+      if (reduceMQ.addEventListener) {
+        reduceMQ.addEventListener('change', syncLoop);
+      }
+
+      new MutationObserver(syncLoop).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+      resize();
+      syncLoop();
+    })();
+    </script>
+    <!-- RADAR-CONSTELLATION-BG:END -->
 </body>
 </html>
