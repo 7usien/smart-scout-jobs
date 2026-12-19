@@ -1481,9 +1481,10 @@
 .job-card .meta-tags { margin-top: var(--sp-3); }
 .meta-tag.tag-level { background: transparent; border-color: var(--border-hover); color: var(--text-secondary); font-weight: 600; }
 .job-when { display: inline-flex; align-items: center; gap: 6px; }
-.time-flag { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 8px; border-radius: var(--radius-full); font-size: var(--fs-xs); font-weight: 700; line-height: 1.3; }
+.time-flag { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 8px; border-radius: var(--radius-full); font-size: var(--fs-xs); font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .time-flag.time-new { background: var(--highlight-soft); color: var(--star-active); }
 .time-flag.time-new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.time-flag.time-aged { background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
 .time-flag.time-old { background: var(--bg-card-subtle); color: var(--text-muted); }
 @media (max-width: 767px) {
   .filters-title { display: none; }
@@ -1659,9 +1660,6 @@
     <!-- UI:END -->
     <!-- MOBILE-FIX:START -->
     <style>
-    /* chat bubble never covers dialogs / filter sheet actions */
-    body:has(.modal-overlay.active) #dify-chatbot-bubble-button,
-    body:has(.filters-panel.open) #dify-chatbot-bubble-button { display: none !important; }
     /* hero subtitle: two lines */
     .hero-subtitle .hero-sub-line { display: block; }
     .hero-subtitle .hero-sub-line + .hero-sub-line { margin-top: 4px; }
@@ -10174,6 +10172,15 @@
         function isThisWeek(job) { const d = daysAgo(job); return !isNaN(d) && d <= 7; }
         function isStale(job) { const d = daysAgo(job); return !isNaN(d) && d > 90; }
 
+        function ageFlag(job) {
+            const d = daysAgo(job);
+            if (isNaN(d) || d <= 30) return null;
+            const fullDate = job.postedDate || getJobIsoDate(job);
+            if (d > 90) return { cls: 'time-old', label: 'قديم', title: `أُعلنت قبل أكثر من 3 أشهر (${fullDate})` };
+            if (d >= 60) return { cls: 'time-aged', label: 'منذ شهرين', title: `نُشر: ${fullDate}` };
+            return { cls: 'time-aged', label: 'منذ شهر', title: `نُشر: ${fullDate}` };
+        }
+
         function jobPageUrl(job) { return `jobs/${encodeURIComponent(job.id)}/`; }
         function jobAbsUrl(job) { return SITE_URL + jobPageUrl(job); }
 
@@ -10551,6 +10558,11 @@
                     openJobDetailModal(job.id);
                 };
 
+                const flag = ageFlag(job);
+                const whenHtml = flag
+                    ? `<time class="time-flag ${flag.cls}" datetime="${escapeHtml(getJobIsoDate(job))}" title="${escapeHtml(flag.title)}">${flag.label}</time>`
+                    : `<time class="job-time" datetime="${escapeHtml(getJobIsoDate(job))}" title="نُشر: ${escapeHtml(job.postedDate)}">${escapeHtml(relativeDate(job))}</time>`;
+
                 // CARD-V5: only what helps decide "open it or not": title, company, city, max 2 tags, date
                 card.innerHTML = `
                     <div class="job-main">
@@ -10560,8 +10572,7 @@
                     </div>
                     <div class="job-side">
                         <div class="job-when">
-                            ${isStale(job) ? '<span class="time-flag time-old" title="أُعلنت قبل أكثر من 3 أشهر">قديم</span>' : ''}
-                            <time class="job-time" datetime="${escapeHtml(getJobIsoDate(job))}" title="نُشر: ${escapeHtml(job.postedDate)}">${escapeHtml(relativeDate(job))}</time>
+                            ${whenHtml}
                         </div>
                         <div class="card-actions">
                             <button type="button" class="btn-star ${isStarred ? 'starred' : ''}" onclick="toggleFavorite('${safeId}', event)" aria-label="${favLabel}" aria-pressed="${isStarred}" title="${favLabel}">
@@ -10684,6 +10695,10 @@
             const isStarred = favorites.includes(job.id);
             const fresh = isJobNew(job);
             const stale = isStale(job);
+            const flag = ageFlag(job);
+            const modalPostedHtml = flag
+                ? `${job.postedDate ? `${escapeHtml(job.postedDate)} ` : ''}<span class="time-flag ${flag.cls}" title="${escapeHtml(flag.title)}">${flag.label}</span>`
+                : escapeHtml(postedLabel(job));
             const content = document.getElementById('modalContent');
             const skillsHtml = (job.skills || []).map(s => `<span class="skill-pill has-ico" ${langAttrs(s)}><svg class="ph-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${skillIcon(s)}</svg>${escapeHtml(s)}</span>`).join('');
             const mode = getWorkMode(job);
@@ -10719,7 +10734,7 @@
                 </div>
 
                 <div class="modal-info-box">
-                    <div><svg class="ph-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH_CAL}</svg><strong>تاريخ النشر:</strong> ${escapeHtml(postedLabel(job))}</div>
+                    <div><svg class="ph-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH_CAL}</svg><strong>تاريخ النشر:</strong> ${modalPostedHtml}</div>
                     <div><svg class="ph-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH_GLOBE}</svg><strong>المصدر:</strong> ${escapeHtml(getSiteName(job))}</div>
                 </div>
 
@@ -11142,24 +11157,6 @@
 })();
 </script>
 <!-- FAQ-ACCORDION:END -->
-<!-- CHATBOT:START -->
-    <script>
-     window.difyChatbotConfig = {
-      token: 'cxGWAS25vTQZZdrJ',
-      baseUrl: 'https://chat.jobsradar.app',
-      inputs: {},
-      systemVariables: {},
-      userVariables: {},
-     }
-    </script>
-    <script src="https://chat.jobsradar.app/embed.min.js" id="cxGWAS25vTQZZdrJ" defer></script>
-    <style>
-      #dify-chatbot-bubble-button { background-color: #1C64F2 !important; }
-      #dify-chatbot-bubble-window { width: 24rem !important; height: 40rem !important; }
-      /* hide chat until the consent bar is answered, so it doesn't cover its buttons */
-      body:has(.consent-bar) #dify-chatbot-bubble-button { display: none !important; }
-    </style>
-    <!-- CHATBOT:END -->
     <!-- RADAR-CONSTELLATION-BG:START -->
     <script>
     (function () {
