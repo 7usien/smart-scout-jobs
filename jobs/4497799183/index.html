@@ -134,6 +134,8 @@ document.getElementById('shareBtn').addEventListener('click', async function () 
     try {
       var res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json().catch(function(){ return null; });
+      if (data && (data.success === false || data.success === 'false')) throw new Error(data.message || 'rejected');
       msg.className = 'report-msg ok';
       msg.textContent = 'شكراً لك! تم استلام بلاغك بنجاح وسنراجعه قريباً.';
       f.reset();

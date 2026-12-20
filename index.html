@@ -532,16 +532,16 @@
             border-radius: var(--radius-md);
             padding: var(--sp-4);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--sp-4);
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: var(--sp-3);
         }
         .about-suggestion-content {
             display: flex;
             align-items: flex-start;
             gap: var(--sp-3);
-            flex: 1 1 280px;
+            flex: 0 0 auto;
             min-width: 0;
         }
         .about-suggestion-icon {
@@ -1692,7 +1692,7 @@
       .nav-social-btn svg { width: 14px; height: 14px; }
       .nav-actions { gap: 4px; }
     }
-    .jr-form { display: grid; gap: 10px; width: 100%; margin-top: 12px; }
+    .jr-form { display: grid; gap: 10px; width: 100%; margin-top: 4px; }
     .jr-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .jr-form-row { grid-template-columns: 1fr; } }
     .jr-field { display: grid; gap: 5px; }
@@ -2172,7 +2172,7 @@
                             <span><strong>يُحدَّث دورياً كل 24 ساعة</strong> (آخر فحص: <span id="aboutLastChecked">20 ديسمبر 2026</span>) — أنصح دائماً بالتأكد من حالة الوظيفة في الإعلان الأصلي.</span>
                         </div>
 
-                        <div class="about-suggestion-card" id="contactSection" style="flex-direction:column;align-items:stretch;">
+                        <div class="about-suggestion-card" id="contactSection">
                             <div class="about-suggestion-content">
                                 <div class="about-suggestion-icon" aria-hidden="true">
                                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -10846,6 +10846,10 @@
                         headers: { 'Accept': 'application/json' }
                     });
                     if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json().catch(() => null);
+                    if (data && (data.success === false || data.success === 'false')) {
+                        throw new Error(data.message || 'FormSubmit rejected');
+                    }
                     if (st) { st.className = 'jr-form-status is-ok'; st.textContent = okText; }
                     form.reset();
                 } catch (err) {
