@@ -1551,8 +1551,8 @@
    title-sm 15/700 (block label) · lead 17/400 · body 16/400 · control 15/600 · cta 16/700 · caption 14/400 (Google Sans) · chip 13/400 (Google Sans)
    weights: 700 headings/CTA, 600 controls/labels, 500 secondary emphasis, 400 text — no 800 */
 :root {
-  --type-xs: 14px; --type-sm: 16px; --type-md: 18px; --type-lg: 18px;
-  --type-xl: 22px; --type-2xl: 26px; --type-3xl: 34px; --type-hero: 46px;
+  --type-xs: 14px; --type-sm: 16px; --type-md: 16px; --type-lg: 16px;
+  --type-xl: 20px; --type-2xl: 24px; --type-3xl: 32px; --type-hero: 42px;
   --t-display: var(--type-hero); --t-stat: var(--type-3xl);
   --t-title-xl: var(--type-xl); --t-title-lg: var(--type-xl); --t-title-md: var(--type-lg); --t-title-sm: var(--type-md);
   --t-lead: var(--type-md); --t-body: var(--type-sm); --t-control: var(--type-sm); --t-cta: var(--type-sm);
@@ -1732,7 +1732,7 @@
     .report-job-summary strong { color: var(--text-primary); }
     .report-link { background: none; border: 0; font-family: inherit; cursor: pointer; }
 
-    /* TYPE-SCALE-V7: unified modular typography scale (14 -> 16 -> 18 -> 20 -> 24 -> 28 -> 36 -> 48px) */
+    /* TYPE-SCALE-V7: unified modular typography scale (14 -> 16 -> 20 -> 24 -> 32 -> 42px) */
     button, input, select, textarea { font-size: var(--type-sm); }
     .hero h1 { font-size: var(--type-hero); line-height: 1.25; font-weight: 700; }
     .hero-eyebrow, .chip, .filters-toggle, .filter-tag-title { font-size: var(--type-xs); }
@@ -1802,15 +1802,22 @@
     }
     #aboutModal .about-tab-count { font-size: var(--type-xs) !important; font-weight: 700 !important; }
     @media (max-width: 767px) {
-      .hero h1 { font-size: 30px !important; line-height: 1.28 !important; }
-      #aboutModal .about-header h2 { font-size: 22px !important; }
-      #aboutModal .about-intro-text { font-size: 16px !important; }
+      :root {
+        --type-hero: 28px; --type-3xl: 24px; --type-2xl: 20px; --type-xl: 17px;
+        --type-lg: 15px; --type-md: 15px; --type-sm: 15px; --type-xs: 14px;
+      }
+      .hero h1 { font-size: 28px !important; line-height: 1.28 !important; }
+      .job-card .job-title, .modal-title, .results-title, .faq-section h2 { font-size: 17px !important; }
+      #modalContent .modal-section h4 { font-size: 15px !important; }
+      .hero-subtitle, .search-form input, .filters-title, .faq-section summary { font-size: 15px !important; }
+      #aboutModal .about-header h2 { font-size: 20px !important; }
+      #aboutModal .about-intro-text { font-size: 15px !important; }
       #aboutModal .about-note { font-size: 15px !important; }
-      #aboutModal .about-note > span:first-child { font-size: 16px !important; }
-      #aboutModal .about-suggestion-title, #aboutModal .about-works-title, #aboutModal .about-creator-name { font-size: 18px !important; }
-      #aboutModal .about-creator-eyebrow { font-size: 16px !important; }
+      #aboutModal .about-note > span:first-child { font-size: 15px !important; }
+      #aboutModal .about-suggestion-title, #aboutModal .about-works-title, #aboutModal .about-creator-name { font-size: 17px !important; }
+      #aboutModal .about-creator-eyebrow { font-size: 15px !important; }
       #aboutModal .about-creator-role, #aboutModal .about-suggestion-desc { font-size: 15px !important; }
-      #aboutModal .work-ext-name { font-size: 16px !important; }
+      #aboutModal .work-ext-name { font-size: 15px !important; }
     }
 
     /* hero subtitle: two lines */
