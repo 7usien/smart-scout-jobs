@@ -1724,6 +1724,65 @@
     .report-job-summary strong { color: var(--text-primary); }
     .report-link { background: none; border: 0; font-family: inherit; cursor: pointer; }
 
+    /* ABOUT-HIERARCHY-V1: clear 4-level typographic hierarchy across both About modal tabs */
+    #aboutModal .about-header h2 {
+      font-size: 26px !important; font-weight: 700 !important; line-height: 1.3 !important; color: var(--text-main);
+    }
+    #aboutModal .about-intro-text {
+      font-size: 16px !important; font-weight: 400 !important; line-height: 1.75 !important; color: var(--text-secondary);
+    }
+    #aboutModal .about-intro-text strong { font-weight: 600 !important; color: var(--text-main); }
+    #aboutModal .about-note {
+      font-size: 14px !important; font-weight: 400 !important; line-height: 1.7 !important; color: var(--text-secondary);
+    }
+    #aboutModal .about-note strong { font-weight: 600 !important; color: var(--text-main); }
+    #aboutModal .about-suggestion-title {
+      font-size: 19px !important; font-weight: 700 !important; line-height: 1.4 !important; color: var(--text-main); margin-bottom: 4px;
+    }
+    #aboutModal .about-suggestion-desc {
+      font-size: 14px !important; font-weight: 400 !important; line-height: 1.6 !important; color: var(--text-secondary);
+    }
+    #aboutModal .about-email { font-size: 14px !important; font-weight: 500 !important; }
+    #aboutModal .jr-field label { font-size: 13px !important; font-weight: 600 !important; color: var(--text-secondary); }
+
+    /* Tab 2 (من أعمالي) */
+    #aboutModal .about-creator-eyebrow {
+      font-size: 12px !important; font-weight: 500 !important; color: var(--text-muted); letter-spacing: 0.01em;
+    }
+    #aboutModal .about-creator-name {
+      font-size: 22px !important; font-weight: 700 !important; line-height: 1.3 !important; color: var(--text-main); margin: 2px 0;
+    }
+    #aboutModal .about-creator-role {
+      font-size: 14.5px !important; font-weight: 500 !important; line-height: 1.5 !important; color: var(--primary-text);
+    }
+    #aboutModal .about-creator-role-en {
+      font-size: 12.5px !important; font-weight: 400 !important; line-height: 1.45 !important; color: var(--text-muted); margin-top: 2px;
+    }
+    #aboutModal .about-works-title {
+      font-size: 19px !important; font-weight: 700 !important; line-height: 1.4 !important; color: var(--text-main);
+    }
+    #aboutModal .about-works-badge {
+      font-size: 12px !important; font-weight: 600 !important; line-height: 1.2 !important;
+    }
+    #aboutModal .work-ext-name {
+      font-size: 16.5px !important; font-weight: 700 !important; line-height: 1.35 !important; color: var(--text-main);
+    }
+    #aboutModal .work-ext-store {
+      font-size: 12px !important; font-weight: 500 !important; line-height: 1.3 !important; color: var(--text-muted);
+    }
+    #aboutModal .work-ext-desc {
+      font-size: 13.5px !important; font-weight: 400 !important; line-height: 1.65 !important; color: var(--text-secondary);
+    }
+    #aboutModal .about-tab-count { font-size: 12px !important; font-weight: 700 !important; }
+    @media (max-width: 767px) {
+      #aboutModal .about-header h2 { font-size: 22px !important; }
+      #aboutModal .about-intro-text { font-size: 15px !important; }
+      #aboutModal .about-suggestion-title, #aboutModal .about-works-title { font-size: 17px !important; }
+      #aboutModal .about-creator-name { font-size: 19px !important; }
+      #aboutModal .about-creator-role { font-size: 13.5px !important; }
+      #aboutModal .work-ext-name { font-size: 15.5px !important; }
+    }
+
     /* hero subtitle: two lines */
     .hero-subtitle .hero-sub-line { display: block; }
     .hero-subtitle .hero-sub-line + .hero-sub-line { margin-top: 4px; }
