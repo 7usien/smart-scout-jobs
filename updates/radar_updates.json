@@ -1,0 +1,1628 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "date": "2026-12-22",
+      "day_ar": "الثلاثاء",
+      "published_at": "2026-12-22T13:14:48+03:00",
+      "count_before": 237,
+      "count_after": 237,
+      "added_count": 9,
+      "removed_count": 9,
+      "added": [
+        {
+          "title": "UI/UX Designer (2–4 Years) - (Amman | On-site)",
+          "country_ar": "الأردن",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502800050/"
+        },
+        {
+          "title": "Designer UI (H/F)",
+          "country_ar": "تونس",
+          "source": "Direct Portal",
+          "url": "https://jobsradar.app/jobs/keejob-251228/"
+        },
+        {
+          "title": "Associate Product Designer - Builders Program",
+          "country_ar": "السعودية",
+          "source": "Direct Portal",
+          "url": "https://jobsradar.app/jobs/gh-tamara-5027483101/"
+        },
+        {
+          "title": "Design System Designer UI/UX",
+          "country_ar": "السعودية",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-211226500644/"
+        },
+        {
+          "title": "Freelance UX Researcher - Automotive",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504097846/"
+        },
+        {
+          "title": "Développeur Front-End Angular Senior (Freelance) — Présentiel, Client bancaire",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503130897/"
+        },
+        {
+          "title": "Frontend Developer (Data Visualisation) (English and French)",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503990365/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502886462/"
+        },
+        {
+          "title": "Senior ServiceNow Front-End / UI Builder Developer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504591566/"
+        }
+      ],
+      "removed": [
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UX Lead (H/F)",
+          "country_ar": "المغرب",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior UX/UI Designer m/f/d",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer – Wealth Management",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UX Researcher - Onsite - Riyadh (3 Months Extendable)",
+          "country_ar": "السعودية",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "Design Manager",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "قطر",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "UX Designer",
+          "country_ar": "مصر",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "الرابط محذوف"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "day_ar": "الإثنين",
+      "published_at": "2026-12-21T13:07:28+03:00",
+      "count_before": 227,
+      "count_after": 237,
+      "added_count": 11,
+      "removed_count": 1,
+      "added": [
+        {
+          "title": "Senior UI/UX",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504505740/"
+        },
+        {
+          "title": "Senior ServiceNow Front-End / UI Builder Developer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504512648/"
+        },
+        {
+          "title": "Frontend Developer (React) (Remote)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504562544/"
+        },
+        {
+          "title": "Senior Frontend Engineer (Tailwind) (Remote)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504563544/"
+        },
+        {
+          "title": "Sr. React Frontend Developer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4504513371/"
+        },
+        {
+          "title": "Modern Frontend Developer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75704947/"
+        },
+        {
+          "title": "Senior UX Designer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75704935/"
+        },
+        {
+          "title": "Creative Frontend Developer",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543375/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "الأردن",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-211226500444/"
+        },
+        {
+          "title": "Head of Product Design & Experience",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499148473/"
+        },
+        {
+          "title": "UI/UX Designer (Mid/Senior)",
+          "country_ar": "سوريا",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4491389566/"
+        }
+      ],
+      "removed": [
+        {
+          "title": "Head of Product Design",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "day_ar": "الأحد",
+      "published_at": "2026-12-20T20:58:04+03:00",
+      "count_before": 217,
+      "count_after": 227,
+      "added_count": 30,
+      "removed_count": 20,
+      "added": [
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501184081/"
+        },
+        {
+          "title": "Frontend Developer - Enterprise Software",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "UI Designer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501660228/"
+        },
+        {
+          "title": "Senior Frontend Developer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503070413/"
+        },
+        {
+          "title": "Senior UIUX Designer",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75608564/"
+        },
+        {
+          "title": "UIUX Developer",
+          "country_ar": "قطر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75645894/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "السعودية",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75681700/"
+        },
+        {
+          "title": "UX Designer - Wealth Management (Banking & Fintech)",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75684815/"
+        },
+        {
+          "title": "UX/UI Design Lead - Wealth Management (Banking & Fintech)",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75684812/"
+        },
+        {
+          "title": "Front-End Developer – React / React Native",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502345858/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503093837/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502927123/"
+        },
+        {
+          "title": "Staff Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502413319/"
+        },
+        {
+          "title": "AI UI/UX Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502089676/"
+        },
+        {
+          "title": "Senior UX Service Designer - Guest 360",
+          "country_ar": "الإمارات",
+          "source": "Direct Portal",
+          "url": "https://jobsradar.app/jobs/sr-etihad-744000167841479/"
+        },
+        {
+          "title": "Sr. Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502991733/"
+        },
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Product Designer | Middle East",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502044242/"
+        },
+        {
+          "title": "UX Engineer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503498519/"
+        },
+        {
+          "title": "أخصائي تجربة وتصميم المستخدم UI/UX Designer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503601243/"
+        },
+        {
+          "title": "UI/UX Lead",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503481236/"
+        },
+        {
+          "title": "Delivery AI UX Designer",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4486505510/"
+        },
+        {
+          "title": "UX UI Designer Junior",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4496341963/"
+        },
+        {
+          "title": "UX Lead (H/F)",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Front-End Engineer",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499006840/"
+        },
+        {
+          "title": "Frontend Developer (Data Visualisation) (English and French)",
+          "country_ar": "تونس",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503995175/"
+        },
+        {
+          "title": "UX/UI Freelance Designer",
+          "country_ar": "لبنان",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75589178/"
+        },
+        {
+          "title": "Product Designer (Banking & Fintech)- 6 Months - RTG",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75684828/"
+        },
+        {
+          "title": "FrontEnd React Developer | Casablanca (Morocco)",
+          "country_ar": "المغرب",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75541357/"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "الإمارات",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-171226500089/"
+        }
+      ],
+      "removed": [
+        {
+          "title": "Frontend Developer (React) (Remote)",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Software Specialist I (Front-End)",
+          "country_ar": "الكويت",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "مطور الواجهات الأمامية Frontend Developer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior UI Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مكررة"
+        },
+        {
+          "title": "Design System Specialist UI Focus",
+          "country_ar": "الإمارات",
+          "reason_tag": "مكررة"
+        },
+        {
+          "title": "Senior Front-End Developer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Digital Product Design Director",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مكررة"
+        },
+        {
+          "title": "UX Researcher - Onsite - Riyadh - 3 Months (Extendable)",
+          "country_ar": "السعودية",
+          "reason_tag": "مكررة"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "مصر",
+          "reason_tag": "مكررة"
+        },
+        {
+          "title": "Head of Product Design",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Frontend Developer - Enterprise Software",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior UX Researcher",
+          "country_ar": "السعودية",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "Senior UI Designer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product/UI Designer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer, MENA",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Design Specialist",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Design Team Lead (12 Months Contract)",
+          "country_ar": "الإمارات",
+          "reason_tag": "الرابط محذوف"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "day_ar": "الأربعاء",
+      "published_at": "2026-12-16T16:17:24+03:00",
+      "count_before": 205,
+      "count_after": 217,
+      "added_count": 16,
+      "removed_count": 4,
+      "added": [
+        {
+          "title": "Product Designer - Smart Home App (Mobile & Web UX)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502675624/"
+        },
+        {
+          "title": "UX Lead (Dubai only, contract)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501867238/"
+        },
+        {
+          "title": "UX Engineer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503044711/"
+        },
+        {
+          "title": "Principal Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502670560/"
+        },
+        {
+          "title": "Frontend Developer (React) (Remote)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Senior Frontend Engineer (Tailwind) (Remote)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503059175/"
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501465446/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4503033366/"
+        },
+        {
+          "title": "Lead Frontend Engineer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502111060/"
+        },
+        {
+          "title": "Front-End Developer – Angular",
+          "country_ar": "المغرب",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501466789/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "لبنان",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501121756/"
+        },
+        {
+          "title": "WEB Frontend development",
+          "country_ar": "المغرب",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75622747/"
+        },
+        {
+          "title": "Designer UI/UX",
+          "country_ar": "الجزائر",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-181126500585/"
+        },
+        {
+          "title": "Front-end Software Developer",
+          "country_ar": "البحرين",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-151226500605/"
+        },
+        {
+          "title": "Mobile Applications UX/UI Designer",
+          "country_ar": "الأردن",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-271126500767/"
+        },
+        {
+          "title": "Software Specialist I (Front-End)",
+          "country_ar": "الكويت",
+          "source": "Naukrigulf",
+          "url": null
+        }
+      ],
+      "removed": [
+        {
+          "title": "مصمم أول لتجربة المستخدم والواجهات",
+          "country_ar": "العراق",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UX Lead (Dubai only, contract)",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "day_ar": "الثلاثاء",
+      "published_at": "2026-12-15T17:09:39+03:00",
+      "count_before": 198,
+      "count_after": 205,
+      "added_count": 9,
+      "removed_count": 2,
+      "added": [
+        {
+          "title": "Product Designer (Corporate Banking)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500393337/"
+        },
+        {
+          "title": "Front End Engineer – React Native & React.js",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502286393/"
+        },
+        {
+          "title": "Frontend Developer/angular and TypeScript",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4502286400/"
+        },
+        {
+          "title": "مطور الواجهات الأمامية Frontend Developer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "مصمم أول لتجربة المستخدم والواجهات",
+          "country_ar": "العراق",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "UI Developer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75642858/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75621629/"
+        },
+        {
+          "title": "UX/UI Designer",
+          "country_ar": "البحرين",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-151226500374/"
+        },
+        {
+          "title": "Senior Front-End Engineer",
+          "country_ar": "الأردن",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-191126501076/"
+        }
+      ],
+      "removed": [
+        {
+          "title": "Lead Product Designer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Staff Product Designer - AI Products",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "day_ar": "الإثنين",
+      "published_at": "2026-12-14T20:18:16+03:00",
+      "count_before": 203,
+      "count_after": 198,
+      "added_count": 15,
+      "removed_count": 20,
+      "added": [
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500921255/"
+        },
+        {
+          "title": "Front End Developer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500961818/"
+        },
+        {
+          "title": "UX Researcher",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501925306/"
+        },
+        {
+          "title": "Senior Manager - Service Design",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500917246/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "السعودية",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75645531/"
+        },
+        {
+          "title": "Senior UI Designer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Senior Frontend Developer",
+          "country_ar": "الأردن",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75422771/"
+        },
+        {
+          "title": "Frontend Developer-ReactJS",
+          "country_ar": "الأردن",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75422756/"
+        },
+        {
+          "title": "UI UX Designer",
+          "country_ar": "الأردن",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75427348/"
+        },
+        {
+          "title": "Senior UI/UX Designer",
+          "country_ar": "الأردن",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75422288/"
+        },
+        {
+          "title": "UI Designer",
+          "country_ar": "المغرب",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75622651/"
+        },
+        {
+          "title": "UX/UI designer",
+          "country_ar": "المغرب",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75622720/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "الأردن",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75427419/"
+        },
+        {
+          "title": "Design System Specialist UI Focus",
+          "country_ar": "الإمارات",
+          "source": "Naukrigulf",
+          "url": null
+        },
+        {
+          "title": "Manager Customer Experience Design - Digital",
+          "country_ar": "قطر",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-281126000003/"
+        }
+      ],
+      "removed": [
+        {
+          "title": "Web Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "مصر",
+          "reason_tag": "استُبدلت بإعلان أحدث"
+        },
+        {
+          "title": "Product Design Lead",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Frontend Developer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "React Frontend Developer",
+          "country_ar": "مصر",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "reason_tag": "انتهت"
+        },
+        {
+          "title": "Sr. Product Designer  - Leading Digital Agency - Dubai",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Frontend Developer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "قطر",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "Senior Frontend Developer (React)",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer (UI/UX)",
+          "country_ar": "مصر",
+          "reason_tag": "الرابط محذوف"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Digital Product Designer (UX/UI)",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer UI",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "IFEC Visual Experience Design Manager | Product Development & Design",
+          "country_ar": "قطر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Specialist – UX/UI Design",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Lead, User Experience Design",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior UI&UX Designer",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "day_ar": "الأحد",
+      "published_at": "2026-12-13T14:48:09+03:00",
+      "count_before": 196,
+      "count_after": 203,
+      "added_count": 17,
+      "removed_count": 10,
+      "added": [
+        {
+          "title": "Web Developer & UI/UX Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501340221/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Principal Product Designer Specialist",
+          "country_ar": "الإمارات",
+          "source": "Direct Portal",
+          "url": "https://jobsradar.app/jobs/gh-bybit-5041201101/"
+        },
+        {
+          "title": "Principal Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "Direct Portal",
+          "url": "https://jobsradar.app/jobs/gh-bybit-5044371101/"
+        },
+        {
+          "title": "Head of Product Design (AD7F775)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501733991/"
+        },
+        {
+          "title": "UX Designer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501761226/"
+        },
+        {
+          "title": "Frontend Developer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Lead Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4496133024/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4501322640/"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4498399485/"
+        },
+        {
+          "title": "Web Designer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Senior UX Researcher",
+          "country_ar": "السعودية",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Product Designer (UX/UI)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75640907/"
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75607938/"
+        },
+        {
+          "title": "Principal Product Designer",
+          "country_ar": "الإمارات",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-101226000138/"
+        },
+        {
+          "title": "UI/UX Copywriter (Arabic Speaker)",
+          "country_ar": "الإمارات",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-261126000098/"
+        },
+        {
+          "title": "Senior Front-End Developer",
+          "country_ar": "السعودية",
+          "source": "Naukrigulf",
+          "url": null
+        }
+      ],
+      "removed": [
+        {
+          "title": "Frontend / UI Engineer (Remote)",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Head of Design & Experience",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UI/UX Lead",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Design System Engineer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UI/UX Lead",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "[UAE] CX Design Consultant",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior UI/UX Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Lead Product Designer (B2C)",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior UX/UI Designer & Front-End Engineer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "day_ar": "الخميس",
+      "published_at": "2026-12-10T13:33:45+03:00",
+      "count_before": 185,
+      "count_after": 196,
+      "added_count": 12,
+      "removed_count": 1,
+      "added": [
+        {
+          "title": "Senior UI/UX Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499344728/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499612684/"
+        },
+        {
+          "title": "Digital Product Design Director",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Senior UX Researcher",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500266805/"
+        },
+        {
+          "title": "Design System Expert – Automotive HMI & Digital Cockpit (Riyadh, KSA)",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500476873/"
+        },
+        {
+          "title": "UI Design Team Leader – Automotive Digital Cockpit (Riyadh, KSA)",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4500471847/"
+        },
+        {
+          "title": "Product Designer, EGYPT",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499641131/"
+        },
+        {
+          "title": "Front-End Developer",
+          "country_ar": "مصر",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-251126500212/"
+        },
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-191126000271/"
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "السعودية",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-171126500754/"
+        },
+        {
+          "title": "AI Product Designer",
+          "country_ar": "الإمارات",
+          "source": "Naukrigulf",
+          "url": "https://jobsradar.app/jobs/naukri-jid-111126500590/"
+        },
+        {
+          "title": "React Frontend Developer",
+          "country_ar": "مصر",
+          "source": "Naukrigulf",
+          "url": null
+        }
+      ],
+      "removed": [
+        {
+          "title": "Senior UI/UX Designer",
+          "country_ar": "مصر",
+          "reason_tag": "استُبدلت بإعلان أحدث"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "day_ar": "الثلاثاء",
+      "published_at": "2026-12-08T23:53:24+03:00",
+      "count_before": 136,
+      "count_after": 185,
+      "added_count": 60,
+      "removed_count": 9,
+      "added": [
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4498060884/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Senior Design Manager (Infrastructure)",
+          "country_ar": "قطر",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Senior Design Manager (Infrastructure)",
+          "country_ar": "الكويت",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Sr. Product Designer  - Leading Digital Agency - Dubai",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "UI UX Frontend Developer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4498693310/"
+        },
+        {
+          "title": "Lead UX Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499015658/"
+        },
+        {
+          "title": "Design System Lead",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4497416652/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499896339/"
+        },
+        {
+          "title": "Frontend / UI Engineer - Remote",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4494238464/"
+        },
+        {
+          "title": "Frontend Developer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "AI Designer [UI & Display]",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499246723/"
+        },
+        {
+          "title": "UX UI Designer",
+          "country_ar": "السعودية",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75586152/"
+        },
+        {
+          "title": "UI/UX Designer",
+          "country_ar": "قطر",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "User Experience Designer- Growth",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4497786700/"
+        },
+        {
+          "title": "User Experience Designer- Pay",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4497799183/"
+        },
+        {
+          "title": "User Experience Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4497798224/"
+        },
+        {
+          "title": "Frontend / UI Engineer (Remote)",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Technology Experience Specialist (UI/UX)",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75559983/"
+        },
+        {
+          "title": "Product Designer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75560230/"
+        },
+        {
+          "title": "Senior Frontend Engineer (UI/UX)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75556058/"
+        },
+        {
+          "title": "Senior Frontend Engineer - React , Typescript and data visualization",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75542520/"
+        },
+        {
+          "title": "Frontend Engineer, Patient Experience & Intakes",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543153/"
+        },
+        {
+          "title": "Senior Frontend Engineer, Patient Experience & Intakes",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543116/"
+        },
+        {
+          "title": "Frontend Engineer, EMR & Clinical Workflows",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543127/"
+        },
+        {
+          "title": "Senior Frontend Engineer, EMR & Clinical Workflows",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543118/"
+        },
+        {
+          "title": "Senior Frontend Engineer, Sites & Studio",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543396/"
+        },
+        {
+          "title": "Frontend Engineer, Sites & Studio",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543187/"
+        },
+        {
+          "title": "Frontend Engineer, New Grad",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75543129/"
+        },
+        {
+          "title": "Senior Design Researcher - User Science",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4489639421/"
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "السعودية",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Deloitte Innovation Hub I Frontend Developer Senior Technical lead, Cairo, Egypt",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4496731068/"
+        },
+        {
+          "title": "UX Researcher - Onsite - Riyadh - 3 Months (Extendable)",
+          "country_ar": "السعودية",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Angular Frontend Engineer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4495557564/"
+        },
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4484642867/"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Senior Frontend Developer (React)",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Frontend Developer - Mid level (4-5 years ) - 4 months - Immediate - Octopus",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75524531/"
+        },
+        {
+          "title": "Frontend Engineer (React / Next.js)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75494592/"
+        },
+        {
+          "title": "Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75446613/"
+        },
+        {
+          "title": "KSA National Graduate Designer (UX/UI)",
+          "country_ar": "السعودية",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75449785/"
+        },
+        {
+          "title": "Senior Front End Developer",
+          "country_ar": "الإمارات",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75427336/"
+        },
+        {
+          "title": "Senior Frontend Developer (Sitecore Headless / Next.js)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75427004/"
+        },
+        {
+          "title": "Lead Software Engineer - Angular/UI",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75423332/"
+        },
+        {
+          "title": "Senior Frontend Developer (Angular)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": "https://jobsradar.app/jobs/bayt-75427428/"
+        },
+        {
+          "title": "Senior UI-UX Designer",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": "https://jobsradar.app/jobs/4499007245/"
+        },
+        {
+          "title": "Product Designer (UI/UX)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Frontend Developer- Remote",
+          "country_ar": "مصر",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Lead UX Designer",
+          "country_ar": "الإمارات",
+          "source": "LinkedIn",
+          "url": null
+        },
+        {
+          "title": "Senior Product Designer-Design System (6 Months Contract)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Senior Frontend Developer (React)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Senior Frontend Engineer (React and TypeScript)",
+          "country_ar": "مصر",
+          "source": "Bayt.com",
+          "url": null
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "الإمارات",
+          "source": "Indeed",
+          "url": "https://jobsradar.app/jobs/indeed-fac2ea51eb018631/"
+        },
+        {
+          "title": "Lead Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "Indeed",
+          "url": "https://jobsradar.app/jobs/indeed-3019a96a1f523c24/"
+        },
+        {
+          "title": "UI Designer: Design to Code",
+          "country_ar": "الإمارات",
+          "source": "Indeed",
+          "url": "https://jobsradar.app/jobs/indeed-693fe1ada973bae7/"
+        },
+        {
+          "title": "Front-End Developer",
+          "country_ar": "مصر",
+          "source": "Indeed",
+          "url": "https://jobsradar.app/jobs/indeed-c00c901500e02bf3/"
+        },
+        {
+          "title": "UI Designer (Freelance) - Figma Landing Page, Arabic/English",
+          "country_ar": "مصر",
+          "source": "Indeed",
+          "url": "https://jobsradar.app/jobs/indeed-751f62fdeb69568d/"
+        },
+        {
+          "title": "Remote Junior Front-End Developer",
+          "country_ar": "الإمارات",
+          "source": "Indeed",
+          "url": "https://jobsradar.app/jobs/indeed-9af0de1e28d38f56/"
+        },
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "source": "Indeed",
+          "url": null
+        }
+      ],
+      "removed": [
+        {
+          "title": "Design Director",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Frontend Developer- Remote",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Lead UX Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Frontend Engineer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer-Design System (6 Months Contract)",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Frontend Developer (React)",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Frontend Engineer (React and TypeScript)",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Design Researcher - User Science",
+          "country_ar": "مصر",
+          "reason_tag": "مكررة"
+        },
+        {
+          "title": "Senior Design Manager (Infrastructure)",
+          "country_ar": "البحرين",
+          "reason_tag": "مكررة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "day_ar": "الإثنين",
+      "published_at": "2026-12-07T21:54:25+03:00",
+      "count_before": 144,
+      "count_after": 136,
+      "added_count": 0,
+      "removed_count": 8,
+      "added": [],
+      "removed": [
+        {
+          "title": "Product Designer",
+          "country_ar": "السعودية",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Product Designer (UI/UX)",
+          "country_ar": "مصر",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "UX Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Lead Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer - Full ownership",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer – AI Products & GITEX Experience",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Senior Product Designer",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        },
+        {
+          "title": "Head of Product, UX & Design (Product Owners, Experience & Creative)",
+          "country_ar": "الإمارات",
+          "reason_tag": "مغلقة"
+        }
+      ]
+    }
+  ]
+}

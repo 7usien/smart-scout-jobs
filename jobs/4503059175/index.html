@@ -7,6 +7,7 @@
 <meta name="description" content="Senior Frontend Engineer (Tailwind) (Remote) لدى Crewlia في عن بُعد، الإمارات. بناء واجهات متجاوبة باستخدام React وTailwind CSS عن بُعد بعقد، مع العناية بسهولة الاستخدام وإمكانية الوصول.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jobsradar.app/jobs/4503059175/">
+<link rel="alternate" type="application/rss+xml" title="Radar Updates — رادار الوظائف" href="https://jobsradar.app/updates/feed.xml">
 <meta name="theme-color" content="#0B1020">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -63,13 +64,57 @@ footer.bottom .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-b
 .report-msg.err{color:#f87171}
 .search404{display:flex;gap:8px;margin:20px 0}
 .search404 input{flex:1;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
-@media (max-width:767px){body,.meta{font-size:15px}h1{font-size:20px}h2{font-size:17px}}
+:root{--add-bg:rgba(52,211,153,.14);--add-border:rgba(52,211,153,.42);--add-text:#6EE7B7;--rem-bg:rgba(248,113,113,.14);--rem-border:rgba(248,113,113,.42);--rem-text:#FCA5A5;--warn-bg:rgba(251,191,36,.14);--warn-border:rgba(251,191,36,.42);--warn-text:#FDE68A;--info-bg:rgba(165,180,252,.14);--info-border:rgba(165,180,252,.42);--info-text:#C7D2FE}
+@media (prefers-color-scheme:light){:root{--add-bg:#ECFDF5;--add-border:#6EE7B7;--add-text:#065F46;--rem-bg:#FEF2F2;--rem-border:#FCA5A5;--rem-text:#991B1B;--warn-bg:#FFFBEB;--warn-border:#FCD34D;--warn-text:#92400E;--info-bg:#EEF2FF;--info-border:#A5B4FC;--info-text:#3730A3}}
+.nav-links{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--text2);font-weight:700}
+.nav-links a:hover{color:var(--text);text-decoration:underline}
+.updates-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 24px}
+.filter-group{display:inline-flex;flex-wrap:wrap;gap:8px}
+.f-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.f-btn:hover{background:var(--hover);color:var(--text)}
+.f-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.rss-actions{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-sm{min-height:40px;padding:0 14px;font-size:15px;gap:8px}
+.btn-sm svg{width:16px;height:16px;flex-shrink:0}
+.timeline{position:relative;padding-right:26px;margin:10px 0 32px;display:grid;gap:20px}
+.timeline::before{content:"";position:absolute;top:14px;bottom:14px;right:7px;width:2px;background:var(--border)}
+.tl-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.tl-card::before{content:"";position:absolute;top:24px;right:-25px;width:12px;height:12px;border-radius:999px;background:var(--surface);border:3px solid var(--accent)}
+.tl-card.is-latest::before{background:var(--primary);border-color:var(--primary);box-shadow:0 0 0 4px var(--add-bg)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tl-date{margin:0;font-size:20px;line-height:1.35}
+.tl-date a{color:var(--text);text-decoration:none}
+.tl-date a:hover{text-decoration:underline}
+.tl-stats{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid var(--border);background:var(--hover);color:var(--text2)}
+.stat-pill.add{background:var(--add-bg);border-color:var(--add-border);color:var(--add-text)}
+.stat-pill.rem{background:var(--rem-bg);border-color:var(--rem-border);color:var(--rem-text)}
+.tl-group{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+.tl-group summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--text);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+.tl-group summary::-webkit-details-marker{display:none}
+.tl-group summary::after{content:"▾";font-size:14px;color:var(--muted);transition:transform .15s}
+.tl-group[open] summary::after{transform:rotate(180deg)}
+.tl-list{list-style:none;display:grid;gap:8px;margin:12px 0 4px}
+.tl-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border)}
+.tl-title{font-size:16px;font-weight:700;color:var(--text);text-decoration:none}
+a.tl-title:hover{color:var(--accent);text-decoration:underline}
+.tl-badges{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.r-tag{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid var(--border);background:var(--hover);color:var(--text2)}
+.r-tag.closed{background:var(--rem-bg);border-color:var(--rem-border);color:var(--rem-text)}
+.r-tag.deleted{background:var(--rem-bg);border-color:var(--rem-border);color:var(--rem-text)}
+.r-tag.dup{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
+.r-tag.expired{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
+.r-tag.replaced{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}
+.r-tag.country{background:var(--hover);border-color:var(--border);color:var(--text2);font-weight:400}
+.tl-empty{display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;color:var(--text2);font-size:16px}
+@media (max-width:767px){body,.meta,.tl-title{font-size:15px}h1{font-size:20px}h2,.tl-date{font-size:17px}.tl-group summary{font-size:15px}.timeline{padding-right:20px}.tl-card{padding:14px 16px}.tl-card::before{right:-20px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "JobPosting", "title": "Senior Frontend Engineer (Tailwind) (Remote)", "description": "<p>بناء واجهات متجاوبة باستخدام React وTailwind CSS عن بُعد بعقد، مع العناية بسهولة الاستخدام وإمكانية الوصول.</p><p>المهارات المذكورة: React, Tailwind CSS</p>", "datePosted": "2026-12-16", "validThrough": "2027-01-21T23:59:59+03:00", "hiringOrganization": {"@type": "Organization", "name": "Crewlia"}, "identifier": {"@type": "PropertyValue", "name": "رادار الوظائف", "value": "4503059175"}, "directApply": false, "url": "https://jobsradar.app/jobs/4503059175/", "employmentType": "CONTRACTOR", "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": {"@type": "Country", "name": "United Arab Emirates"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://jobsradar.app/"}, {"@type": "ListItem", "position": 2, "name": "وظائف في الإمارات", "item": "https://jobsradar.app/jobs-in/uae/"}, {"@type": "ListItem", "position": 3, "name": "Senior Frontend Engineer (Tailwind) (Remote)", "item": "https://jobsradar.app/jobs/4503059175/"}]}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">رادار الوظائف</a><a href="/">كل الوظائف</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">رادار الوظائف</a><nav class="nav-links" aria-label="التنقل"><a href="/updates/">التحديثات</a><a href="/">كل الوظائف</a></nav></div></header>
 <main class="wrap">
 
 <nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a> › <a href="/jobs-in/uae/">وظائف في الإمارات</a></nav>
@@ -150,6 +195,6 @@ document.getElementById('shareBtn').addEventListener('click', async function () 
 })();
 </script>
 </main>
-<footer class="bottom"><div class="wrap"><span>رادار الوظائف: وظائف تجربة المستخدم وتصميم المنتجات في العالم العربي.</span><span class="footer-actions"><a href="/privacy.html">الخصوصية</a> · <a href="mailto:hello@jobsradar.app">تواصل</a><a class="social-ico" href="https://x.com/jobsradarapp" target="_blank" rel="noopener noreferrer" aria-label="حساب رادار الوظائف على X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="social-ico" href="https://www.facebook.com/profile.php?id=61597610137921" target="_blank" rel="noopener noreferrer" aria-label="صفحة رادار الوظائف على فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 21.75v-8.88h2.98l.45-3.47H14.2V7.18c0-1 .28-1.69 1.72-1.69h1.84V2.39c-.32-.04-1.41-.14-2.68-.14-2.65 0-4.47 1.62-4.47 4.59v2.56H7.6v3.47h3.01v8.88h3.59z"/></svg></a></span></div></footer>
+<footer class="bottom"><div class="wrap"><span>رادار الوظائف: وظائف تجربة المستخدم وتصميم المنتجات في العالم العربي.</span><span class="footer-actions"><a href="/updates/">سجل التحديثات</a> · <a href="/updates/feed.xml">RSS</a> · <a href="/privacy.html">الخصوصية</a> · <a href="mailto:hello@jobsradar.app">تواصل</a><a class="social-ico" href="https://x.com/jobsradarapp" target="_blank" rel="noopener noreferrer" aria-label="حساب رادار الوظائف على X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="social-ico" href="https://www.facebook.com/profile.php?id=61597610137921" target="_blank" rel="noopener noreferrer" aria-label="صفحة رادار الوظائف على فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 21.75v-8.88h2.98l.45-3.47H14.2V7.18c0-1 .28-1.69 1.72-1.69h1.84V2.39c-.32-.04-1.41-.14-2.68-.14-2.65 0-4.47 1.62-4.47 4.59v2.56H7.6v3.47h3.01v8.88h3.59z"/></svg></a></span></div></footer>
 </body>
 </html>
