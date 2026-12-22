@@ -1042,8 +1042,9 @@
         @media (max-width: 767px) {
             .container { padding: 0 var(--sp-4); }
             .nav-content { height: 56px; }
-            .nav-fav-label, .nav-about-label { display: none; }
+            .nav-fav-label, .nav-about-label, .nav-updates-label, .nav-contact-label { display: none; }
             .nav-btn { height: 44px; min-width: 44px; padding: 0 var(--sp-2); }
+            .nav-social-group { display: none; }
             .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--sp-8) 0 var(--sp-6); }
             .hero-visual-wrap { display: none; }
             .hero-eyebrow { margin-bottom: var(--sp-3); }
@@ -1904,16 +1905,20 @@
                 </picture>
             </a>
             <div class="nav-actions">
-                <a href="/updates/" class="nav-btn" aria-label="سجل التحديثات — Radar Updates" style="text-decoration:none">
+                <a href="/updates/" class="nav-btn" aria-label="سجل التحديثات — Radar Updates" title="سجل التحديثات" style="text-decoration:none">
                     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                    <span>التحديثات</span>
+                    <span class="nav-updates-label">التحديثات</span>
                 </a>
-                <button type="button" class="nav-btn" id="favFilterBtn" onclick="toggleFavoritesFilter()" aria-pressed="false" aria-label="عرض الوظائف المفضلة">
+                <button type="button" class="nav-btn" id="favFilterBtn" onclick="toggleFavoritesFilter()" aria-pressed="false" aria-label="عرض الوظائف المفضلة" title="المفضلة">
                     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <span class="nav-fav-label">المفضلة</span>
                     <span class="pill-count" id="favCount">0</span>
                 </button>
-                <button type="button" class="nav-btn" id="openAboutBtn" onclick="openAboutModal()" aria-haspopup="dialog" aria-controls="aboutModal" aria-label="عن الموقع">
+                <button type="button" class="nav-btn" id="openContactBtn" onclick="openContactForm()" aria-haspopup="dialog" aria-controls="aboutModal" aria-label="تواصل معنا" title="تواصل معنا">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span class="nav-contact-label">تواصل معنا</span>
+                </button>
+                <button type="button" class="nav-btn" id="openAboutBtn" onclick="openAboutModal()" aria-haspopup="dialog" aria-controls="aboutModal" aria-label="عن الموقع" title="عن الموقع">
                     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
                     <span class="nav-about-label">عن الموقع</span>
                 </button>
@@ -11513,6 +11518,19 @@
                 if (el) el.focus();
             }, 120);
         };
+        (function () {
+            function openContactFromHash() {
+                if (window.location.hash === '#contact' && typeof window.openContactForm === 'function') {
+                    window.openContactForm();
+                }
+            }
+            window.addEventListener('hashchange', openContactFromHash);
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => setTimeout(openContactFromHash, 150));
+            } else {
+                setTimeout(openContactFromHash, 150);
+            }
+        })();
 
         window.openReportModal = function (job) {
             const modal = document.getElementById('reportJobModal');

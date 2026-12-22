@@ -129,7 +129,10 @@ h1{font-size:var(--type-2xl);line-height:1.35;margin:4px 0 8px;font-weight:700}
   :root{--type-xs:14px;--type-sm:15px;--type-md:15px;--type-lg:15px;--type-xl:17px;--type-2xl:20px}
   .container{padding:0 16px}
   .nav-content{height:56px}
-  .brand-wordmark img{height:28px}
+  .brand-wordmark img{height:24px}
+  .nav-actions{gap:4px}
+  .nav-btn{min-width:40px;height:40px;padding:0 8px}
+  .nav-btn .nav-label{display:none}
   .timeline{padding-right:20px}
   .tl-card{padding:16px}
   .tl-card::before{right:-20px}
@@ -147,9 +150,13 @@ h1{font-size:var(--type-2xl);line-height:1.35;margin:4px 0 8px;font-weight:700}
       </picture>
     </a>
     <div class="nav-actions">
-      <a href="/updates/" class="nav-btn active" aria-current="page" aria-label="سجل التحديثات — Radar Updates">
+      <a href="/updates/" class="nav-btn active" aria-current="page" aria-label="سجل التحديثات — Radar Updates" title="سجل التحديثات">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>التحديثات</span>
+        <span class="nav-label">التحديثات</span>
+      </a>
+      <a href="/#contact" class="nav-btn" aria-label="تواصل معنا" title="تواصل معنا">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="nav-label">تواصل معنا</span>
       </a>
       <a href="/" class="nav-btn">كل الوظائف</a>
     </div>
@@ -227,7 +234,7 @@ h1{font-size:var(--type-2xl);line-height:1.35;margin:4px 0 8px;font-weight:700}
       <a href="/updates/" class="footer-link">سجل التحديثات</a>
       <a href="/updates/feed.xml" class="footer-link" type="application/rss+xml">RSS</a>
       <a href="/privacy.html" class="footer-link">الخصوصية</a>
-      <a href="mailto:hello@jobsradar.app" class="footer-link">تواصل معنا</a>
+      <a href="/#contact" class="footer-link">تواصل معنا</a>
       <span class="footer-social" aria-label="حسابات التواصل الاجتماعي">
         <a href="https://x.com/jobsradarapp" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="حساب رادار الوظائف على X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="https://www.facebook.com/profile.php?id=61597610137921" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="صفحة رادار الوظائف على فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 21.75v-8.88h2.98l.45-3.47H14.2V7.18c0-1 .28-1.69 1.72-1.69h1.84V2.39c-.32-.04-1.41-.14-2.68-.14-2.65 0-4.47 1.62-4.47 4.59v2.56H7.6v3.47h3.01v8.88h3.59z"/></svg></a>
