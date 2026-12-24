@@ -5,8 +5,30 @@
     <link>https://jobsradar.app/updates/</link>
     <description>سجل التحديثات اليومية لرادار الوظائف: الوظائف المضافة والمحذوفة في العالم العربي.</description>
     <language>ar</language>
-    <lastBuildDate>Wed, 23 Dec 2026 12:45:32 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 12:59:08 +0300</lastBuildDate>
     <atom:link href="https://jobsradar.app/updates/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Radar Updates — 24/12/2026: +9 / −4</title>
+      <link>https://jobsradar.app/updates/#2026-12-24</link>
+      <guid isPermaLink="true">https://jobsradar.app/updates/#2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 12:59:08 +0300</pubDate>
+      <description>الخميس 24/12/2026 — الإجمالي: 241 وظيفة (+9 / −4).
+أُضيفت:
+• Principal Product Designer — CPX · الإمارات
+• Frontend Developer — HiredBuddy · الإمارات
+• Junior Product Designer — Saleem | سليم · البحرين
+• Senior Frontend Developer (React / TypeScript / Next.js) — First.tech Group · مصر
+• Front-End Developer (React / React Native) - (Telecom) — Nextwo Co. · الأردن
+• Senior Frontend Developer (React) — Nexus Analytica · مصر
+• UI/UX Designer — CASHPLUS · المغرب
+• Product Designer — Vanguard Human Resource Consulting · الإمارات
+• Research and Design Team Lead (Agentic AI) — Sana Commerce · مصر
+حُذفت:
+• Développeur Front-End Angular Senior (Freelance) — Présentiel, Client bancaire — GazelTech · المغرب [مغلقة]
+• Frontend Developer (React) (Remote) — Crewlia · الإمارات [مغلقة]
+• Senior Frontend Engineer (Tailwind) (Remote) — Crewlia · الإمارات [مغلقة]
+• Head of Design &amp; Experience — Fina · السعودية [مغلقة]</description>
+    </item>
     <item>
       <title>Radar Updates — 23/12/2026: +8 / −9</title>
       <link>https://jobsradar.app/updates/#2026-12-23</link>
