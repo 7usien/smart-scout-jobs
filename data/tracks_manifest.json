@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-12-24",
-  "data_version": "c0820e5e56",
+  "data_version": "41741c465f",
   "default_track": "ux-ui",
   "page_size": 24,
   "tracks": [
     {
       "id": "ux-ui",
       "label_ar": "تصميم UX/UI والواجهات",
+      "label_short_ar": "تصميم UX/UI",
       "label_en": "UX/UI & Front-End Design",
       "file": "data/ux-ui.json",
       "count": 240,
@@ -17,6 +18,7 @@
     {
       "id": "software",
       "label_ar": "البرمجة وتطوير التطبيقات والاختبار",
+      "label_short_ar": "البرمجة",
       "label_en": "Software Engineering & QA",
       "file": "data/software.json",
       "count": 10,
@@ -26,6 +28,7 @@
     {
       "id": "ai-data",
       "label_ar": "الذكاء الاصطناعي والبيانات",
+      "label_short_ar": "الذكاء الاصطناعي والبيانات",
       "label_en": "AI, ML & Data",
       "file": "data/ai-data.json",
       "count": 13,
@@ -35,6 +38,7 @@
     {
       "id": "cloud-infra",
       "label_ar": "السحابة والبنية التحتية والدعم التقني",
+      "label_short_ar": "السحابة والدعم التقني",
       "label_en": "Cloud, Infrastructure & IT Support",
       "file": "data/cloud-infra.json",
       "count": 0,
@@ -44,6 +48,7 @@
     {
       "id": "cybersecurity",
       "label_ar": "الأمن السيبراني وأمن المعلومات",
+      "label_short_ar": "الأمن السيبراني",
       "label_en": "Cybersecurity & InfoSec",
       "file": "data/cybersecurity.json",
       "count": 0,
@@ -53,6 +58,7 @@
     {
       "id": "management-analysis",
       "label_ar": "الإدارة والتحليل والكتابة التقنية",
+      "label_short_ar": "التحليل والإدارة",
       "label_en": "Tech Management, Analysis & Writing",
       "file": "data/management-analysis.json",
       "count": 0,
