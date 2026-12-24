@@ -1890,17 +1890,29 @@
     
 /* ---------- Track Tabs & Lazy Loading States (strict min 14px) ---------- */
 .track-tabs-section { margin: 0 0 var(--sp-5); min-width: 0; }
-.track-tabs-wrap { position: relative; display: flex; align-items: center; min-width: 0; max-width: 100%; }
-.track-tabs-bar {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-  overflow-x: visible; padding: 4px 0 6px; width: 100%; max-width: 100%;
+.track-tabs-wrap {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  min-width: 0; max-width: 100%; width: fit-content;
+  padding: 6px 8px; border-radius: var(--radius-lg, 16px);
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .14);
 }
+.track-tabs-label {
+  flex: 0 0 auto; font-family: var(--font-small); font-size: 14px; font-weight: 600;
+  color: var(--text-muted); padding-inline: 8px 4px; white-space: nowrap;
+}
+.track-tabs-bar {
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+  scroll-behavior: smooth; scrollbar-width: none;
+  min-width: 0; max-width: 100%; padding: 2px;
+}
+.track-tabs-bar::-webkit-scrollbar { display: none; }
 .track-scroll-btn {
-  display: none; align-items: center; justify-content: center; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
   width: 36px; height: 36px; border-radius: var(--radius-full);
-  border: 1px solid var(--border-hover); background: var(--bg-surface);
+  border: 1px solid var(--border-hover); background: var(--bg-canvas);
   color: var(--text-main); cursor: pointer; z-index: 2;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
   transition: opacity .15s, background .15s, border-color .15s;
 }
 .track-scroll-btn:hover { background: var(--bg-surface-hover); border-color: var(--primary); }
@@ -1909,16 +1921,17 @@
 .track-scroll-btn svg { width: 18px; height: 18px; }
 .track-tab {
   display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto;
-  min-height: 44px; padding: 0 16px; border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle); background: var(--bg-surface);
+  min-height: 44px; padding: 0 16px; border-radius: 12px;
+  border: 1px solid transparent; background: transparent;
   color: var(--text-secondary); font-family: var(--font-body);
   font-size: 16px; font-weight: 600; line-height: 1.3; cursor: pointer;
-  white-space: nowrap; transition: background .15s, color .15s, border-color .15s, transform .15s;
+  white-space: nowrap; transition: background .16s, color .16s, border-color .16s, box-shadow .16s;
 }
-.track-tab:hover { background: var(--bg-surface-hover); color: var(--text-main); border-color: var(--border-hover); }
+.track-tab:hover { background: var(--bg-surface-hover); color: var(--text-main); }
 .track-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .track-tab.active, .track-tab[aria-selected="true"] {
   background: var(--primary); border-color: var(--primary); color: var(--on-primary);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, .24);
 }
 .track-tab.is-coming-soon {
   border-style: dashed; opacity: 0.85;
@@ -1962,17 +1975,9 @@
 }
 @media (max-width: 767px) {
   .track-tabs-section { margin: 0 0 var(--sp-3); }
-  .track-tabs-wrap { gap: 6px; }
-  .track-tabs-bar {
-    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y; scroll-behavior: smooth;
-    scrollbar-width: thin; scrollbar-color: var(--border-hover) transparent;
-    padding: 4px 2px 8px;
-  }
-  .track-tabs-bar::-webkit-scrollbar { height: 4px; }
-  .track-tabs-bar::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 999px; }
-  .track-scroll-btn { display: inline-flex; }
-  .track-tab { font-size: 15px; padding: 0 14px; }
+  .track-tabs-wrap { width: 100%; padding: 5px 6px; gap: 6px; border-radius: 14px; }
+  .track-tabs-label { display: none; }
+  .track-tab { font-size: 15px; padding: 0 13px; min-height: 42px; }
   .track-state-card h3 { font-size: 17px; }
   .track-state-card p { font-size: 15px; }
 }
@@ -2067,6 +2072,7 @@
 
         <nav class="track-tabs-section" aria-label="مسارات الوظائف">
             <div class="track-tabs-wrap">
+                <span class="track-tabs-label" aria-hidden="true">المسار:</span>
                 <button type="button" class="track-scroll-btn is-hidden" id="trackScrollPrev" aria-label="التمرير لليمين في شريط المسارات">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
@@ -3914,25 +3920,22 @@
             const bar = document.getElementById('trackTabsBar');
             if (!bar || !tracksManifest) return;
             bar.innerHTML = '';
-            (tracksManifest.tracks || []).forEach(tr => {
+            // Show only tracks that currently have published jobs (empty/coming_soon tracks stay hidden until populated)
+            const visibleTracks = (tracksManifest.tracks || []).filter(tr => tr.status === 'active' && Number(tr.count) > 0);
+            visibleTracks.forEach(tr => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'track-tab' + (tr.status === 'coming_soon' ? ' is-coming-soon' : '') + (tr.id === currentTrackId ? ' active' : '');
+                btn.className = 'track-tab' + (tr.id === currentTrackId ? ' active' : '');
                 btn.setAttribute('role', 'tab');
                 btn.setAttribute('data-track-id', tr.id);
                 btn.setAttribute('aria-selected', String(tr.id === currentTrackId));
                 const shortLabel = TRACK_SHORT_LABELS[tr.id] || tr.label_ar;
-                let badgeHtml = '';
-                if (tr.status === 'coming_soon') {
-                    badgeHtml = '<span class="track-tab-badge is-soon">قريباً</span>';
-                } else {
-                    badgeHtml = `<span class="track-tab-badge">${tr.count}</span>`;
-                }
+                const badgeHtml = `<span class="track-tab-badge">${tr.count}</span>`;
                 btn.innerHTML = `<span>${escapeHtml(shortLabel)}</span>${badgeHtml}`;
                 btn.addEventListener('click', () => selectTrack(tr.id, { pushHistory: true }));
                 bar.appendChild(btn);
             });
-            updateTrackScrollButtons();
+            requestAnimationFrame(updateTrackScrollButtons);
             const activeBtn = bar.querySelector('.track-tab.active');
             if (activeBtn && bar.scrollWidth > bar.clientWidth + 2) {
                 try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }); } catch (e) {}
@@ -3967,6 +3970,12 @@
                 bar.scrollBy({ left: -220, behavior: 'smooth' });
             });
             bar.addEventListener('scroll', updateTrackScrollButtons, { passive: true });
+            bar.addEventListener('wheel', (e) => {
+                if (bar.scrollWidth > bar.clientWidth + 4 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    bar.scrollBy({ left: -e.deltaY, behavior: 'auto' });
+                }
+            }, { passive: false });
             window.addEventListener('resize', updateTrackScrollButtons, { passive: true });
         })();
 
