@@ -4,6 +4,8 @@
   "data_version": "41741c465f",
   "default_track": "ux-ui",
   "page_size": 24,
+  "total_jobs": 263,
+  "total_countries": 13,
   "tracks": [
     {
       "id": "ux-ui",

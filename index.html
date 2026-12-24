@@ -2101,7 +2101,7 @@
                     </button>
                 </div>
                 <h1 id="heroTitle">وظائف <span class="hero-en-term">تقنية المعلومات</span> وما يتعلق بها في العالم العربي، في مكان واحد</h1>
-                <p class="hero-subtitle" id="heroSubtitle"><span class="hero-sub-line">اكتشف <span class="num">144</span> وظيفة مفتوحة في <span class="num">7</span> دول 🌍</span><span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span></p>
+                <p class="hero-subtitle" id="heroSubtitle"><span class="hero-sub-line">اكتشف <span class="num">263</span> وظيفة مفتوحة في <span class="num">13</span> دولة 🌍</span><span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span></p>
                 <form class="search-form" role="search" onsubmit="submitSearch(event)">
                     <span class="search-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
                     <input type="text" id="searchInput" class="search-input" enterkeyhint="search" autocomplete="off" aria-label="ابحث في الوظائف" placeholder="مسمى وظيفي، شركة، أو مدينة">
@@ -2111,8 +2111,8 @@
                     <button type="submit" class="btn-search">بحث</button>
                 </form>
                 <ul class="hero-stats">
-                    <li class="stat stat-jobs"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><b class="num" id="totalJobsKpi">144</b><span class="stat-label">وظيفة مفتوحة</span></li>
-                    <li class="stat stat-countries"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b class="num" id="countriesStat">7</b><span class="stat-label">دول</span></li>
+                    <li class="stat stat-jobs"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><b class="num" id="totalJobsKpi">263</b><span class="stat-label">وظيفة مفتوحة</span></li>
+                    <li class="stat stat-countries"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b class="num" id="countriesStat">13</b><span class="stat-label">دول</span></li>
                     <li class="stat stat-refresh"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></span><b class="num">24</b><span class="stat-label">ساعة بين كل تحديث</span></li>
                 </ul>
             </div>
@@ -3928,12 +3928,24 @@
             }
         });
 
+        function getPortalTotals() {
+            const totalJobs = (tracksManifest && typeof tracksManifest.total_jobs === 'number')
+                ? tracksManifest.total_jobs
+                : (tracksManifest && Array.isArray(tracksManifest.tracks)
+                    ? tracksManifest.tracks.reduce((sum, tr) => sum + (tr.status === 'active' ? (Number(tr.count) || 0) : 0), 0)
+                    : jobsData.length);
+            const totalCountries = (tracksManifest && typeof tracksManifest.total_countries === 'number')
+                ? tracksManifest.total_countries
+                : new Set(jobsData.map(j => j.country).filter(Boolean)).size;
+            return { totalJobs, totalCountries };
+        }
+
         function updateDynamicStats() {
-            const total = jobsData.length;
+            const { totalJobs, totalCountries } = getPortalTotals();
             const elTotal = document.getElementById('totalJobsKpi');
-            if (elTotal) elTotal.textContent = total;
+            if (elTotal) elTotal.textContent = totalJobs;
             const elCountries = document.getElementById('countriesStat');
-            if (elCountries) elCountries.textContent = new Set(jobsData.map(j => j.country)).size;
+            if (elCountries) elCountries.textContent = totalCountries;
 
             const lastText = document.getElementById('lastCheckedText');
             if (lastText) lastText.textContent = LAST_CHECKED_AR;
@@ -4006,8 +4018,7 @@
                     + '<span class="hero-sub-line">يمكنك تصفح مسار UX/UI المتاح الآن من الشريط أدناه</span>';
                 return;
             }
-            const n = jobsData.length;
-            const c = new Set(jobsData.map(j => j.country)).size;
+            const { totalJobs: n, totalCountries: c } = getPortalTotals();
             const jobsTxt = n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتين مفتوحتين'
                 : `<span class="num">${n}</span> ${n >= 3 && n <= 10 ? 'وظائف' : 'وظيفة'} مفتوحة`;
             const countriesTxt = typeof uiCountries === 'function' ? uiCountries(c) : `<span class="num">${c}</span> دول`;
@@ -4324,15 +4335,16 @@
 <!-- UI-JS:START -->
     <script id="ui-layer-js">
         (function () {
-            // Hero description carries the live numbers (handled dynamically by selectTrack)
+            // Hero description carries the portal-wide live numbers (updated by updateTrackHeroUI via tracksManifest)
             const sub = document.getElementById('heroSubtitle');
-            if (sub && typeof jobsData !== 'undefined' && jobsData.length > 0) {
-                const n = jobsData.length;
-                const c = new Set(jobsData.map(j => j.country)).size;
-                const jobs = n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتين مفتوحتين'
-                    : `<span class="num">${n}</span> ${n >= 3 && n <= 10 ? 'وظائف' : 'وظيفة'} مفتوحة`;
-                sub.innerHTML = `<span class="hero-sub-line">اكتشف ${jobs} في ${uiCountries(c)} 🌍</span>`
-                    + '<span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span>';
+            if (sub && typeof getPortalTotals === 'function' && typeof tracksManifest !== 'undefined' && tracksManifest) {
+                const { totalJobs: n, totalCountries: c } = getPortalTotals();
+                if (n > 0) {
+                    const jobs = n === 1 ? 'وظيفة واحدة مفتوحة' : n === 2 ? 'وظيفتين مفتوحتين'
+                        : `<span class="num">${n}</span> ${n >= 3 && n <= 10 ? 'وظائف' : 'وظيفة'} مفتوحة`;
+                    sub.innerHTML = `<span class="hero-sub-line">اكتشف ${jobs} في ${uiCountries(c)} 🌍</span>`
+                        + '<span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span>';
+                }
             }
 
             // Motion toggle lives on the radar art on desktop, beside the date on mobile
