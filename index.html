@@ -4041,8 +4041,8 @@
                 });
             }
             requestAnimationFrame(() => {
-                syncTrackIndicator();
                 updateTrackScrollButtons();
+                syncTrackIndicator();
             });
             const activeBtn = bar.querySelector('.track-tab.active');
             if (activeBtn && bar.scrollWidth > bar.clientWidth + 2) {
@@ -4085,13 +4085,13 @@
                 }
             }, { passive: false });
             window.addEventListener('resize', () => {
-                syncTrackIndicator();
                 updateTrackScrollButtons();
+                syncTrackIndicator();
             }, { passive: true });
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(() => {
-                    syncTrackIndicator();
                     updateTrackScrollButtons();
+                    syncTrackIndicator();
                 });
             }
         })();
