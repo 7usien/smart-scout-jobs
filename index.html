@@ -2030,7 +2030,7 @@
                         <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
                     </button>
                 </div>
-                <h1 id="heroTitle">وظائف <span dir="ltr" lang="en" class="hero-en-term">UX/UI</span> وتصميم المنتجات <br>في العالم العربي، في مكان واحد</h1>
+                <h1 id="heroTitle">وظائف <span class="hero-en-term">تقنية المعلومات</span> وما يتعلق بها <br>في العالم العربي، في مكان واحد</h1>
                 <p class="hero-subtitle" id="heroSubtitle"><span class="hero-sub-line">اكتشف <span class="num">144</span> وظيفة مفتوحة في <span class="num">7</span> دول 🌍</span><span class="hero-sub-line">جمعناها لك 💼 من أبرز المواقع والشركات لتختار الأنسب لك وتقدّم عليها فورًا</span></p>
                 <form class="search-form" role="search" onsubmit="submitSearch(event)">
                     <span class="search-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
@@ -3883,14 +3883,7 @@
             'cybersecurity': 'الأمن السيبراني',
             'management-analysis': 'الإدارة والتحليل'
         };
-        const TRACK_HERO_TITLES = {
-            'ux-ui': 'وظائف <span dir="ltr" lang="en" class="hero-en-term">UX/UI</span> وتصميم المنتجات <br>في العالم العربي، في مكان واحد',
-            'software': 'وظائف <span dir="ltr" lang="en" class="hero-en-term">Software</span> والبرمجة والتطوير <br>في العالم العربي، في مكان واحد',
-            'ai-data': 'وظائف <span dir="ltr" lang="en" class="hero-en-term">AI &amp; Data</span> والذكاء الاصطناعي <br>في العالم العربي، في مكان واحد',
-            'cloud-infra': 'وظائف <span dir="ltr" lang="en" class="hero-en-term">Cloud &amp; DevOps</span> والبنية التحتية <br>في العالم العربي، قريباً',
-            'cybersecurity': 'وظائف <span dir="ltr" lang="en" class="hero-en-term">Cybersecurity</span> والأمن السيبراني <br>في العالم العربي، قريباً',
-            'management-analysis': 'وظائف <span dir="ltr" lang="en" class="hero-en-term">IT Management</span> والتحليل التقني <br>في العالم العربي، قريباً'
-        };
+        const UNIFIED_HERO_TITLE = 'وظائف <span class="hero-en-term">تقنية المعلومات</span> وما يتعلق بها <br>في العالم العربي، في مكان واحد';
         let tracksManifest = null;
         let currentTrackId = 'ux-ui';
         const trackCache = new Map();
@@ -3898,8 +3891,8 @@
 
         function updateTrackHeroUI(trackObj) {
             const h1 = document.getElementById('heroTitle');
-            if (h1 && TRACK_HERO_TITLES[trackObj.id]) {
-                h1.innerHTML = TRACK_HERO_TITLES[trackObj.id];
+            if (h1) {
+                h1.innerHTML = UNIFIED_HERO_TITLE;
             }
             const sub = document.getElementById('heroSubtitle');
             if (!sub) return;
