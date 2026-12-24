@@ -272,7 +272,7 @@
         .hero-visual-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: brightness(1.08) saturate(1.08); }
 
         /* Layout + filters */
-        .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--sp-8); align-items: start; padding-top: var(--sp-4); scroll-margin-top: 64px; }
+        .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--sp-8); align-items: start; padding-top: var(--sp-4); padding-bottom: var(--sp-10); scroll-margin-top: 64px; }
         .results { min-width: 0; }
         .filters-panel { position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-subtle) transparent; padding: var(--sp-1); }
         .sheet-head, .sheet-footer, .sheet-backdrop, .m-bar { display: none; }
@@ -994,16 +994,22 @@
             border-top: 1px solid var(--border-subtle);
             background: var(--bg-surface);
             padding: var(--sp-6) 0;
-            margin-top: var(--sp-4);
+            margin-top: var(--sp-8);
         }
         .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+            font-size: var(--fs-sm);
+            color: var(--text-secondary);
+        }
+        .footer-bottom {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: var(--sp-3);
-            font-size: var(--fs-sm);
-            color: var(--text-secondary);
+            width: 100%;
         }
         .footer-links {
             display: flex;
@@ -1758,7 +1764,7 @@
       background: var(--bg-surface); transform: translateY(-1px);
     }
     .nav-social-btn svg { width: 16px; height: 16px; display: block; }
-    .footer-social { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-social { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; }
     .footer-social-btn {
       display: inline-flex; align-items: center; justify-content: center;
       width: 34px; height: 34px; border-radius: var(--radius-full);
@@ -2468,15 +2474,17 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div>
-                <strong>رادار الوظائف</strong> — بوابة عامة مجانية 100% لرصد وظائف تقنية المعلومات (تصميم UX/UI والبرمجة والذكاء الاصطناعي والبيانات) في 15 دولة عربية (تُحدَّث كل 24 ساعة).
+            <div class="footer-copy">
+                جميع الحقوق محفوظة : رادار الوظائف - 2026 (نحن جهة نشر فقط للروابط ويمكنك التحقق من الوظيفة بالرابط الأصلي)
             </div>
-            <div class="footer-links">
-                <a href="/updates/" class="footer-link">سجل التحديثات</a>
-                <a href="/updates/feed.xml" class="footer-link" type="application/rss+xml">RSS</a>
-                <button type="button" class="footer-link" onclick="openAboutModal()">عن الموقع</button>
-                <a href="privacy.html" class="footer-link">الخصوصية</a>
-                <button type="button" class="footer-link" onclick="openContactForm()">تواصل معنا</button>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="/updates/" class="footer-link">سجل التحديثات</a>
+                    <a href="/updates/feed.xml" class="footer-link" type="application/rss+xml">RSS</a>
+                    <button type="button" class="footer-link" onclick="openAboutModal()">عن الموقع</button>
+                    <a href="privacy.html" class="footer-link">الخصوصية</a>
+                    <button type="button" class="footer-link" onclick="openContactForm()">تواصل معنا</button>
+                </div>
                 <span class="footer-social" aria-label="حسابات التواصل الاجتماعي">
                     <a href="https://x.com/jobsradarapp" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="حساب رادار الوظائف على X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
                     <a href="https://www.facebook.com/profile.php?id=61597610137921" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="صفحة رادار الوظائف على فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 21.75v-8.88h2.98l.45-3.47H14.2V7.18c0-1 .28-1.69 1.72-1.69h1.84V2.39c-.32-.04-1.41-.14-2.68-.14-2.65 0-4.47 1.62-4.47 4.59v2.56H7.6v3.47h3.01v8.88h3.59z"/></svg></a>

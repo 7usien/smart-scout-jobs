@@ -141,11 +141,12 @@ h1{font-size:var(--type-2xl);line-height:1.35;margin:4px 0 8px;font-weight:700}
 
 /* Exact Home Footer */
 .site-footer{border-top:1px solid var(--border);background:var(--surface);padding:24px 0;margin-top:auto}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:var(--type-xs);color:var(--text2)}
+.footer-inner{display:flex;flex-direction:column;gap:12px;font-size:var(--type-xs);color:var(--text2)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%}
 .footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .footer-link{color:var(--accent);text-decoration:none;font-weight:600;padding:6px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:8px;transition:background .15s,color .15s}
 .footer-link:hover{background:var(--hover);color:var(--text);text-decoration:none}
-.footer-social{display:inline-flex;align-items:center;gap:8px;margin-right:4px}
+.footer-social{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto}
 .footer-social-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1px solid var(--border-strong);color:var(--muted);transition:color .2s,border-color .2s}
 .footer-social-btn:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
 .footer-social-btn svg{width:16px;height:16px;display:block}
@@ -275,12 +276,14 @@ h1{font-size:var(--type-2xl);line-height:1.35;margin:4px 0 8px;font-weight:700}
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div><strong>رادار الوظائف</strong> — بوابة عامة مجانية 100% لرصد وظائف تجربة المستخدم وتصميم المنتجات في 15 دولة عربية (تُحدَّث كل 24 ساعة).</div>
-    <div class="footer-links">
-      <a href="/updates/" class="footer-link">سجل التحديثات</a>
-      <a href="/updates/feed.xml" class="footer-link" type="application/rss+xml">RSS</a>
-      <a href="/privacy.html" class="footer-link">الخصوصية</a>
-      <a href="/#contact" class="footer-link">تواصل معنا</a>
+    <div class="footer-copy">جميع الحقوق محفوظة : رادار الوظائف - 2026 (نحن جهة نشر فقط للروابط ويمكنك التحقق من الوظيفة بالرابط الأصلي)</div>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="/updates/" class="footer-link">سجل التحديثات</a>
+        <a href="/updates/feed.xml" class="footer-link" type="application/rss+xml">RSS</a>
+        <a href="/privacy.html" class="footer-link">الخصوصية</a>
+        <a href="/#contact" class="footer-link">تواصل معنا</a>
+      </div>
       <span class="footer-social" aria-label="حسابات التواصل الاجتماعي">
         <a href="https://x.com/jobsradarapp" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="حساب رادار الوظائف على X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="https://www.facebook.com/profile.php?id=61597610137921" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="صفحة رادار الوظائف على فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 21.75v-8.88h2.98l.45-3.47H14.2V7.18c0-1 .28-1.69 1.72-1.69h1.84V2.39c-.32-.04-1.41-.14-2.68-.14-2.65 0-4.47 1.62-4.47 4.59v2.56H7.6v3.47h3.01v8.88h3.59z"/></svg></a>
