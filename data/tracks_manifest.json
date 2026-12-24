@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-12-24",
-  "data_version": "9cc7f23309",
+  "data_version": "c0820e5e56",
   "default_track": "ux-ui",
   "page_size": 24,
   "tracks": [
@@ -19,18 +19,18 @@
       "label_ar": "البرمجة وتطوير التطبيقات والاختبار",
       "label_en": "Software Engineering & QA",
       "file": "data/software.json",
-      "count": 0,
+      "count": 10,
       "is_default": false,
-      "status": "coming_soon"
+      "status": "active"
     },
     {
       "id": "ai-data",
       "label_ar": "الذكاء الاصطناعي والبيانات",
       "label_en": "AI, ML & Data",
       "file": "data/ai-data.json",
-      "count": 0,
+      "count": 13,
       "is_default": false,
-      "status": "coming_soon"
+      "status": "active"
     },
     {
       "id": "cloud-infra",
