@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-27",
-  "data_version": "7587980aad",
+  "generated_at": "2026-12-28",
+  "data_version": "2917852eee",
   "default_track": "ux-ui",
   "page_size": 24,
-  "total_jobs": 269,
+  "total_jobs": 320,
   "total_countries": 13,
   "tracks": [
     {
@@ -13,7 +13,7 @@
       "label_short_ar": "تصميم UX/UI",
       "label_en": "UX/UI & Front-End Design",
       "file": "data/ux-ui.json",
-      "count": 246,
+      "count": 250,
       "is_default": true,
       "status": "active"
     },
@@ -23,7 +23,7 @@
       "label_short_ar": "البرمجة",
       "label_en": "Software Engineering & QA",
       "file": "data/software.json",
-      "count": 10,
+      "count": 44,
       "is_default": false,
       "status": "active"
     },
@@ -33,7 +33,7 @@
       "label_short_ar": "الذكاء الاصطناعي والبيانات",
       "label_en": "AI, ML & Data",
       "file": "data/ai-data.json",
-      "count": 13,
+      "count": 26,
       "is_default": false,
       "status": "active"
     },
