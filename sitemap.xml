@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jobsradar.app/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
-  <url><loc>https://jobsradar.app/privacy.html</loc><lastmod>2026-12-28</lastmod><priority>0.3</priority></url>
+  <url><loc>https://jobsradar.app/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
+  <url><loc>https://jobsradar.app/privacy.html</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4505069357/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4506899623/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/4504791720/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/gulftalent-669358/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/bayt-75774672/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/bayt-75787323/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4505527630/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4506668797/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4506674490/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
@@ -65,7 +71,6 @@
   <url><loc>https://jobsradar.app/jobs/4503498519/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4503601243/</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4486505510/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4496341963/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4499006840/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4503995175/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75589178/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
@@ -109,14 +114,12 @@
   <url><loc>https://jobsradar.app/jobs/bayt-75422288/</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75622651/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75622720/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/bayt-75427419/</loc><lastmod>2026-11-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/naukri-jid-281126000003/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4500921255/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/gh-bybit-5041201101/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/gh-bybit-5044371101/</loc><lastmod>2026-11-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4501733991/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4501761226/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4496133024/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4498399485/</loc><lastmod>2026-11-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75640907/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75607938/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -159,7 +162,6 @@
   <url><loc>https://jobsradar.app/jobs/bayt-75543129/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4489639421/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4496731068/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4495557564/</loc><lastmod>2026-11-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4484642867/</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75494592/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75446613/</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -185,12 +187,9 @@
   <url><loc>https://jobsradar.app/jobs/4486921034/</loc><lastmod>2026-11-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4495169249/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4496762036/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4495002766/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4495008858/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4465641224/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4495829207/</loc><lastmod>2026-11-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4493496620/</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4495010691/</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/bayt-75500020/</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4488301738/</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4483849725/</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
@@ -201,7 +200,6 @@
   <url><loc>https://jobsradar.app/jobs/4494102574/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4492618122/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/gh-4565768005/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4434603109/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4492109021/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/naukri-jid-250826500873/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4485508879/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
@@ -224,7 +222,6 @@
   <url><loc>https://jobsradar.app/jobs/4484853846/</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4469806141/</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4484940907/</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs/4484958278/</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/ashby-ziina-9ba9497d/</loc><lastmod>2026-06-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/sf-almosafer-1366745633/</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/4455149526/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
@@ -296,6 +293,15 @@
   <url><loc>https://jobsradar.app/jobs/it-bayt-75769338/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-bayt-75770555/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-bayt-75770994/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-li-4504586274/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-li-4505026235/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75771507/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75781532/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-5522229/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75787306/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75787297/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75776534/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-5522268/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-wo-847E8362C4/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-wo-BA7E741EF6/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-wo-10BC1283CE/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
@@ -322,35 +328,46 @@
   <url><loc>https://jobsradar.app/jobs/it-bayt-75776773/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-bayt-75770892/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://jobsradar.app/jobs/it-bayt-75779619/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/egypt/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/cairo/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/uae/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/dubai/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/abu-dhabi/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/jordan/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/amman/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/morocco/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/casablanca/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/rabat/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/saudi-arabia/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/riyadh/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/jeddah/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/lebanon/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/beirut/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/bahrain/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/manama/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/qatar/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/doha/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/tunisia/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/syria/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/algeria/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/oman/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/jobs-in/kuwait/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jobsradar.app/roles/product-designer/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/roles/ux-ui-designer/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/roles/ux-researcher/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/roles/design-lead/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/roles/design-systems/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/roles/ux-writer/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://jobsradar.app/updates/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-li-4505570424/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-li-4505056798/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75784521/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75772737/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75776510/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75777015/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-5522227/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75783050/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75783023/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75785578/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs/it-bayt-75767912/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/saudi-arabia/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/riyadh/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/jeddah/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/uae/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/dubai/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/abu-dhabi/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/morocco/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/rabat/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/casablanca/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/egypt/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/cairo/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/qatar/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/doha/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/jordan/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/amman/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/lebanon/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/beirut/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/bahrain/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/manama/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/tunisia/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/syria/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/algeria/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/oman/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/jobs-in/kuwait/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jobsradar.app/roles/product-designer/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/roles/ux-ui-designer/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/roles/ux-researcher/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/roles/design-lead/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/roles/design-systems/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/roles/ux-writer/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jobsradar.app/updates/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 </urlset>
