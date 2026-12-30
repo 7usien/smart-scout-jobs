@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-12-30",
-  "data_version": "d496db79c7",
+  "data_version": "dd218bd0aa",
   "default_track": "ux-ui",
   "page_size": 24,
-  "total_jobs": 347,
+  "total_jobs": 344,
   "total_countries": 13,
   "tracks": [
     {
@@ -13,7 +13,7 @@
       "label_short_ar": "تصميم UX/UI",
       "label_en": "UX/UI & Front-End Design",
       "file": "data/ux-ui.json",
-      "count": 245,
+      "count": 242,
       "is_default": true,
       "status": "active"
     },
